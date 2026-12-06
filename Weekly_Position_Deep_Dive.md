@@ -1,513 +1,444 @@
-2026-W47
+2026-W49
 
 # W3 — Open-Position Deep-Dive (Strategies A, B, C, E)
 
-**Run:** Sunday 2026-11-22. **Evidence window:** 2026-11-15 09:14 UTC (W3's own last `completed` row) to 2026-11-22 ~10:30 UTC. `state.routine_catchup_window` gives `window_days = 6.99` and `never_completed` FALSE. That is a normal cadence, so this file has no catch-up section and no `CATCHUP` token.
+**Run:** Sunday 2026-12-06. **Evidence window:** 2026-11-22 09:17 UTC (W3's last `completed` row) to 2026-12-06 ~10:30 UTC, **covering 2026-W48–W49**.
 
-**NO `WEEKLY-THESIS-ACTION` FLAG.**
-- No in-scope position has a cumulative completion or invalidation finding that D1's daily mechanics missed. So W3 raises no `immediate_action_flagged` alert.
-- Three positions carry a **further-research** recommendation: ANDE, RVMD and NRIX.
-- Eleven are **hold**.
+`state.routine_catchup_window` gives `window_days = 13.99` and `never_completed` FALSE. W3 did not run on 2026-11-29 because of the fleet blackout described below, so this file covers both weeks. Nothing durably recorded in W48 is re-emitted.
 
-**Marker.** `2026-W47` is the ISO week of the run date. Sunday 11-22 is day 7 of the week Mon 11-16 to Sun 11-22. W2 stamped `2026-W47` earlier today.
+**NO `WEEKLY-THESIS-ACTION` FLAG.** No position has a cumulative, slow-burn completion or invalidation finding.
 
-**Scope is derived, not assumed.**
-- In `strategy/roster.yaml`, A, B, C and E are `review_cadence: reactive`. D is `long_horizon` and belongs to M3.
-- `state.strategy_roster`, read this run: A–E are `ADOPTED` and `is_active`; F, G, H and I are `REJECTED`. There is no SHADOW, PROBE or graduate row.
-- The in-scope set is therefore **A, B, C and E**, unchanged.
+**Recommendations:**
+- 13 tranches are **hold**.
+- 1 tranche is **further research**: MCY.
+- Last cycle's three further-research names (ANDE, NRIX, RVMD) were handed to D2 checkpoints on 11-23, which resolved them HOLD. This run moves them to hold; see each section.
 
 ---
 
-## HEADLINE: the in-scope book is no longer empty, and it was bought into a correction
+## HEADLINE: the daily sweep has been dark for eight sessions, and this file is the only position review since 11-24
 
-1. **B opened 14 positions at the 11-16 open.** This ends 13 consecutive weekly cycles with an empty in-scope book.
-   - D2's 11-15 drain of the overflow queue produced 14 GO theses.
-   - D2a reconciled 26 fills on 11-16 (`6bee7b8f`), at $3,844.53 total cost including commissions of $4.99.
-   - Every tranche has a convergence target and a 2027-01-15 time exit, and none has a stop.
-2. **The market fell hard from the entry day on.** By the IBKR regular-session bars:
-   - SPY went from 754.37 on 11-13 to **689.81** on 11-20, down 8.6%.
-   - ^VIX went from 19.30 to **35.89**.
-   - 11-20 was the capitulation session: S&P −3.7% and Nasdaq −5.3%. The Nasdaq had its worst week since 2020, and the S&P and the Dow closed in correction (§4).
-   - At the 11-20 closes the B book is worth **$3,545.41, which is −$299.11 or −7.8% against cost**, roughly in line with SPY.
-   - Only IRTC (+3.6%) and SYY (−0.1%) are not under water.
-3. **The router de-risked B two sessions after entry.**
-   - D2 11-17 measured the trigger `vix_regime_high` (VIX 25.46) and set B = DO-NOT-ACTIVATE (`e5782937` / `76858106`). New entries are halted, and existing tranches run to their normal exits.
-   - D2 11-18 measured the re-risking trigger `vix_regime_exit_high` (VIX 24.56). The technical plane flipped back to ACTIVATE against the standing fundamental DO-NOT-ACTIVATE, so B is now **DO-NOT-ACTIVATE — PENDING `div-B-202611-3`** (`f411301f`).
-   - The attacker finished on 11-19 with verdict PARTIAL (`50940d58`). The judge (AR_orc) has not yet ruled on it; it was due 11-20.
-   - VIX then closed HIGH again on both 11-19 (28.44) and 11-20 (35.89).
-4. **D1's daily sweep covered each tranche every session from 11-16 to 11-19, and found no breach.** Its add-candidate reviews are `4370d8af`, `21fba791`, `0b121f3e` and `e80382c3`.
-   - **One reading is wrong:** ANDE's criterion 5 price-level review trigger *has* been met since 11-18. See the ANDE section and the alert filed.
-   - **Friday 11-20 and the weekend have no D1 coverage yet**, because D1 runs on a `daily_sun_thu` cadence. D1 picks the 11-20 session up tonight. This file treats the 11-20 items below as evidence handed forward, not as decisions.
+**The gap.**
+- D1 last covered the book on **2026-11-24**.
+- On 11-25, D1, D2a, D2, D3 and SL3 halted at pre-flight because the IBKR connector refused its sign-in. The open criticals for this are `9719db60` and `05a17c63`.
+- From 11-26 to 12-05, `state.fleet_blackout_days` lists every expected routine as silent (11-29, 11-30, 12-01, 12-02 and 12-03). The run log shows nothing but a marker backfill and the fire drills.
+- **Sessions with no D1 coverage:** 11-25, 11-27 (half day), 11-30, 12-01, 12-02, 12-03 and 12-04.
+
+**What this file does about the gap.**
+- It treats everything from 11-25 onward as **evidence handed forward to D1**, not as decisions.
+- Per step 6, it does not test convergence targets, the 2027-01-15 time exit, or any other mechanical exit. D1's connector sweep is still the only detector for those, and D2 the only converter.
+- The closes tables below are printed as evidence only.
+- Where a review-trigger price level in an entry's invalidation list was crossed during the dark sessions, the crossing is stated factually for D1 to adjudicate on its first run back (MCY criterion 5; ANDE criterion 5 still crossed).
+
+**Price sources.**
+- `state.signal_marks_curated` stops at 2026-11-24: D2a has not ingested since. So 11-25 to 12-04 closes are **externally sourced**, from IBKR `get_price_history` daily bars. That is the sanctioned off-warehouse leg of the MEASURE-FROM-THE-GOVERNING-SURFACE rule.
+- **The IBKR connector answered every bar request in this session.** That is evidence for whoever clears the open connector criticals. W3 does not resolve them: connector alerts are never cleared by a BigQuery probe, and this is not W3's surface.
+- Warehouse values for 11-20 to 11-24 were used where held, and the external sources agree with them on every date checked (SPY, ^VIX, BZUSD, and D1's recorded closes).
+
+**Already recorded elsewhere; not re-filed here.** The blackout is recorded by W1's `routine_run_warning` `712b85cb` and by the `period_missed` alerts `2ec39933` and `c685a93e`.
 
 ---
 
-## THE BOOK, RE-ESTABLISHED INDEPENDENTLY
+## THE BOOK, RE-ESTABLISHED
 
-`state.current_positions`, measured this run, holds 26 OPEN rows:
-- **14 are Strategy B:** ANDE, ARQT, DDOG, ECG, EXPE, IRTC, MCY, MTRN, NRIX, RELY, ROK, RVMD, SM and SYY. All are keyed `B:<T>:2026-11-15` and filled 11-16.
-- **12 are Strategy D:** M3's scope, not assessed here.
+**What `state.current_positions` shows (read 2026-12-06):**
+- **14 open Strategy B tranches**, all entered 2026-11-16 (position keys `B:<T>:2026-11-15`). Each has a 60-day timeline to 2027-01-15.
+- **0 A, 0 C and 0 E positions.**
+- D's open tranches (AMZN, DIS, GEV, GOOGL, ISRG, RTX, TSM, UBER) are `review_cadence: long_horizon`, so they are M3's, not W3's.
 
-A, C and E hold nothing. Supporting reads:
-- `state.open_orders`: 0.
-- `events.position_events` for non-D strategies since 11-17: none. So there have been no exits or adds.
+**Roster (`state.strategy_roster`):** A–E are ADOPTED and active; F–I are REJECTED. The in-scope set is the roster's `review_cadence: reactive` members: A, B, C and E.
 
-Prices and P&L: closes are IBKR regular-session daily bars read by the sub-agents. The 11-16 to 11-19 closes match D1's recorded marks. Cost/sh is `cost_basis / shares` from `state.current_positions`, commissions included.
+**Prices at the 12-04 close.**
+- Closes are from IBKR daily bars, and cost per share is `cost_basis / shares`, including commission.
+- The window low is the lowest close between 11-20 and 12-04.
 
-| Ticker | Event (date, move) | Cluster | Cost/sh | 11-19 | **11-20** | vs cost | To target | Conviction |
-|---|---|---|---|---|---|---|---|---|
-| ANDE | 11-03, −11.7% | idiosyncratic M&A financing | 55.42 | 47.46 | **44.97** | **−18.9%** | 61.50 | LOW |
-| ARQT | 11-04, −20.7% | growth de-rate | 28.20 | 27.17 | 26.36 | −6.5% | 32.00 | MEDIUM |
-| DDOG | 11-04, −14.4% | AI software | 182.64 | 166.46 | 157.37 | −13.8% | 202.00 | LOW |
-| ECG | 11-03, −29.3% | AI infra / data centres | 82.75 | 83.85 | 76.59 | −7.4% | 103.00 | MEDIUM |
-| EXPE | 11-04, −13.7% | travel / geopolitics | 256.97 | 239.19 | 234.96 | −8.6% | 290.00 | MEDIUM |
-| IRTC | 11-05, −30.7% | medtech | 91.40 | 94.24 | 94.72 | +3.6% | 111.00 | LOW |
-| MCY | 11-03, −13.4% | rates / duration | 87.58 | 82.59 | 81.43 | −7.0% | 96.00 | LOW |
-| MTRN | 11-04, −17.7% | AI capex / semis materials | 194.81 | 202.80 | 182.47 | −6.3% | 225.00 | MEDIUM |
-| NRIX | 11-03, −38.2% | biotech partner exit | 15.37 | 13.60 | **12.85** | **−16.4%** | 19.50 | MEDIUM |
-| RELY | 11-04, −20.4% | fintech growth de-rate | 22.38 | 20.06 | 19.83 | −11.4% | 24.50 | LOW |
-| ROK | 11-05, −14.2% | industrial / AI infra | 394.18 | 383.10 | 361.93 | −8.2% | 430.00 | MEDIUM |
-| RVMD | 11-04, −11.0% | biotech launch | 172.27 | 159.43 | 161.20 | −6.4% | 188.00 | LOW |
-| SM | 11-03, −15.3% | oil beta | 32.41 | 29.34 | 28.57 | −11.9% | 35.50 | LOW |
-| SYY | 11-03, −9.3% | food distribution | 78.22 | 77.15 | 78.17 | −0.1% | 81.00 | MEDIUM |
+| Ticker | Cost/sh | 11-24 close | 12-04 close | vs cost | Window low close (date) |
+|---|---|---|---|---|---|
+| ANDE | 55.42 | 43.48 | 44.20 | −20.2% | 42.62 (11-25) |
+| ARQT | 28.20 | 29.03 | 29.86 | +5.9% | 27.66 (11-23)¹ |
+| DDOG | 182.64 | 165.38 | 186.54 | +2.1% | 157.37 (11-20) |
+| ECG | 82.75 | 78.55 | 88.40 | +6.8% | 76.59 (11-20) |
+| EXPE | 256.97 | 239.26 | 258.23 | +0.5% | 234.96 (11-20) |
+| IRTC | 91.40 | 99.48 | 101.00 | +10.5% | 96.70 (12-01)² |
+| MCY | 87.58 | 83.39 | 78.63 | −10.2% | 78.36 (12-03) |
+| MTRN | 194.81 | 186.99 | 209.46 | +7.5% | 182.47 (11-20) |
+| NRIX | 15.37 | 14.69 | 15.25 | −0.8% | 13.70 (11-23)¹ |
+| RELY | 22.38 | 21.46 | 24.17 | +8.0% | 19.83 (11-20) |
+| ROK | 394.18 | 381.83 | 402.62 | +2.1% | 361.93 (11-20) |
+| RVMD | 172.27 | 181.17 | 187.32 | +8.7% | 168.19 (11-23)² |
+| SM | 32.41 | 28.76 | 29.60 | −8.7% | 28.11 (11-23) |
+| SYY | 78.22 | 80.22 | 83.38 | +6.6% | 78.17 (11-20) |
 
-**Correlation, measured in the tape.** On 11-20 the four AI-cluster names fell together, all on no company news found: DDOG −5.5%, ECG −8.7%, MTRN −10.0% and ROK −5.5%. The theses tagged them as one correlated bet at construction. This week confirmed it.
+¹ IBKR returned bars from 11-23 only for these names. W47 recorded 11-20 closes of 26.36 (ARQT) and 12.85 (NRIX), which this run did not re-measure.
+² The 11-20 close was not retrieved.
 
-**Binding states.** Read from `state.current_regime` this run.
-
-| Strategy | Operative value | Since | Basis |
-|---|---|---|---|
-| A | DO-NOT-ACTIVATE (`div-A-202611-1`) | 11-04 | Unchanged |
-| B | **DO-NOT-ACTIVATE — PENDING `div-B-202611-3`** | 11-18 | Held state: technical ACTIVATE on 11-18 vs fundamental DNA (rail 3r). The attacker's verdict is PARTIAL; AR_orc has not ruled |
-| C | HYBRID ACTIVATE (FOMC-only) (`div-C-202611-1`) | 11-04 | D2 11-19 NO-CHANGE (`1758f3e7`) |
-| E | DO-NOT-ACTIVATE — PENDING `div-E-202611-3` | 11-18 | Attacker verdict: SURVIVES narrowly. `div-E-202611-2` resolved ACTIVATE on 11-16 (`cbd791c4`), then 11-17 de-risked again |
-
-- **Integrative regime** (M1R, 11-18): `stable growth + reaccelerating inflation + hawkish policy + stressed risk + latent shock`.
-- **Technical signals** (11-19): `VIX_REGIME` HIGH (28.44), `SPY_TREND` NEUTRAL (715.87 vs SMA50 761.67 / SMA200 732.69), `EQUITY_BREADTH` WEAK (49.10).
-- **11-20 provisional read:** SPY 689.81 is below both moving averages, and SMA50 > SMA200. The condition for DOWN is close < SMA50 < SMA200, so this still reads NEUTRAL, not DOWN.
-- Scoring belongs to D2a and M1R. W3 scores nothing.
+**Book shape.**
+- 10 of 14 tranches are above cost at 12-04, against 2 of 14 at W47.
+- The three losers are ANDE, MCY and SM. All three have drifted with **no company-specific negative disclosure** found in the window. Each entry lists that case as non-exit-triggering ("adverse mark-to-market without news").
 
 ---
 
 ## PER-POSITION REVIEW — Strategy B (14)
 
 **Method.**
-- **D1 coverage:** D1's records since W3's last completion are taken as evidence already detected. They are the 11-16 to 11-19 add-candidate rows, the screen hits for IRTC/SM on 11-18 and RELY on 11-17, and the ROK Investor Day reading on 11-18.
-- **New work this run:** Friday 11-20, the weekend, and slow-burn peer, analyst and filing evidence. Research was done by four Sonnet sub-agents with disjoint ticker sets.
-- **Source grades:** CONFIRMED means an issuer, SEC or regulator page. SECONDARY means a wire or aggregator. UNCONFIRMED means a claim by an interested party.
-- **Out of scope:** per step 6, no convergence target, time exit or other mechanical trigger is checked here.
+- **D1 coverage:** D1 and D2 records since W3's last completion are taken as evidence already detected:
+  - the 11-22, 11-23 and 11-24 add-candidate reviews (`df1aff29`, `c3c0ebcc`, `9611b651`);
+  - the 11-23 D2 research-deferral checkpoints, ANDE `09c9e42e`, NRIX `aef9191c` and RVMD `cab361f7`, all HOLD;
+  - W4's W47 handoff `937d8042`.
+- **New work this run:**
+  - the seven D1-dark sessions;
+  - slow-burn peer, analyst and filing evidence over both weeks;
+  - December investor-conference commentary (UBS, Evercore, Citi, Piper Sandler).
+- **Who did the research:** four Sonnet sub-agents with disjoint ticker sets, plus one orchestrator check on the CMS fee schedule for IRTC.
+- **Source grades:** CONFIRMED means an issuer, SEC, regulator or Federal Register page. SECONDARY means a wire, transcript aggregator or data aggregator. UNCONFIRMED means a claim by an interested party.
 
-**Evidence span for every position:** 2026-11-16 (entry) to 2026-11-22. This is the first W3 cycle for all 14 tranches.
+### MCY — **FURTHER RESEARCH** (review-trigger level crossed during the D1 blackout)
 
-### ANDE — **FURTHER RESEARCH** (largest loss; review trigger already met)
-
-- **Original thesis:** an acquirer M&A financing overhang. Andersons bought the Harvestone ethanol plants for about $915M, debt-funded, with no share issuance, and was sold 11.7% on 11-03.
-- **Thesis status (slow-burn):**
-  - The stock has fallen on five of five sessions since entry: 54.68 / 52.02 / **47.51** / 47.46 / **44.97**.
-  - The 11-20 close is a new 52-week low and −18.9% against cost.
-  - No company-specific negative disclosure was found.
-- **11-18, the −8.7% day:** ANDE presented at the Stephens conference that day (transcript, SECONDARY). The talk restated several facts:
-  - About half of Harvestone's $225–250M EBITDA comes from 45Z/45Q credits.
-  - EBITDA starts "at the lower end in year 1–2".
-  - Carbon sequestration at the Indiana site comes only around 2028–29.
-  - 45Z sunsets at the end of 2029.
-  - Leverage is about 2x at closing.
-- **The ethanol peer fell the same day.** Green Plains also presented at Stephens and fell 7.48% on 11-18 (Investing.com, SECONDARY).
-  - GPRE's own Q3 showed crush margin improving and a 2027 EBITDA guide of at least $250M (issuer, CONFIRMED). So the evidence points to an ethanol and 45Z-sentiment de-rating across the group, not an ANDE-specific event.
-- **11-20 (−5.25%):** grain traders lagged in a staples rally. Reuters reported that Asian farm-purchase deals were "largely falling short" (via aggregator, SECONDARY).
-- **Analysts:** a Seeking Alpha contributor note upgraded the stock to Hold with a $63 target on 11-17. StoneX's Buy at $100 stands, and consensus is about $95. No broker cuts were found.
+- **Thesis:** the post-Q3 sell-off on wildfire and rate worries over-discounted a Positive-outlook insurer.
+- **Slow-burn tape:**
+  - The stock drifted from 83.39 (11-24) to **78.36 on 12-03 and 78.63 on 12-04**, on 79.6k and 68.8k shares. Recent heavier days were 100k or more (11-20: 109.7k; 12-01: 118.0k).
+  - It also closed below the 11-06 low of 81.78 on 11-30 (81.23).
+  - MarketBeat ran 52-week-low headlines on 11-20 and 11-30 (SECONDARY).
+- **No company-specific negative disclosure found:**
+  - Q3 10-Q (11-03, CONFIRMED): net Palisades/Eaton losses $456.4M, up $76M year to date. Eaton subrogation recoverable $562M, about 55% of ultimate. Q3 adverse development about $4M.
+  - **SCE Eaton program (press release 11-24, CONFIRMED):** about $700M paid to nearly 5,000 claimants, over 80% of offers accepted, deadline extended to 12-31, first bellwether trial in March. Nothing moves Mercury's 55% recovery assumption.
+  - **California DOI:** the 6.9% homeowners increase has been effective since July. The ~5.7% auto filing (for July 2027) is pending, with no cut or rejection.
+  - **Ratings:** Fitch BBB with outlook Positive (since 8-21). No AM Best action.
+  - **Analysts:** Raymond James Strong Buy at $100 (11-09). The other "downgrades" are quant or rating-service changes (Zacks, Wall Street Zen, Weiss to Hold), not broker actions.
+  - A director bought 750 shares on 11-06. The dividend of $0.3175 is intact.
 - **Criteria:**
 
   | # | Status |
   |---|---|
-  | (1) Deal or financing | Not met. The 11-06 8-K shows committed financing from U.S. Bank and Farm Credit Mid-America. No termination, price change or second request found |
-  | (2) Guide, covenant or equity | Not met |
-  | (3) 45Z/45Q or RFS policy | Not met. No Treasury or EPA action; the RFS 2026/27 rule dates from 2026-03-27 |
-  | (4) Crush margin or grain volume | Not met on the evidence (GPRE crush improving). No board-crush quote was retrieved, so this is unverified |
-  | (5) Close below $52 on volume (new post-event low) = review trigger | **MET since 11-18**, a 47.51 close on elevated volume, and deepening through 44.97 on 11-20 |
+  | (1) Adverse Palisades/Eaton development > ~$100M, or reserve strengthening | Not met. No 8-K or disclosure since the 10-Q |
+  | (2) DOI rejection/cut or FAIR-plan hit | Not met |
+  | (3) 10-yr > 5.5%, or duration extension / mark 8-K | Not met. The 10-yr was about 5.02% at the 12-04 close (CNBC, SECONDARY) and above 5% earlier in the week. That is the closest it has been, but under the line |
+  | (4) Dividend cut, raise, or rating downgrade | Not met |
+  | (5) Close below $79 (below the 11-06 low on volume) = review trigger | **Level crossed on 12-03 and 12-04 closes.** Both sessions were in the D1 blackout, so D1 has never seen them. The "on volume" leg is doubtful, because both days were below recent turnover. **Handed to D1**, which owns review-trigger adjudication, on its first run back |
 
-- **Recommendation: further research.** The trigger asks for a reassessment. This review finds nothing in criteria 1–4 broken. The remaining open question is whether the market is re-pricing the 45Z-dependence of the deal economics, which is not a listed invalidation. Specific gaps:
-  1. The ethanol board crush for 11-16 to 11-20.
-  2. A primary EDGAR sweep for ANDE 8-K and Form 4 filings since 11-16.
-  3. Whether any 11-18 sell-side note reacted to the Stephens disclosures.
+- **Recommendation: further research.** This is not a weekly-thesis-action: criteria 1–4 are intact, and criterion 5 is a price-level review trigger that D1 owns. Gaps:
+  1. Whether the ~6% slide since 11-24 is Mercury-specific or a California P&C / rate-sensitive group move. This needs a peer tape (ALL, TRV, PGR, KMPR) for 11-24 to 12-04, which was not retrieved.
+  2. Whether a primary-source catalyst exists that the aggregator sweep missed. An EDGAR full-text check for Mercury filings since 11-03 is the cheapest way to close this.
+  3. The rate leg: with the 10-yr near 5% and a FOMC hike about 96% priced for 12-09 (see Macro), criterion 3's 5.5% line is the one to watch.
 
-  D1 and D2 own the daily review-trigger handling.
-- **Observed defect, filed:** D1's 11-18 and 11-19 rows recorded ANDE's criteria as "unbreached" at closes of 47.51 and 47.46. The populated criterion 5 is price-level and was crossed. This is filed as an `ops.alerts` info row naming D1 (see FILED). It is not a weekly-thesis-action: criterion 5 is a review trigger that D1's sweep owns, not a slow-burn completion.
+### ANDE — HOLD (was further research; D2 checkpoint 11-23 resolved HOLD; review trigger still crossed)
 
-### NRIX — **FURTHER RESEARCH**
+- **Thesis:** an acquirer M&A financing overhang. The Harvestone ethanol plants cost about $915M, debt-funded.
+- **Tape:**
+  - A new post-event low of **42.62 on 11-25**, on 209.8k shares, a D1-dark session.
+  - It then stabilised in a 42.7–45.0 range and closed **44.20 on 12-04**, −20.2% against cost.
+  - **Criterion 5 (close below $52 on volume = review trigger) is still crossed.** It has been since 11-18, and D2 reviewed it on 11-23. Nothing new to hand forward except the 11-25 low.
+- **Closing W47's three gaps:**
+  1. **Crush margin.** No board-crush quote was found. NDSU/USDA Iowa data dated 11-17 (SECONDARY) show about $0.50/gal over operating costs, matching D2's derived figure. Chicago ethanol fell 5.6% on 11-24, CME ethanol was $1.6575 on 11-30, and D6 RINs fell from $1.85 to $1.62. Corn at about $4.40 and gas at about $3.38 keep costs supportive. **This softened but has not collapsed. The ~$0.10/gal sustained floor in criterion 4 is not in view, though post-11-24 margins are unverified.**
+  2. **EDGAR.** **There is no 8-K since 11-06** (CONFIRMED, from the EDGAR-derived profile dated 12-04). Financing is unchanged: $615M term debt plus a $300M revolver, committed by U.S. Bank and Farm Credit Mid-America. Close is expected Q4 2026 or early Q1 2027, with an outside date of 2027-11-03.
+  3. **Sell-side.** No broker cut. Consensus is about $95 from 5 analysts, range $90–110 (SECONDARY). The only move was Weiss, a quant service, from Buy to Hold on 11-20.
+- **Slow-burn policy watch (criterion 3):**
+  - The EPA comment period on reallocating 770M RINs closed 12-04. Both options fully reallocate, which favours ethanol.
+  - A **Louisiana push for RFS relief** is reported (Agri-Pulse headline, SECONDARY, not opened). Criterion 3 names "EPA RFS 2027 relief granted to Louisiana/Alabama". A request is not a grant, so this is **not met, but it is the live item.**
+  - No Treasury or Congress action on 45Z/45Q.
+- **Criteria:** 1 not met; 2 not met; 3 not met (Louisiana request pending); 4 not met on the evidence, with post-11-24 margins unverified; 5 met as a review trigger and D2-reviewed on 11-23.
+- **Recommendation: hold.** W47's gaps are closed or narrowed and D2 resolved the review on evidence that nothing since contradicts. The 11-25 low on 2× volume is the one data point D1 has not seen.
 
-- **Thesis:** Sanofi's 11-03 termination of SAR448272 (a STAT6 degrader) on a nonclinical finding was over-punished at −38%. Nurix's cash runway extends into 2H 2029.
-- **Slow-burn:** the stock fell on five of five sessions: 14.73 / 14.24 / 14.10 / 13.60 / **12.85**. That is −16.4% against cost and a 52-week low.
-- **Conference remarks.** CEO remarks at the 11-17 UBS and 11-18 Jefferies conferences (transcripts, SECONDARY):
-  - Nurix has **not yet received Sanofi's tox report or data** and has requested them.
-  - The Sanofi alliance continues, with STAT6 backups and a second target.
-  - The ASH preview is consistent with the 11-05 abstract: about 85% ORR and 22.1-month PFS in R/R CLL.
-  - Progressor sequencing shows no degrader-class resistance mechanism.
-  - The Roche bexobrutideg collaboration is intact.
-- **Holders:** five Schedule 13G/A amendments are dated 11-16. Perceptive's stake is now 4.9%, below 5%. The direction of the others is UNCONFIRMED.
-- **Analysts:** no analyst action in the window. The last was Wells Fargo cutting its target from $25 to $20 on 11-04.
-- **Valuation:** the stock trades near its $1.1B cash.
-- **Criteria:**
-  1. Class or pathway finding, or more terminations: **not met, unresolved.** This is the main risk, and Nurix itself does not have the data.
-  2. Safety, hold or Roche change: not met.
-  3. ASH worse than abstract: not met, untested until 12-12 to 12-15.
-  4. Dilution or runway: not met.
-- **Recommendation: further research.** Gaps:
-  1. The content of Sanofi's tox report once Nurix discloses it. It decides criterion 1.
-  2. Whether the 13G/A filers are exiting.
+### NRIX — HOLD (was further research; D2 checkpoint 11-23 resolved HOLD)
 
-  ASH on 12-12 to 12-15 is the next dated test, and D1 owns it on the day.
+- **Thesis:** Sanofi's termination of SAR448272 on a nonclinical finding was over-punished. Cash is about $1.1B and the runway runs into 2H 2029.
+- **Tape:** recovered from 13.70 (11-23) to **15.25 (12-04)**, −0.8% against cost. The 12-04 intraday high was 15.61.
+- **Evidence:**
+  - At Piper Sandler on 12-02 (SECONDARY transcript), the CFO said Nurix is "still working with them to better understand all the reasons… the data". **Nurix still does not have Sanofi's tox data.** Leerink saw no negative class read-through.
+  - **ASH abstract** (CONFIRMED, ASH program page): 85.2% ORR in 61 evaluable patients, median follow-up 13.2 months, 18-month PFS event-free rate 52.9%. Grade ≥3 TEAEs were 53.2%, 26.6% of them treatment-related. This is the same dataset as the 11-05 release. The presentation is around 12-13 (date UNCONFIRMED).
+  - The Roche collaboration is intact. Two pivotal CLL trials are enrolling.
+  - **Analysts:** Oppenheimer Buy at $32 (11-25), RBC Buy at $35 (12-01) and Truist Buy (12-04). No cuts (SECONDARY).
+  - The five 11-16 13G/A filers are still unidentified. This is a residual gap of low weight now that the tape has recovered.
+- **Criteria:** 1 not met but unresolved, because the tox content is still undisclosed; 2 not met; 3 untested until the ASH poster; 4 not met.
+- **Recommendation: hold.** The information gap that decides criterion 1 (Sanofi's tox report) is outside anyone's reach until Nurix discloses it. ASH, around 12-12 to 12-15, is single-day and D1 owns it.
 
-### RVMD — **FURTHER RESEARCH**
+### RVMD — HOLD (was further research; D2 checkpoint 11-23 resolved HOLD)
 
-- **Thesis:** a launch-trajectory scare after the 11-04 Q3 print. Q3 sales were $198M in about 5 weeks. The position is long for normalisation.
-- **New 11-20, not yet covered by D1: Erasca reported Phase 1 data for ERAS-0015**, a pan-RAS molecular glue, in an 8-K, CONFIRMED.
-  - 2L+ KRAS G12X pancreatic cancer at 32 mg: **44% confirmed ORR (n=25)**, with 84% of patients in 3L+.
-  - G12D/V subset: **69% confirmed ORR (n=13)**.
-  - Erasca is accelerating a 1L pancreatic Phase 3 into 1H 2027.
-  - For comparison, Rasonque monotherapy showed 24% ORR in G12D pancreatic cancer in RASolute 302 (SECONDARY). Cross-trial comparison is unreliable here: Phase 1, n=13, about 4 months of follow-up, and no PFS or OS.
-  - **RVMD rose 1.1% that day** (and +2.3% after hours) on twice normal volume, in a −3.7% tape. Truist was quoted calling RVMD's moat "competitive" (SECONDARY).
-- **Supportive, cumulative:**
-  - EC approval on 11-16 (issuer, CONFIRMED). That closes half of criterion 5.
-  - 1L Rasonque + GnP data at ENA on 11-19/20 (issuer, CONFIRMED): ORR 60.7%, mPFS 12.8 months, 12-month OS 76.6%, plus FDA Breakthrough designation.
-  - RVMD has filed a patent suit against Erasca.
-  - HC Wainwright reiterated its $350 target on 11-17.
-- **Caution, cumulative:** at Jefferies on 11-16 (SECONDARY), management:
-  - called the Q3 Expanded Access Program and backlog cohorts "largely one-time";
-  - said the timing of any Q4 sales disclosure "remained undecided".
-
-  So criterion 1 (Q4 tracking well below about $300M) **may not be measurable before the 2027-01-15 time exit.**
-- **Criteria:**
-
-  | # | Status |
-  |---|---|
-  | (1) Q4 sales | Not met. Possibly unobservable in-window |
-  | (2) Competitor pancreatic RAS data | **Moved closer.** On a literal reading, "compelling competitor pancreatic RAS data (G12D/pan-RAS) in 2L PDAC" is arguably engaged by ERAS-0015. On substance it is early-phase, and the tape and sell-side did not treat it as thesis-breaking |
-  | (3) Payer / gross-to-net | Not met |
-  | (4) Price-target cuts or downgrade | Not met |
-  | (5) Equity raise or EC non-approval | Not met (EC approved) |
-
-- **Recommendation: further research.** This is a judgement call, and it is not a weekly-thesis-action:
-  - The Erasca readout is a **single-day development on 11-20**, which D1's sweep evaluates tonight.
-  - Repeating that evaluation here is outside W3's remit.
-
-  Gaps:
-  1. Sell-side readthrough notes on ERAS-0015 versus Rasonque, especially in G12D.
-  2. Whether any Q4 consensus revenue figure has moved.
-  3. Whether RVMD will disclose Q4 sales before 2027-01-15.
+- **Thesis:** the post-Q3 launch-trajectory scare over-discounted the Rasonque launch.
+- **Tape:** 168.19 (11-23) to **187.32 (12-04)**, +8.7% against cost.
+- **ERAS-0015 readthrough (criterion 2, W47's gap 1, all SECONDARY):**
+  - Sell-side split. Jefferies: "could be advantageous" in G12D/V. TD Cowen: "fail to meaningfully differentiate". Leerink: needs more sample and follow-up. RBC: a possible future competitor.
+  - At Evercore on 12-01, Erasca reiterated a 1L PDAC Phase 3 in 1H 2027.
+  - **It is still Phase 1, cross-trial, and not a "compelling" competitor dataset on the sell-side's own reading. Not met, marginally closer.**
+- **Q4 consensus (W47's gap 2):**
+  - Individual broker estimates (SECONDARY): Truist $287M, Leerink about $440M, RBC $426M, TD Cowen $460M, Evercore about $500M, Jefferies $527M.
+  - D2 recorded consensus at $406M on 11-23.
+  - **Criterion 4's "consensus Q4 below ~$350M" is not met.** Truist alone is below it.
+- **Q4 disclosure (W47's gap 3):** no plan to pre-announce was found, so criterion 1 is likely unmeasurable before 2027-01-15. This is unchanged.
+- **Supportive:**
+  - Commercial availability in Germany and Austria on 12-04 (CONFIRMED).
+  - Target moves: Goldman raised $267→$285 (11-23), LifeSci raised $315→$338 (12-04), and RBC $321, TD Cowen $270 and BofA $274 were maintained. Bernstein reiterated Hold at $179 (11-30). There are no cuts (SECONDARY).
+  - Payer coverage is still reported as over 90% of covered lives reimbursed.
+- **Criteria:** 1 not met, likely unobservable in-window; 2 not met, marginally closer; 3 not met; 4 not met; 5 not met.
+- **Recommendation: hold.** The residual gap is weekly Rasonque Rx data, which no free source provides.
 
 ### DDOG — HOLD
 
 - **Thesis:** the overhang from the largest AI customer's usage cut was over-discounted.
-- **RBC conference, 11-18** (CFO, transcript, SECONDARY):
-  - The largest customer is at its contractual minimum and has "tried to insource". This is **the same disclosure as the Q3 print**, not new.
-  - Growth excluding that customer accelerated from 36% in Q2.
-  - Large-customer gross retention is in the upper 90s.
-  - AI-native customers are "increasingly choosing to outsource" with longer commitments.
-- **11-20:** −5.5%, with no company news found. The cause was the AI and software rout: Nasdaq −5.3% and Anthropic down 8–9% on its second trading day.
-- **Peer:** PANW raised its forecast.
-- **Criteria:**
-  1. Largest customer: not met (status quo).
-  2. Other AI natives cutting, or AI-lab financing stress: **moved closer.** OpenAI cut its funding target by about $10B (SECONDARY), and AI-financing stress is the market theme. No named customer cut was found.
-  3. Guide, departure or peer slowdown: not met. No Snowflake, Dynatrace or Cloudflare print was found in the window.
-- **Hold.** At −13.8% this is the AI-cluster name with the deepest loss. The loss is beta and theme, not a thesis break.
+- **Tape:** 157.37 (11-20) to **186.54 (12-04)**, +2.1% against cost. The 12-03 close of 190.53 was the window high.
+- **Company (UBS conference, 12-01, SECONDARY):**
+  - Growth outside the largest customer is holding in the mid-30s; non-AI growth is in the high 20s.
+  - This repeats the Q3 framing and is not new disclosure.
+  - The CTO sold 44,410 shares on 11-23 under a 10b5-1 plan. Criterion 3 names CEO/CFO departure, so this does not apply.
+- **Criterion 2 — the slow-burn item:**
+  - FT (12-01): OpenAI cut its raise to up to $20B at a $1.25T valuation, from $30B at $1.4T or more.
+  - The Information (12-01/02): 2026 cash burn about $45B against a $25B plan, but over $100B of cash on hand at the end of Q3.
+  - WSJ (12-03/04): OpenAI's annualised revenue was flat at about $50B, about 20% short of its Q4 target. AI names sold off on 12-04; DDOG fell 2.1%.
+  - All SECONDARY.
+  - **No named AI-native customer has cut usage, and no lab has cut capex. Narrative moved closer; the criterion is not met.**
+- **Peers:**
+  - Snowflake 8-K (12-02, CONFIRMED): product revenue +45%, a fourth straight quarter of acceleration, and a raised guide.
+  - Dynatrace at UBS: slightly light on deal timing, a CFO change, and no price war.
+  - AWS re:Invent added CloudWatch features (bundled competition, no pricing action).
+- **Criteria:** 1 not met; 2 not met but closer on narrative; 3 not met, as peers are accelerating.
+- **Recommendation: hold.** Watch item: one named AI-lab usage or contract cut would engage criterion 2. D1 detects that on the day.
 
 ### ECG — HOLD
 
-- **Thesis:** Everus was de-rated on AI-infrastructure contagion plus the post-election data-centre-policy shock. Fundamentals are intact: Q3 backlog was $5.48B (+86%) and FY26 guidance was raised (issuer, CONFIRMED).
-- **11-20:** −8.7% on about 1.4x the 11-19 volume, with no company news found.
-- **Policy, mixed:**
-  - Texas's environmental regulator (TCEQ) resumed data-centre permits on 11-18 (SECONDARY). That works against criterion 2.
-  - The Texas governor-elect's pledged moratorium covers new approvals and takes effect from January.
-  - Federal moratorium bill S.4214 has had no action (SECONDARY).
-- **Financing:** NVIDIA's Q3 FY27 beat came with a "disciplined" financing-guarantee stance. Its CEO resigned on 11-12. On 11-20 there were reports of an SEC accounting examination (SECONDARY, unverified).
-- **Criteria:**
-  1. Guide or backlog: not met.
-  2. Statewide freeze reaching permitted projects: not met.
-  3. Hyperscaler or NVIDIA pullback: moved closer on narrative. No announced pullback.
-  4. Close below $70.44 on volume: 76.59, 8.7% above the line.
-  5. Executive or accounting event: not met.
-- **Hold.** Note for later cycles: the 2027 Texas moratorium is the slow-burn risk to watch.
+- **Thesis:** the de-rating on data-center moratorium headlines over-discounted Everus's backlog.
+- **Tape:** 76.59 (11-20) to **88.40 (12-04)**, +6.8% against cost. The 11-25 intraday low was 73.02, so the 70.44 review level was not touched.
+- **Policy (criterion 2, slow-burn, all SECONDARY):**
+  - Texas lifted its environmental permit pause by 11-17.
+  - Governors-elect in TX (Hinojosa), GA (Bottoms) and OH (Acton) have pledged pauses or moratoria on new permits. Hinojosa has acknowledged she cannot stop projects already under construction.
+  - Local actions: Bulloch County, GA extended its moratorium to June 2027; Denton, TX passed a 90-day pause.
+  - DBS (11-20) expects new state approvals to freeze from January 2027.
+  - **No statewide freeze reaching already-permitted or under-construction projects exists, and no federal bill has advanced.** The inaugurations and executive orders from January are the slow-burn watch.
+- **Capex (criterion 3, SECONDARY):**
+  - No hyperscaler or Nvidia 2027 pull-back has been announced. Moody's (12-01) projects over $1T of 2027 capex.
+  - TrendForce (12-04) cut its 2027 GPU shipment growth forecast to about 30%.
+  - OpenAI's financing stress is as described under DDOG.
+- **Company:** no 8-K and no guidance change. FY26 guidance is $5.0–5.1B revenue and $485–495M EBITDA. An unexplained 1.23M-share day on 11-30 came on a +2.8% move.
+- **Criteria:** 1 not met; 2 not met (watch January executive orders); 3 not met (narrative mixed); 4 not crossed; 5 not met.
+- **Recommendation: hold.**
 
 ### MTRN — HOLD
 
-- **Thesis:** a beat-and-raise that was sold off as a momentum unwind. The FY26 adjusted EPS guide of $7.10–7.40 was raised on 11-04 (issuer, CONFIRMED).
-- **11-20:** −10.0% with chip equipment. Lam Research, Applied Materials and KLA each fell about 10%, and the new US AI-chip export controls dated 11-19 are reportedly hitting the supply chain more broadly than expected (Nikkei Asia, SECONDARY). Scope against MTRN's products is unverified.
-- **Analysts and filings:** no downgrade since 11-05. Consensus median target is about $256. No equity issue or acquisition.
-- **Criteria:**
-  1. Q4 or guide: not met.
-  2. Semiconductor capex or export rules: **moved closer**, unverified.
-  3. Customer, outage or issuance: not met.
-  4. Downgrade on orders: not met.
-- **Hold.** Gap: the scope of the 11-19 export-control rule and whether it touches Materion's electronic materials.
+- **Tape:** 182.47 (11-20) to **209.46 (12-04)**, +7.5% against cost.
+- **8-K, 12-04 (CONFIRMED, Item 5.02):** the General Counsel retires effective 12-07 and has a named successor. This is not a criterion event.
+- **Export controls (criterion 2):**
+  - The BIS interim final rule on remote access to advanced semiconductors took effect 11-19 (Federal Register, CONFIRMED). It covers chips, compute access and foundry orders, and nothing found reaches materials suppliers.
+  - TSMC has reportedly paused some Chinese ≤16nm orders (SECONDARY).
+  - **The rule is not a materials-demand hit on the evidence. Watch item.**
+- **No customer capex or wafer-start cut.** SEMI shows equipment spending +14% for 2027 (SECONDARY). No analyst action since KeyBanc's target cut to $232 (Overweight) on 11-05.
+- **Criteria:** 1 through 4 not met.
+- **Recommendation: hold.**
 
 ### ROK — HOLD
 
-- **Thesis:** an industrial de-rated on the 11-05 rout day.
-- **Investor Day, 11-18:** criterion 1 was not met and the thesis was reinforced. Management reaffirmed FY27 guidance of $14.50–15.50 and set a ~25% enterprise-margin midpoint, up from 22%.
-- **Slow-burn evidence:**
-  - Post-Investor-Day targets were mixed (SECONDARY):
-    - Cuts: JPMorgan $426 → $400 and TD Cowen $400 (Hold).
-    - Raise: Mizuho $375 → $415.
-    - Reiterations: KeyBanc $510, BofA $500 and Morgan Stanley $435.
-  - No downgrade. FY27 consensus is about $15.05 (Wells Fargo), against the ~$14.55 line.
-  - The 11-18 S-3ASR covers **debt securities only** (SEC, CONFIRMED), so it carries no dilution.
-  - Rockwell signed to buy AGILOX, a mobile-robot maker, on 11-18 (issuer, CONFIRMED). The price is undisclosed and the deal is outside guidance.
-  - The CEO bought about $1.5M of stock on 11-09. The only selling is a 10b5-1 sale by the Treasurer.
-- **11-20:** −5.5% to **361.93**, with no company news.
-- **Criteria:**
-  - (1), (2), (3), (4) and (5) not met.
-  - (6) close below $360 *on news*: 361.93 is 0.5% above the line. The 11-20 move had no ROK news, so a sub-$360 print without news would not meet the "on news" condition. That is D1's call on the day.
-- **Hold.**
+- **Tape:** 361.93 (11-20) to **402.62 (12-04)**, +2.1% against cost. The 11-20 intraday low was 360.47, so the $360 review level (criterion 6) was not breached.
+- **Investor Day follow-through (SECONDARY):**
+  - Guidance was reaffirmed: enterprise margin midpoint about 25%, organic framework 5–8%.
+  - **FY27 consensus adjusted EPS is $14.97**, above criterion 2's ~$14.55 line.
+  - Analysts: Wells Fargo Equal Weight at $426, Mizuho raised to $415, KeyBanc Overweight at $510. No downgrade.
+- **Tariffs (criterion 3):** FY26 10-K (11-12, CONFIRMED): CBP paid $103M of IEEPA refunds, and the $85M customer refund program completes in 2027. No incremental liability.
+- **Insiders (criterion 5):**
+  - The CTO sold 2,980 shares under a 10b5-1 plan on 11-30. The treasurer sold 500 shares on 11-12. The CEO **bought** 4,000 shares on 11-09.
+  - No CEO or CFO sale, so criterion 5 is not met.
+- **Criteria:** 1 through 6 not met.
+- **Recommendation: hold.** The minor residual is that Emerson and Siemens December commentary was not specifically searched.
 
 ### EXPE — HOLD
 
-- **Thesis:** a soft Q4 guide (bookings growth of 3.3–5.2%) inside a raised full year, with a geopolitical overhang.
-- **New 11-20:** Bernstein cut its target from $310 to $261 and kept Market Perform (SECONDARY, several aggregators). EXPE fell only 1.8% against SPY's −3.6%.
-- **Slow-burn evidence:**
-  - Booking's Vayo AI agent books whole trips **on Expedia's own site**. That is OTA-channel AI, not the supply-bypassing launch criterion 3 describes.
-  - No peer guidance cut. Airbnb was upbeat on 11-06 (Reuters, CONFIRMED).
-  - No downgrade wave; Bernstein's is one target cut.
-- **Gulf escalation, 11-21 (Euronews/Al Jazeera, Bahrain-confirmed):** Iranian strikes on US bases in Bahrain, and tankers attacked near Hormuz (via UKMTO, SECONDARY).
-  - No airspace closure or new travel advisory was found.
-  - Brent settled about $92.5 on 11-20, which does not meet the "spike materially above" test.
-- **Criteria:**
-  1. Guide or peer cut: not met.
-  2. Gulf escalation, fuel spike or advisories: **moved closer** on the 11-21 weekend escalation. D1 owns the Monday reading.
-  3. AI bypass: not met.
-  4. FY27 EBITDA cut over 5% or a downgrade wave: not met. The FY27 EBITDA consensus was not checked (gap).
-- **Hold.**
+- **Tape:** 234.96 (11-20) to **258.23 (12-04)**, +0.5% against cost.
+- **Company:**
+  - **Kiwi.com acquisition announced 11-25** (BusinessWire, CONFIRMED). Terms were not disclosed and close is expected in 1H 2027. It is the fourth 2026 deal; BTIG estimates more than $1B in total. Criterion 4 of this entry does not name M&A.
+  - B2B partner additions announced 12-01 (CONFIRMED).
+  - The Q4 B2B growth step-down was already known from the 11-04 call.
+- **Data breach:**
+  - A third-party supply-chain breach was confirmed 11-12. The extortion group claims about 830M loyalty rows; this is an interested-party claim and **UNCONFIRMED**.
+  - No 8-K was found. A class action is being explored.
+  - It maps to no criterion. It is noted as a slow-burn reputational item only.
+- **Gulf (criterion 2):**
+  - Hormuz attacks have intensified, the US Embassy in Bahrain warned of possible airspace closures (12-02), and Saudi-route suspensions run through 12-31.
+  - **No Gulf airspace closure and no fuel spike:** Brent was 91.63 on 12-04, within the 90–95 band, and WTI about 82 (both SECONDARY).
+  - **Not met, marginally closer.**
+- **Criterion 3 (AI bypass):** no new launch. Booking said agentic traffic is "significantly below 1%".
+- **Analysts:** BTIG Buy at $400 (12-01). Consensus Hold at about $316. No downgrade wave.
+- **Criteria:** 1 not met; 2 not met but closer; 3 not met; 4 not met on the visible evidence.
+- **Recommendation: hold.** Residual: FY27 EBITDA consensus could not be read, because FMP `analyst` is denied on the plan tier.
 
 ### RELY — HOLD
 
-- **Thesis:** a de-rating on decelerating guidance.
-- **Q4 guide:** revenue growth of +20–21%. The CFO said FY27 revenue growth is in the "high teens". That implies about $2.35B, above the ~$2.28B line; this is W3's inference, not consensus.
-- **Analysts:** no target cut or downgrade. KeyBanc reiterated $32 on 11-17 and BofA has $29 (11-16). FY27 EPS consensus is about $1.65, against the ~$1.50 line (SECONDARY).
-- **Insiders:** a director's 10b5-1 sale of 5,000 shares at about $23.75 (Form 144, SECONDARY).
-- **Peers:** Western Union hit lows after it terminated the Intermex deal. That is a deal story, not a guidance cut, so criterion 5 is not met.
-- **Price:** 11-20 close 19.83, −11.4%. The tape is fintech beta.
-- **Criteria:** all five not met. Criterion 3 (remittance tax and immigration enforcement) stays a watch item.
-- **Hold.** Gaps:
-  1. The FY27 revenue consensus figure.
-  2. A buyback-status check, which was searched only partially.
+- **Tape:** 19.83 (11-20) to **24.17 (12-04)**, +8.0% against cost.
+- **CEO open-market buy:** 50,000 shares at about $21.78 on 11-30, about $1.09M (Form 4 via TIKR, SECONDARY).
+- **UBS, 12-01 (SECONDARY):**
+  - Q4 revenue growth of 20–21%, consistent with the 11-04 guide of $531–533M (CONFIRMED).
+  - FY27 revenue growth "high teens", at the lower end.
+  - No pre-announcement.
+- **Analysts and consensus:**
+  - Oppenheimer initiated at Outperform with a $30 target (12-03). No cuts.
+  - FY27 consensus: revenue about $2.30–2.36B against the criterion line of about $2.28B (**thin margin**); EPS $1.65–1.76 against about $1.50.
+- **Peers:** Western Union is on track for guidance. Wise's FCA filing (11-12, CONFIRMED) puts it in the upper half of its range. No sector re-pricing.
+- **Remittance tax:** still 1%, with no new legislation.
+- **Criteria:** 1 through 5 not met. Criterion 1's revenue leg is the closest.
+- **Recommendation: hold.**
 
 ### IRTC — HOLD
 
-- **Thesis:** the slip of the Zio MCT filing to 2027 was over-punished at −30.7%.
-- **The week supports the thesis:**
-  - The $100M accelerated buyback (8-K, CONFIRMED) was already seen by D1.
-  - A director bought about $764K near $96.67 (SECONDARY).
-  - CFO at Jefferies on 11-19: Zio Monitor growth is "durable", VitalConnect launches in Q1 2027, and the MCT filing is still "2027".
-  - The legacy securities class action reached final judgement at $45M on 11-20. That is the old 2022–24 case, already accrued; **it is not a new filed complaint.**
-- **Criteria:** all seven not met.
-  - **Criterion 5 is unverified.** The CY2027 Physician Fee Schedule final rule (CMS-1848-F, out on 11-04 and published 11-09) cuts the conversion factor by 2.3%. The proposed rule had raised ambulatory ECG rates by about 3%. The final rates for CPT 93243, 93247 and 93229 were **not retrieved**, so this stays open. Gap: the CMS Addendum B RVU file.
-- **Hold.** It is the one tranche above cost and outperformed the tape.
+- **Tape:** 97.74 (11-23) to **101.00 (12-04)**, +10.5% against cost. The low close was 96.70, so the $80 level was not near.
+- **Zio MCT (criterion 1):**
+  - At Evercore and Citi (12-01/02, SECONDARY), management reaffirmed a "2027" submission but was "intentionally vague on timing". It prioritised MCT behind the integrated AT plus VitalPatch launch.
+  - **This is softer than "H1 2027" but is not a slip beyond 2027.**
+  - Warning-letter remediation is described as complete, awaiting reinspection.
+- **DOJ (criterion 2):** talks were called "constructive", with resolution expected within "the next couple of quarters". No charge and no amount.
+- **Outlook (criterion 3):**
+  - 2027 framework: Zio Monitor growing mid-teens, Zio AT roughly flat, EBITDA at least 16%.
+  - Zio AT flat sits at the boundary of "worse than flat", not past it.
+  - No pre-announcement. Formal guidance is due early 2027.
+- **CMS (criterion 5), checked by the orchestrator this run:**
+  - The CY2027 PFS final rule CMS-1848-F went on display **2026-11-04** and was published 11-09 (CMS page, CONFIRMED). That is before this tranche's 11-16 entry.
+  - The proposed rule had codes 93243, 93247 and 93229 at roughly +3% (MDDI, SECONDARY). iRhythm's comment letter asked CMS to finalise as proposed.
+  - The conversion factor falls from 33.4009 to 32.6286 for 2027 (CMS fact sheet, CONFIRMED).
+  - No report of a final-rule cut to the ambulatory ECG codes was found. **Not met.** The exact final per-code rates (RVU27A) were not extracted.
+- **Analysts:** Citi Hold at $124 (12-03); BofA Buy at $150 (12-04).
+- **Criteria:** 1 through 7 not met.
+- **Recommendation: hold.**
 
 ### ARQT — HOLD
 
-- **Thesis:** a growth de-rating of a company whose guidance was intact. FY26 revenue guidance of $535–545M was raised on 11-04 (issuer, CONFIRMED).
-- **Vitiligo Phase 2 has not read out.** It is due in Q4 2026 and is the main binary event inside the hold window.
-- **Moved slightly closer on criterion 4 (dilution):** the 11-04 10-Q discloses that the ATM program was **upsized to $200M** in November (CONFIRMED). No usage has been disclosed.
-- **Analysts and IQVIA data:** no downgrades; TD Cowen raised its target to $40 on 11-05. No IQVIA weekly TRx data after the Q3 deck was found (gap).
-- **Price:** 11-20 close 26.36, −6.5%, with no company news.
-- **Hold.** Gaps:
-  1. Weekly ZORYVE TRx data.
-  2. ATM draw-down, visible in the 10-K.
-
-### MCY — HOLD
-
-- **Thesis:** an over-reaction to a non-operating, rate-driven mark on the investment book.
-- **11-20 price:** 81.43 (−1.4%) on the week's highest volume. The day's low was the close.
-- **Slow-burn:**
-  - California's Insurance Commissioner-elect plans to review the outgoing commissioner's Sustainable Insurance Strategy, which enabled recent rate increases (SECONDARY). That is a forward risk to criterion 2, and no filing decision has been made.
-  - The 10-year Treasury yield actually *fell* to 4.92% on 11-20, down from 5.12% on 11-16 (Treasury par, CONFIRMED).
-  - AM Best kept the US personal-lines outlook stable on 11-18. That is segment-level.
-  - A director bought 750 shares around 11-06 to 11-09.
-- **Criteria:**
-  - (2) moved closer as a forward risk.
-  - (3) moved further away this week.
-  - (5), close below $79: 81.43 is 3.1% above the line.
-  - All others not met.
-- **Hold.**
+- **Tape:** 27.66 (11-23) to **29.86 (12-04)**, +5.9% against cost. On 12-01 the stock fell 4.3% on the window's heaviest volume (1.36M) with no news found.
+- **FDA OPDP untitled letter (RAPS, 12-02, SECONDARY):**
+  - It cites a Good Morning America ZORYVE segment for omitting risk and overstating "immediate relief". The video has been removed.
+  - This is a **promotional** action. Criterion 6 names a "safety/label or payer-coverage action", so it is not met.
+  - It touches the marketing push behind criterion 3 and is noted as slow-burn.
+- **Vitiligo Phase 2:** topline due by year-end 2026 (CONFIRMED). This is the binary event, and D1 owns it on the day.
+- The ATM was upsized to $200M with none used as of the 10-Q (CONFIRMED). No weekly TRx data since the Q3 deck.
+- **Criteria:** 1 pending; 2 through 6 not met; 3 unmeasured.
+- **Recommendation: hold.**
 
 ### SM — HOLD
 
-- **Thesis:** a minor guide trim punished as oil beta.
-- **The week:**
-  - Brent fell 3.5% and WTI 5.6% on the week, their third straight weekly decline, on an IEA surplus and Hormuz flows recovering (SECONDARY).
-  - 11-20: SM −2.6% with its exploration-and-production peers.
-- **Analysts:** KeyBanc reiterated Overweight at $46 on 11-20, citing debt reduction. Seaport upgraded Sell to Neutral on 11-16. Wall Street Zen's quant rating went to Hold on 11-21.
-- **Uinta:** analysts flag that Uinta takeaway constraints "may persist into 2027" (Seeking Alpha, SECONDARY). Nothing has come from the company, and February's 2027 guidance is the test for criteria 1 and 2.
-- **Criteria:** all four not met.
-- **Hold.**
+- **Tape:** 28.11 (11-23) to **29.60 (12-04)**, −8.7% against cost.
+- **Company and oil:**
+  - **The $0.22 dividend was declared unchanged on 11-30** (CONFIRMED). That is criterion 3's dividend leg, affirmatively not met.
+  - No 8-K since 11-04. The Uinta terminal expansion is still on for Q1 2027, and 2027 guidance comes in February.
+  - The Q3 10-Q flags a 106-well gathering commitment, due 12-31, that will probably not be met; SM believes the shortfall is excused. Watch item, not a criterion.
+  - Brent was 90–95 over the window and WTI about 82–84.
+  - An interested-party blog attributes November's slide to selling by former Civitas holders and tax-loss selling (UNCONFIRMED).
+- **Criteria:** 1 through 4 not met.
+- **Recommendation: hold.**
 
 ### SYY — HOLD
 
-- **Thesis:** a sales-only guide trim with profit guidance intact.
-- **Guidance and deal:**
-  - FY27 adjusted EPS and local case-volume guidance were reiterated on 11-03.
-  - The Restaurant Depot acquisition is "under federal review", with political pushback (SECONDARY). No FTC suit or second request was found, and closing is targeted for fiscal Q3.
-- **Management:** the 11-17 8-K covers the Chief HR Officer moving to an adviser role. That is not a CEO or CFO change.
-- **Analysts:** Guggenheim reiterated Buy at $90 on 11-17; Citi trimmed to $84.
-- **Peers:** PFGC reiterated its FY27 guidance on 11-19; no peer guidance cut.
-- **Price:** 11-20 +1.3%, an up day for a defensive name in a −3.7% tape.
-- **Criteria:** all four not met.
-- **Hold.** Gap: a primary-source check of the FTC status.
+- **Tape:** 78.17 (11-20) to **83.38 (12-04)**, +6.6% against cost. Price-level and mechanical evaluation belong to D1 on its first run back, per step 6.
+- **FTC (criterion 2):**
+  - No new development. The second-request response was substantially complete as of 11-03, and close is expected by fiscal Q3 2027 (CONFIRMED).
+  - The Independent Restaurant Coalition and some members of Congress oppose the deal (SECONDARY).
+  - No suit and no divestiture demand.
+- **Guidance and analysts:**
+  - FY27 adjusted EPS growth of 9–11% and local volume of about 2.5% were reiterated 11-03.
+  - Bernstein Hold at $85 (12-02). JPM and Citi made single-firm trims before the window.
+  - No cascade.
+- **Traffic (criterion 4):** restaurant traffic was about −2% (Sysco 10-Q), at the line. But Sysco local cases rose 2.7%, and USFD and PFGC have not cut volume guides. **Not met. The two-legged criterion needs both legs.**
+- **Criteria:** 1 through 4 not met.
+- **Recommendation: hold.**
 
 ---
 
 ## STEP 4 — SECTOR AND MACRO CONTEXT
 
-### 4a. The tape: from VIX NORMAL to a correction in five sessions
+### 4a. The tape: from VIX ELEVATED back to calm, then a jolt on 12-04
 
-IBKR regular-session daily bars. The 11-16 to 11-19 bars match `state.signal_marks_curated` to the cent. The 11-20 bar is **provisional**: D2a has not ingested it, so per the warehouse-first clause it is sourced externally.
+**Closes.** 11-20 to 11-24 are from the warehouse; 11-25 onward are from FMP `chart`, external and SECONDARY. FMP agrees with the warehouse on all nine overlapping values.
 
-| Session | SPY | ^VIX | VIX band | Driver (graded) |
-|---|---|---|---|---|
-| 11-13 | 754.37 | 19.30 | NORMAL | — |
-| 11-16 | 739.95 | 22.91 | NORMAL | Entry day. Risk-off. Outages story (SECONDARY) |
-| 11-17 | 732.44 | 25.46 | **HIGH** | NVIDIA Q3 FY27: revenue $115.8B (+103%), Q4 guide ~$130B. Shares fell on the governance crisis (SECONDARY) |
-| 11-18 | 730.20 | 24.56 | NORMAL | FOMC minutes: nearly all members see a December 25 bp hike, two floated 50 bp (AP, CONFIRMED) |
-| 11-19 | 715.87 | 28.44 | HIGH | Anthropic IPO priced at $83, closed +17% then faded. S&P −2.0% (Reuters, CONFIRMED). New US AI-chip export controls (SECONDARY) |
-| 11-20 | **689.81** | **35.89** | HIGH (prov.) | S&P −3.7% to 6,910 (seventh straight loss), Nasdaq −5.3%. NVIDIA −14%, AMD −13%. Reports the SEC is examining NVIDIA's accounting (SECONDARY). Both S&P and Dow in correction (Yahoo Finance, CONFIRMED prices) |
+| | 11-20 | 11-23 | 11-24 | 11-25 | 11-27 | 11-30 | 12-01 | 12-02 | 12-03 | 12-04 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| SPY | 689.81 | 722.29 | 718.78 | 716.70 | 728.32 | 732.92 | 739.05 | 738.86 | 739.18 | 728.08 |
+| ^VIX | 35.89 | 26.62 | 26.36 | 28.29 | 23.81 | 21.96 | 19.26 | 18.38 | 18.46 | 21.67 |
+| Brent | 92.57 | 89.37 | 91.40 | 94.61 | 90.84 | 90.44 | 94.79 | 95.33 | 92.94 | 91.63 |
 
-- The VIX intraday high on 11-20 was 40.03.
-- One outlet's 37.43 VIX close disagrees with IBKR and Yahoo (35.89). W3 uses IBKR.
+**What happened.**
+- The 11-20 correction low reversed hard: SPY rose 4.7% on 11-23, and the VIX fell back below 20 by 12-01.
+- **12-04:** S&P −1.2% and Nasdaq −2.4%, with the VIX +17%. The causes were the WSJ report on OpenAI's revenue shortfall and November payrolls of **−6k** against about +88k expected, with 78k of downward revisions (SECONDARY).
+- That is the first macro evidence in this book's life of an **AI-financing narrative turning** and a **labour market rolling over at the same time**.
 
-### 4b. Rates and the Fed — hawkish talk, falling yields
+### 4b. Rates and the Fed — a hiking cycle into a negative payroll print
 
-- **Treasury par, 11-20 (CONFIRMED):** 2Y **4.63%**, 10Y **4.92%**, 30Y 5.31%.
-  - On the week, the 10Y fell 5.12 → 4.92 and the 2Y fell 4.83 → 4.63.
-  - The flight to quality outweighed the hawkish minutes.
-  - The warehouse's own read on 11-19 was 10Y 5.04 / 2Y 4.76 (`SUSTAINED_INVERSION` NOT-SUSTAINED).
-- **December 8–9 FOMC:** roughly 95% hike odds (CME FedWatch via a secondary source). One source also prices a January hike.
-- **Fed speakers:** Waller (50 bp possible), Daly, Paulson, and Cook on 11-20 ("too accommodative"), all SECONDARY.
-- **For Strategy C:** the `thesis-FOMC-C-20261130` item, due 11-30, now faces a fully priced 25 bp hike. Its criterion-2 divergence would have to be about size (25 vs 50 bp) or the path afterwards. W3 does not construct it.
+- The FOMC on 12-09 has a 25 bp **hike** about 96% priced (CME FedWatch on 12-04, SECONDARY), with a January follow-up about 70% priced.
+- October PCE was 3.8% and core 3.3%. November CPI is due 12-10.
+- The 10-yr was about 5.02% and the 2-yr about 4.80% at the 12-04 close (SECONDARY).
+- **Thesis-mechanics read:** a hike into negative payrolls is the classic setup for a growth scare.
+  - The B book's rate-sensitive names are MCY (duration, criterion 3 at 5.5%), RELY and EXPE (consumer), and SYY (restaurant traffic).
+  - Their criteria are about **company or peer guidance**, not macro prints. The macro read stays context, not invalidation, until it reaches a guide.
 
-### 4c. The shock price leg — still `latent` and retraced
+### 4c. The shock price leg — `latent`, inside the plateau band
 
-From `state.shock_price_leg_status` (`bigquery/263`), read this run:
-- Constants: anchor 2026-08-01, baseline 84.73 (N = 43), peak 116.72, midpoint **100.725**.
-- Through 11-19 the leg is `price_leg_elevated` FALSE with basis `retraced`, and `plateau_band_holds` is FALSE every day.
-
-| mark_date | `brent_close` | plateau median | Source |
-|---|---|---|---|
-| 11-13 | 95.84 | 95.83 | warehouse |
-| 11-16 | 91.76 | 95.21 | warehouse |
-| 11-17 | 93.46 | 94.03 | warehouse |
-| 11-18 | 91.44 | 93.11 | warehouse |
-| 11-19 | 92.70 | 92.73 | warehouse (FMP, ingested 11-19 22:43Z — provisional same-evening) |
-| 11-20 | ~92.49 (Jan contract settle) | — | EXTERNAL, secondary (Investing.com). WTI 82.40 |
-
-- **Week:** Brent −3.5% and WTI −5.6%, the third weekly decline. Closest approach to the midpoint was about 4.9 (on 11-13). Every session since entry has been ≥ 7.3 below it.
-- **Vendor-revision note, not a defect:** Reuters gives the 11-19 Brent settle as 91.98, against the warehouse's FMP same-evening 92.70.
-  - `events.signal_marks` shows a single ingest at 22:43Z on 11-19 with no restatement yet.
-  - Under D2a's VENDOR REVISES THIS SERIES rule the same-evening figure is provisional, and a later restatement is expected and is not a defect.
-  - The 0.72 gap does not move `brent_peak` or the midpoint.
-- **Shock channel 11-18 → 11-22.** Evidence for the scorer; W3 does not adjudicate it.
-  - **CONFIRMED:**
-    - UKMTO: a tanker was hit in the engine room near Khasab on 11-18/19.
-    - JMIC: four attacks in 96 hours.
-    - SPA / Saudi civil defence: a Houthi strike on the Public Investment Fund office in Riyadh, 11-19.
-    - Bahrain confirmed attacks on 11-21.
-    - CENTCOM denied an F-16 damage claim.
-  - **SECONDARY:**
-    - Two to three tankers struck exiting the Gulf on 11-21 (UKMTO via Al Jazeera and Euronews).
-    - Witkoff and Kushner met Qatari officials in Berlin on 11-19 (Axios).
-  - **UNCONFIRMED:**
-    - The Iranian navy says tankers hit mines (11-19, 11-21).
-    - The IRGC claims hits on four US bases in Bahrain and on Patriot batteries (11-21).
-    - Iran says reopening Hormuz would be "not difficult" on its terms, after a Qatari visit to Tehran on 11-21.
-    - More than 14 Iranian tankers are said to be massing to break the blockade.
-  - **No ceasefire, deal or lifting of the blockade is in force.**
-  - The 11-21 weekend escalation post-dates M1R's 11-18 sweep. Whether any of it is a `Qualifying shock event` is for M1R or M1a to measure.
-  - **W4 must not route this to M1a (blinding).**
+- `state.shock_price_leg_status` at its last mark (2026-11-24): state `latent`, baseline 84.73, peak 116.72, midpoint 100.725, plateau median 92.635. `plateau_band_holds` TRUE and `price_leg_elevated` FALSE.
+- The view has not been refreshed since 11-24, because D2a has not run. **The external Brent closes from 11-25 to 12-04 (90.44–95.33) stay below the 100.725 midpoint and around the plateau median.**
+- So on the external leg the mechanical price-leg proxy would not have flipped elevated in the dark window. D2a recomputes from the curated series on resumption, and that is authoritative.
+- **Geopolitics (SECONDARY):**
+  - The Hormuz conflict is ongoing, with no ceasefire.
+  - Iran says the strait stays closed until its demands are met. A US blockade of Iranian ports is in place.
+  - At least 15 commercial ships were struck between mid-November and month-end (NYT).
+  - An IRGC claim of five tankers on fire on 12-05 is an interested-party claim and UNCONFIRMED.
+  - **Brent has not responded beyond the 90–95 band.** The market is treating the strait as already priced.
+- W1 records an open `geopolitical_qualifying_event` regime-refresh request (trigger_run_start 2026-11-23). That is M1/D2a's.
 
 ### 4d. Thesis-mechanics read for B
 
-- B's 14 theses are post-event mean-reversion bets with 60-day clocks.
-- The week's tape has added a market-wide drawdown roughly equal to the book's own loss. That is the generic risk B's criteria explicitly mark as "not exit-triggering".
-- What *is* thesis-relevant, and recorded above per name, is narrower:
-  - the AI-financing narrative, which bears on DDOG, ECG and MTRN;
-  - the 11-19 export controls, which bear on MTRN;
-  - Erasca's data, which bears on RVMD;
-  - Gulf escalation, which bears on EXPE.
+- B's edge is post-event over-reaction reverting. It did revert: 10 of 14 tranches are above cost, after being bought into the 11-16 to 11-20 correction.
+- The **laggards are the names with no company-specific catalyst to re-rate on** (ANDE, MCY, SM). Their entries all classify that state as non-exit-triggering.
+- The AR_orc DO-NOT-ACTIVATE router verdict for B (`be6252e3`, 11-22) governs new entries, not these holds.
 
 ---
 
 ## STRATEGIES A, C AND E — no position
 
-- **A:** DO-NOT-ACTIVATE on both planes. W1 owns the census of 47 A watchlist rows.
-- **C:** HYBRID ACTIVATE (FOMC-only). It holds nothing. Its one pending item, `thesis-FOMC-C-20261130`, is due 11-30 for the 12-09 decision (see §4b).
-- **E:** DO-NOT-ACTIVATE — PENDING `div-E-202611-3` (attacker verdict: SURVIVES narrowly). It held no position through its brief 11-16 ACTIVATE window.
+`state.current_positions` has no A, C or E rows. There is nothing to review.
 
 ---
 
-## CORRECTING THIS ROUTINE'S OWN PRIOR FILE
-
-1. **W46's headline said "B ACTIVATE … 451 items … nothing has acted on it yet".** D2 worked the drain on 11-15:
-   - 14 GO;
-   - 224 NO-GO and 216 NO-ACTION (lapsed windows), plus the CAI/FIG/WMS NO-GOs.
-
-   So the "unworked" state W46 described ended within about 14 hours of that file.
-2. **W46 said "VIX stayed NORMAL all four unrecorded sessions" and E was pending `div-E-202611-2`.** Both were true when written.
-   - `div-E-202611-2` then resolved **ACTIVATE** on 11-16 (`cbd791c4`).
-   - The 11-17 VIX HIGH close de-risked B and E within one session.
-
-   This was later events, not a W46 error.
-3. **W46 quoted the 10Y "above 5.1%" and 2Y ~4.87%.** Both were right at the time (warehouse 11-19 10Y 5.04). By 11-20, yields had *fallen* 20 bp on the week (§4b).
-
 ## COVERAGE STATED HONESTLY
 
-- **Warehouse (measured):**
-  - positions, position events, open orders, open queue;
-  - roster and `state.current_regime`;
-  - `state.shock_price_leg_status` and `events.signal_marks` (BZUSD);
-  - the decision log since 11-15 09:14Z (528 rows, incl. D1 add-candidate, screen and D2 router rows);
-  - run log, open alerts and `div-*-202611-3` queue rows.
-- **IBKR (free):** daily bars for all 14 names plus SPY and ^VIX through 11-20, and one `search_contracts` call. The 11-16 to 11-19 closes match D1's.
-- **External:** 27 Parallel `web_search` calls across four Sonnet sub-agents with disjoint subject sets (ANDE/SM/MCY/SYY 5, ARQT/NRIX/RVMD/IRTC 9, DDOG/ECG/MTRN/ROK 8, EXPE/RELY/macro 5). There were 0 `web_fetch` and 0 FMP calls. No call errored and the search guard never tripped.
-- **Not done or not found:**
-  - no primary EDGAR sweep (filing status comes from search and aggregators);
-  - ethanol board crush;
-  - CY2027 PFS final ambulatory-ECG rates;
-  - IQVIA ZORYVE weekly TRx;
-  - RVMD Q4 consensus;
-  - EXPE FY27 EBITDA consensus;
-  - RELY FY27 revenue consensus;
-  - the scope of the 11-19 export controls against MTRN products;
-  - Snowflake, Dynatrace and Cloudflare prints.
-- **Open alerts (fleet), before this run: 27 unresolved.** 25 are warning (15 `queue_driven_missed_fire`, 6 `routine_run_warning`) and 2 are info. None is critical. W3 files one more below. W3 has no prior open alert.
+- **Covered:**
+  - all 14 in-scope tranches, over **2026-W48–W49** (11-22 to 12-06);
+  - the D1 records through 11-24 as already-detected evidence;
+  - the seven D1-dark sessions as handed-forward evidence.
+- **Not covered, or covered only partly:**
+  - post-11-24 ethanol board crush;
+  - the ANDE Louisiana RFS article, which was not opened;
+  - the MCY peer tape;
+  - the 13G/A filer identities for NRIX;
+  - FY27 EBITDA consensus for EXPE (FMP `analyst` is denied on the plan tier);
+  - weekly Rx/TRx data for RVMD and ARQT (no free source);
+  - the exact final CY2027 per-code ECG rates (RVU27A not extracted);
+  - Emerson and Siemens December commentary for ROK;
+  - an EDGAR check of RELY S-3/8-K filings.
 
-## OBSERVED, NOT ADJUDICATED — do not re-flag
+  None of these is needed to reach the recommendations above. MCY's are named as its further-research gaps.
+- **Data-source note:** FMP `chart historical-price-eod-full` and `analyst` returned ACCESS DENIED (plan tier) for some calls, while `historical-price-eod-light` worked. That is a plan-tier boundary, not an outage. The SEARCH GUARD did not trip: no Parallel call failed.
 
-- **AR_orc has not judged `div-B-202611-3` or `div-E-202611-3`.** Both were attacker-complete 11-20 00:09Z and due 11-20; the queue-driven judge owns them. A ruling to ACTIVATE would not reopen the closed entry windows of these 14 tranches.
-- **BZUSD 11-19 provisional vs the Reuters settle (0.72):** this is expected vendor revision (§4c).
+## OBSERVED, NOT ADJUDICATED — for D1 on its first run back (do not re-flag)
+
+- **MCY criterion 5:** the review level ($79) was crossed on the 12-03 and 12-04 closes, on below-recent volume.
+- **ANDE criterion 5:** still crossed; a new post-event low of 42.62 on 11-25, on 209.8k shares.
+- All price-level and mechanical exit conditions for the seven dark sessions are D1's to sweep and D2's to convert. This file does not evaluate them (step 6).
 
 ## FILED / CHANGED THIS RUN
 
-- **`ops.alerts`, 1 info row** (`sp_raise_alert`, source W3, category `held_position_review_trigger_unreported`). It names **D1** as owner. D1's 11-18 and 11-19 add-candidate rows called ANDE's criteria "unbreached" while ANDE's populated criterion 5 (close below $52 on volume = review trigger) had been crossed at 47.51 and 47.46. D1 handles the review trigger on its next run. Info severity is deliberate: this is a reading defect in a daily record, not an owner-action item.
-- No `events.queue_events` row. No `events.decision_log` row. No `immediate_action_flagged` alert.
-- `ops.web_calls`: 27 rows, one per sub-agent `web_search`, with targets verbatim from the sub-agents' returned query arrays. The run's own `ops.run_log` rows are logging, not output.
+- `Weekly_Position_Deep_Dive.md` rewritten (2026-W49).
+- `ops.web_calls`: a batched insert covering every metered call this run made by the orchestrator and all four sub-agents.
+- **No `ops.alerts` row.** There is no material weekly-only thesis finding, so the `immediate_action_flagged` alert is not owed. The blackout is already alerted (`712b85cb`, `2ec39933`, `c685a93e`, plus the open IBKR connector criticals).
+- **No `events.queue_events` row.** W3 mints none; W4 owns the handoff.
 
 ## STEPS 1–6, DISPOSED
 
-| Step | Disposition |
-|---|---|
-| 1 Thesis status | Done for all 14 B tranches. The D1 window 11-16 to 11-19 was taken as already covered; 11-20 and the weekend are new. The span is a single week (no missed cycle) |
-| 2 Competitive landscape | Done per name. Material: Erasca ERAS-0015 (RVMD), the GPRE same-day move (ANDE), Booking's Vayo (EXPE), the PANW raise (DDOG), PFGC reiteration (SYY), WU/Intermex (RELY) |
-| 3 Fundamental developments | Done per name: filings, analyst actions and conference commentary |
-| 4 Sector and macro | §4a–4d |
-| 5 Invalidation signals | Per-criterion tables above. None newly met on a slow-burn basis. ANDE criterion 5 was met on 11-18 (a daily price trigger: D1's domain, alert filed). RVMD (2), DDOG (2), ECG (3), MTRN (2), EXPE (2) and MCY (2) moved closer |
-| 6 Time-to-resolution | All 14 are inside a 60-day window. RVMD's Q4-sales criterion may not be observable before 2027-01-15. ARQT's vitiligo readout (Q4) and NRIX's ASH data (12-12 to 12-15) fall inside the window. Mechanical exits remain D1/D2's sole domain |
+1. **Thesis status:** reviewed for all 14 tranches over W48–W49. Cumulative drift is confined to ANDE, MCY and SM with no company-specific cause.
+2. **Competitive landscape:**
+   - peers checked per name: GPRE, USFD/PFGC, Snowflake/Dynatrace/Cloudflare/AWS, Western Union/Wise/Intermex, Booking/Airbnb, Erasca;
+   - none trips a criterion.
+3. **Fundamental developments:** filings, guidance, conference remarks and analyst actions reviewed per name. No guide cut, no broker downgrade cascade, no adverse 8-K.
+4. **Sector and macro:** see Step 4. Context only.
+5. **Invalidation signals:**
+   - **moved closer without meeting:** DDOG 2, ECG 2/3, RVMD 2, EXPE 2, ANDE 3 (pending request), MCY 3 (10-yr near 5%);
+   - **met:** none on a thesis criterion;
+   - **review triggers crossed:** MCY 5 and ANDE 5, handed to D1.
+6. **Time to resolution:**
+   - All 14 tranches run on the same 2027-01-15 timeline. Mechanics are D1/D2's.
+   - Thesis-specific resolution risk: RVMD (the Q4 sales test is likely unobservable in-window) and NRIX (the tox content is unavailable).
+   - Dated binaries inside the window: ARQT vitiligo by year-end and NRIX ASH around 12-12 to 12-15. D1 owns them on the day.
 
 ## WHAT W4 OWES ON THIS FILE
 
 - **No `WEEKLY-THESIS-ACTION` flag.** Nothing for D2 to revalidate or convert.
-- **Three further-research recommendations** (ANDE, NRIX, RVMD). Each names its information gap above. They are research referrals, not trade actions. W4's queue-only handoff decides whether any warrants a queue row; W3 mints none.
-- **Cross-strategy deconfliction:** B's 14 tranches overlap D on factors, not tickers:
-  - the AI-infrastructure cluster (B's DDOG/ECG/MTRN/ROK and D's GOOGL/AMZN/TSM/GEV);
-  - medtech (B's IRTC and D's ISRG);
-  - travel and consumer (B's EXPE and D's UBER/DIS).
-
-  No ticker is held by two strategies.
-- **§4 is evidence, not referrals.** W4 must not route the shock channel to M1a (blinding).
+- **One further-research recommendation (MCY)**, with its gaps named above. It is a research referral, not a trade action. W4's queue-only handoff decides whether it warrants a queue row.
+- **ANDE, NRIX and RVMD are cleared back to hold.** Their W47 referrals were consumed by D2's 11-23 checkpoints.
