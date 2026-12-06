@@ -935,13 +935,69 @@ connectors:
     connector_uuid: fff8d981-37df-4721-97af-9e0fdf5238e7
     settings_prefix: mcp__Hugging_Face__
     tools:
+      - name: create_repo
+        use: unused
+        note: >
+          Auto-added by OPS1 2026-12-06. Vendor-added tool, first observed in the live
+          connector's tool inventory. `use: unused` is the conservative default — nothing
+          in this fleet calls it (mirrors the IBKR `whats_new` precedent, July 2026).
+          Promoting it to required/optional and adding routine prose that calls it is a
+          separate, deliberate feature-adoption decision this step never makes on its own.
       - name: dynamic_space
         use: optional
       - name: hf_fs
         use: required
         note: Q3 and A1 both instruct using it — Claude_Task_Plan.md:2639, :2811, :2815 (replaced the retired paper_search tool)
+      - name: hf_fs_write
+        use: unused
+        note: >
+          Auto-added by OPS1 2026-12-06. Vendor-added tool, first observed in the live
+          connector's tool inventory. `use: unused` is the conservative default — nothing
+          in this fleet calls it (mirrors the IBKR `whats_new` precedent, July 2026).
+          Promoting it to required/optional and adding routine prose that calls it is a
+          separate, deliberate feature-adoption decision this step never makes on its own.
+      - name: hf_jobs
+        use: unused
+        note: >
+          Auto-added by OPS1 2026-12-06. Vendor-added tool, first observed in the live
+          connector's tool inventory. `use: unused` is the conservative default — nothing
+          in this fleet calls it (mirrors the IBKR `whats_new` precedent, July 2026).
+          Promoting it to required/optional and adding routine prose that calls it is a
+          separate, deliberate feature-adoption decision this step never makes on its own.
+      - name: hf_sandbox
+        use: unused
+        note: >
+          Auto-added by OPS1 2026-12-06. Vendor-added tool, first observed in the live
+          connector's tool inventory. `use: unused` is the conservative default — nothing
+          in this fleet calls it (mirrors the IBKR `whats_new` precedent, July 2026).
+          Promoting it to required/optional and adding routine prose that calls it is a
+          separate, deliberate feature-adoption decision this step never makes on its own.
+      - name: hf_sandbox_exec
+        use: unused
+        note: >
+          Auto-added by OPS1 2026-12-06. Vendor-added tool, first observed in the live
+          connector's tool inventory. `use: unused` is the conservative default — nothing
+          in this fleet calls it (mirrors the IBKR `whats_new` precedent, July 2026).
+          Promoting it to required/optional and adding routine prose that calls it is a
+          separate, deliberate feature-adoption decision this step never makes on its own.
+      - name: hf_sandbox_fs
+        use: unused
+        note: >
+          Auto-added by OPS1 2026-12-06. Vendor-added tool, first observed in the live
+          connector's tool inventory. `use: unused` is the conservative default — nothing
+          in this fleet calls it (mirrors the IBKR `whats_new` precedent, July 2026).
+          Promoting it to required/optional and adding routine prose that calls it is a
+          separate, deliberate feature-adoption decision this step never makes on its own.
       - name: hf_whoami
         use: optional
+      - name: hfnlweb
+        use: unused
+        note: >
+          Auto-added by OPS1 2026-12-06. Vendor-added tool, first observed in the live
+          connector's tool inventory. `use: unused` is the conservative default — nothing
+          in this fleet calls it (mirrors the IBKR `whats_new` precedent, July 2026).
+          Promoting it to required/optional and adding routine prose that calls it is a
+          separate, deliberate feature-adoption decision this step never makes on its own.
       - name: hub_repo_details
         use: optional
       - name: hub_repo_search
