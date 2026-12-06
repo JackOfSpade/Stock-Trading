@@ -16,6 +16,16 @@ Verified May 2026 via direct calls to `paper_search` and `hub_repo_search`. Oper
 > that reads as a live instruction was corrected on this date to name `hf_fs`; references to verified
 > May-2026 test behavior of the old tools are left as historical record, tense made unambiguous.
 
+> **2026-12-06 RECONCILIATION NOTE.** `hub_repo_search` NO LONGER EXISTS either (observed absent from
+> the connector's tool roster 2026-12-06, when the vendor also added seven new tools). Its replacement
+> is `hf_fs` owner-scope search, verified by direct calls the same day: `cmd="search"`,
+> `args=["hf://models/<author>", "--sort", "lastModified", "--limit", N]` replaces
+> `author=<author>` + `repo_types=["model"]`; `args=["hf://spaces/<author>"]` replaces
+> `repo_types=["space"]` (`hf://spaces/open-llm-leaderboard` returned the canonical Space first);
+> `cmd="cat"`, `args=["hf://models/<author>/<repo>/README.md"]` reads a model card. Every
+> `hub_repo_search` reference below that reads as a live instruction means this `hf_fs` form;
+> §8.1 and §8.3 were corrected on this date, and `Claude_Task_Plan.md` Q3 / A1 name `hf_fs` directly.
+
 ---
 
 ## 0. Executive summary
@@ -315,13 +325,13 @@ Beyond the existing **A1** and **Q3** designations:
 
 **These caveats were verified by direct calls to the HF MCP tools during catalog finalization. They reflect actual tool behavior, not the catalog research session's claims.**
 
-### 8.1 `space_search` no longer exists — use `hub_repo_search` for known Spaces
+### 8.1 `space_search` no longer exists — use `hf_fs` owner-scope search for known Spaces
 
 **`space_search` NO LONGER EXISTS** (observed absent from the connector's tool roster 2026-08-08, same class as `paper_search` — see the reconciliation note at the top of this file). While it existed, semantic search via `space_search` did NOT reliably surface the most-popular Space matching a given query anyway: verified failure case (May 2026) — searching `space_search` with `query="open llm leaderboard"` returned 56 results but the canonical `open-llm-leaderboard/open_llm_leaderboard` Space (13,980 likes, the actual target) was NOT in the top 5 results. Top results instead were tangentially-related leaderboards with lower like counts (GIFT-Eval, BAAI Chinese leaderboard, ASR leaderboard). So its removal costs nothing routines were actually relying on for known-Space lookup.
 
-**Pattern for routines that need a known Space:** use `hub_repo_search` with explicit `author=<known-author>` and `repo_types=["space"]`. Verified working (May 2026): `hub_repo_search` with `author="open-llm-leaderboard"`, `repo_types=["space"]` returned the canonical Space as the first result.
+**Pattern for routines that need a known Space:** use `hf_fs` with `cmd="search"`, `args=["hf://spaces/<known-author>"]`. Verified working (2026-12-06): `hf://spaces/open-llm-leaderboard` returned the canonical Space as the first result. (Until 2026-12-06 this was `hub_repo_search` with explicit `author` and `repo_types=["space"]`; that tool no longer exists.)
 
-**Heuristic:** `space_search` was for *discovery* of unknown Spaces (useful when you don't know what's out there) — with it gone, there is no in-connector discovery path for an unknown Space; fall back to Parallel Search `web_search` for that case. `hub_repo_search` with explicit author remains the path for *lookup* of a known Space, which is what every routine in this catalog actually needs — none hard-code a target Space that requires discovery.
+**Heuristic:** `space_search` was for *discovery* of unknown Spaces (useful when you don't know what's out there) — with it gone, there is no in-connector discovery path for an unknown Space; fall back to Parallel Search `web_search` for that case. `hf_fs` owner-scope search remains the path for *lookup* of a known Space, which is what every routine in this catalog actually needs — none hard-code a target Space that requires discovery.
 
 ### 8.2 `paper_search` (retired) keyword precision mattered — its replacement is `hf_fs`
 
@@ -329,9 +339,9 @@ Beyond the existing **A1** and **Q3** designations:
 
 Verified (May 2026, under the old `paper_search` tool) that the search produced the papers cited in this catalog (ReasonBENCH 2512.07795, BrowseSafe 2511.20597, WAInjectBench 2510.01354, AdvWeb 2410.17401, etc.) and surfaced additional relevant papers the catalog did not seed (BeliefShift 2603.23848, WASP 2504.18575) — evidence the underlying HF paper index is good. The query batteries in §6.1 are the load-bearing instruction, not any tool-specific parameter, and carry over to `hf_fs` unchanged.
 
-### 8.3 `hub_repo_search` is the structural backbone
+### 8.3 Owner-scope repo search is the structural backbone (`hf_fs`; formerly `hub_repo_search`)
 
-Verified that `hub_repo_search` with explicit `author` returns canonical repos with full metadata (downloads, likes, tags, last-modified). For known repos this is more reliable than any other discovery path. For Tier 2 benchmark trajectories (Q3 §3a), iterate over the open-weights model authors (`meta-llama`, `Qwen`, `mistralai`, `deepseek-ai`, etc.) with `repo_types=["model"]` and read the model cards.
+`hub_repo_search` NO LONGER EXISTS (observed absent 2026-12-06); `hf_fs` with `cmd="search"`, `args=["hf://models/<author>", "--sort", "lastModified", "--limit", N]` is the same lookup. Verified 2026-12-06 that it returns canonical repos with metadata (downloads, likes, task, last-modified). For known repos this is more reliable than any other discovery path. For Tier 2 benchmark trajectories (Q3 §3a), iterate over the open-weights model authors (`meta-llama`, `Qwen`, `mistralai`, `deepseek-ai`, etc.) and read the model cards with `cmd="cat"`, `args=["hf://models/<author>/<repo>/README.md"]`.
 
 ### 8.4 `hf_hub_query` and `hf_doc_search` not load-bearing
 

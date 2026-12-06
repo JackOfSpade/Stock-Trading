@@ -947,7 +947,11 @@ connectors:
         use: optional
       - name: hf_fs
         use: required
-        note: Q3 and A1 both instruct using it — Claude_Task_Plan.md:2639, :2811, :2815 (replaced the retired paper_search tool)
+        note: >
+          Q3 and A1 both instruct using it (Claude_Task_Plan.md, Q3 "HF tool orientation" and A1
+          "WHERE EACH LEVEL'S EVIDENCE ACTUALLY LIVES" / "HF tool orientation"). It replaced the
+          retired paper_search tool (paper index) and, since 2026-12-06, the retired
+          hub_repo_search tool too (model / Space lookup by owner scope, model cards via cat).
       - name: hf_fs_write
         use: unused
         note: >
@@ -1000,10 +1004,25 @@ connectors:
           separate, deliberate feature-adoption decision this step never makes on its own.
       - name: hub_repo_details
         use: optional
-      - name: hub_repo_search
-        use: required
-        note: Q3 and A1 open-weights model-card / leaderboard research — Claude_Task_Plan.md:2639, :2815
     absent:
+      - name: hub_repo_search
+        verified: "2026-12-06"
+        note: >
+          CONFIRMED ABSENT 2026-12-06 (interactive session triaging OPS1's critical
+          connector_tool_removed alert 057f5ed3). EVIDENCE: OPS1's 2026-12-06 enumeration of
+          this connector (enumeration_ok = TRUE) observed it absent in the same run that
+          observed seven vendor-new tools, i.e. the vendor reshaped the connector; an
+          independent interactive session the same day listed the connector's tools and it
+          was not among them. REPLACEMENT SURFACE, probed live the same day: hf_fs
+          `cmd="search"` over an owner scope (`hf://models/<author>` for the former
+          `author` + `repo_types=["model"]` call, `hf://spaces/<author>` for
+          `repo_types=["space"]`), with `--sort` / `--limit` args, returns the same repo
+          listing (likes, downloads, updated_at); `cmd="cat"` on
+          `hf://models/<author>/<repo>/README.md` returns the model card. Q3 and A1 routine
+          text (the only callers) was moved to hf_fs in the same commit, and the allowlist
+          token was removed from .claude/settings.json. Older notes below that name
+          hub_repo_search as a replacement surface (hf_hub_query, space_search) predate
+          this and now mean hf_fs owner-scope search.
       - name: paper_search
         verified: "2026-07-28"
         note: >
