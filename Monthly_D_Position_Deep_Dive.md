@@ -131,7 +131,29 @@ The ALL row now differs from the D row because Strategy B holds positions (B's A
 
 **Why the share fell from 63.19%:** price — TSM −17.0%, GEV −11.6% against DIS +17.2%. **Financing evidence sharpened again** (record only, no criterion tests it): AMZN priced a **$13.0B 0.75% convertible** on 12-01 (8-K 12-04), its first since the dot-com era, after ~$97B of 2026 bonds; total debt $294.7B (+93% YoY) and TTM FCF −$42.4B (10-Q via iFAST); GOOGL purchase commitments $924.4B and ~$62B of new equity in 9M26 with no buybacks; the ECB's 11-18 Financial Stability Review flagged > $4T of off-balance-sheet hyperscaler commitments.
 
-<<F7>>
+### F-7 (updated). Correlation recompute
+
+This is the monthly post-entry recompute required by Entry criterion 5 (rev 28).
+
+**Source.** IBKR `get_price_history` (`step_count=253`, `ONE_DAY`, regular trading hours only), from this session's M2 bar pull, which included the eight D names for this purpose. The common date set is 2025-12-04 → 2026-12-04; the window used is the latest 251 common closes, 2025-12-05 → 2026-12-04, so **n = 250 returns** on all 28 pairs. Every 2026-12-04 close matches `state.daily_marks_curated` (AMZN 254.52, DIS 130.03, GEV 785.17, GOOGL 285.39, ISRG 421.63, RTX 206.26, TSM 358.41, UBER 64.56).
+
+```
+         AMZN     DIS     GEV   GOOGL    ISRG     RTX     TSM    UBER
+  AMZN  1.000   0.213   0.208   0.621   0.287   0.032   0.347   0.275
+   DIS  0.213   1.000  -0.093   0.210   0.372   0.100   0.077   0.341
+   GEV  0.208  -0.093   1.000   0.208  -0.014   0.184   0.648  -0.083
+ GOOGL  0.621   0.210   0.208   1.000   0.258   0.038   0.368   0.227
+  ISRG  0.287   0.372  -0.014   0.258   1.000   0.151   0.113   0.297
+   RTX  0.032   0.100   0.184   0.038   0.151   1.000   0.062   0.078
+   TSM  0.347   0.077   0.648   0.368   0.113   0.062   1.000   0.133
+  UBER  0.275   0.341  -0.083   0.227   0.297   0.078   0.133   1.000
+```
+
+- **Above 0.6: GEV–TSM 0.648** (0.620 last month) and **AMZN–GOOGL 0.621** (0.597 — it crossed 0.6 this month). Both are AI-capex cluster pairs (F-9). Under Rev 35, bucket membership is informational only.
+- **Above the 0.7 post-entry emergent threshold: none.**
+- **Mean pairwise correlation is 0.202** (0.181 last month): November's common-factor selloff lifted most pairs slightly. RTX remains uncorrelated with everything (all |r| ≤ 0.184).
+
+**Caveats.** At n = 250 the 95% CI half-width on r is about ±0.06–0.07, so neither 0.648 nor 0.621 is distinguishable from last month. Transcription control: the bar files were written by scripted copy with count assertions, and the population-wide anchor check (M2) matched every pair ticker's 2026-10-30 close against the prior edition's independent pull; the eight 12-04 closes match the warehouse. Pure-Python Pearson on log returns; whether the IBKR prices are dividend-adjusted is unknown.
 
 ### F-1 (updated). Completion criteria: GEV leg (ii) is now measurable and far from met
 
@@ -356,7 +378,7 @@ No thesis-completion signal suggests LTCG timing coordination this cycle. The on
 - **Hosting.** Executed inline by OPS2 on 2026-12-06 under M3's slice (`task_plan/M3.md`), at full model fidelity; M3's same-day guard and run-logging ran in OPS2's orchestrating context first.
 - **Sources.**
   - BigQuery for positions, marks, `perf.strategy_daily`, factor-cluster exposure and the catch-up window.
-  - Four research sub-agents (two names each) on Parallel `web_search`/`web_fetch` against SEC EDGAR, issuer IR and reputable press: **38 web_search + 2 web_fetch = 40 calls**.
+  - Four research sub-agents (two names each) on Parallel `web_search`/`web_fetch` against SEC EDGAR, issuer IR and reputable press: **39 web_search + 1 web_fetch = 40 calls**.
   - The F-7 correlation recompute reused M2's IBKR bar pull of this session (unmetered).
   - The orchestrator made no web call for M3.
 - **Writes.** This file; `ops.run_log` start and end rows; `ops.web_calls` telemetry. **No `events.position_events` row** (F-17: zero backlog). No order, queue item or calendar event (M3 stages nothing).
