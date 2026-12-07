@@ -1,44 +1,34 @@
-2026-11
+2026-12
 
-# Monthly D Position Deep-Dive — November 2026 cycle (review window 2026-10-01 → 2026-11-01)
+# Monthly D Position Deep-Dive — December 2026 cycle (review window 2026-11-01 → 2026-12-06)
 
 **IMMEDIATE-ACTION flag: NONE.** No D position shows material thesis invalidation. Across **8 names and 12 tranches** there are **34 at-entry criteria** (AMZN 5, GOOGL 5, DIS 5, RTX 6, UBER 4, ISRG 4, TSM 3, GEV 2). **Zero are breached.**
 
 **All eight recommendations are HOLD.** There are no exits, no completions and no "further research" deferrals.
 
-This was the dense test window that last month's file predicted. Six of the eight names printed Q3 inside the window:
+**Run context: an OPS2 inline catch-up.** M3's own cron (`0 14 1 * *`) did not produce a run on 2026-12-01, so this cycle was executed inline by OPS2 (the catch-up executor) on 2026-12-06 under M3's own slice, run-logged as M3 for 2026-12-06. Nothing in the method changed because of that.
 
-| Name | Q3 report date |
-|---|---|
-| TSM | 10-15 |
-| ISRG | 10-20 |
-| RTX | 10-20 |
-| GEV | 10-28 |
-| GOOGL | 10-28 |
-| AMZN | 10-29 |
+The two names that had not printed last cycle both printed inside this window, and both cleared every quarterly criterion:
 
-Every quarterly criterion on those six now carries a fresh measurement, and every one reads further from its trigger than it did at entry. The two names that have not printed carry their last readings: UBER (Q3 expected ~11-03, unconfirmed) and DIS (FQ4 expected ~11-17, secondary).
+| Name | Report date | Headline reading |
+|---|---|---|
+| UBER | Q3, 11-04 | Gross Bookings +20% cc; adj. EBITDA 5.0% of GB (+50bp YoY); Uber One ~55M |
+| DIS | FQ4 FY26, 11-17 | SVOD op. margin 13.6%; FY26 adj. EPS +18%; FY26 buybacks $9.0B |
 
 The month's substantive outputs:
 
-1. **The prints confirmed every Subtype B trend metric.**
-   - GEV organic orders +96%.
-   - GOOGL Cloud +103% at a 36.2% margin, with Cloud RPO $560.8B (+9.1% sequential).
-   - AMZN AWS +39.3% at a 38.7% margin.
-   - TSM USD revenue +41.2% at a 66.4% GM.
-   - ISRG da Vinci procedures +14%, placements +28%.
-   - RTX backlog $340B, with the FCF guide raised to $9.0–9.2B.
-2. **The book still fell.** Deployed unit value went from 1.070 to 1.033 and drawdown from −2.5% to −6.7%. Three print-reaction drops drove most of the fall: GOOGL −12.6% on 10-29 on an EPS miss despite the Cloud beat, GEV −10.6% on 10-22, and TSM −5.9% on 10-30. Strategy D's rules are explicit that "short-term adverse price moves" and "quarterly results that don't bear on the multi-year thesis" are **not exit-triggering**. This file records the divergence between fundamentals and price; it does not act on it (F-19).
-3. **GEV's first completion leg is within reach, but completion is not.** Backlog is $197B against the ≥$200B leg (i), and management expects it to cross $200B in Q4. Completion requires **both** legs. Leg (ii), trailing-4Q organic orders growth ≤25%, is moving the wrong way for completion: +71%, then +88%, then +96%. **No completion call is owed to M4** (F-1).
-4. **The GOOGL episode that prompted Strategy.md Rev 55 is recorded against the measured segment data** (F-18). Search & other revenue grew **+12.0%** YoY in Q3, from the primary release. The Rev 55 rule is forward-only and changes nothing for the open GOOGL tranches.
+1. **DIS c4 (metric immutability) is now pre-announced to fail, about May 2027.** On the 11-17 call Disney said it "do[es] not plan to continue providing" SVOD operating income. FQ4 still conformed, so c4 reads 0 of 2 non-conforming quarters today; under Strategy D's metric-immutability clause the thesis auto-invalidates on the **second** non-conforming quarterly report — FQ1 FY27 (~Feb 2027) then FQ2 FY27 (~May 2027). c1 (SVOD margin < 8%) also becomes untestable from FQ1 FY27 (F-20).
+2. **Fundamentals and price diverged again, the other way round on two names.** DIS +17.2% and RTX +3.4% on the window (10-29 mark → 12-04), while TSM −17.0% and GEV −11.6% fell on the AI/semis selloff, the BIS remote-access rule, the Section 301 proposals and a sell-side oversupply call — none of them a criterion (F-19).
+3. **GEV completion leg (ii) is now computable and is far from met.** Q4'25 organic orders were +65% (Q4'25 8-K Ex.99), so the trailing four quarters read +65 / +71 / +88 / +96% (≈ +81% weighted, approximate). Leg (i) backlog is still $197B (Q3); management expects > $200B at the 2027-01-27 print. No completion call is owed (F-1).
+4. **The F-18 GOOGL information gap is partly closed.** The Q3 call ranks AI Mode's lower monetization third among Search's deceleration drivers, behind FX and vertical effects. Rev 55 stays forward-only.
 
 ---
 
 ## Span covered
 
-`state.routine_catchup_window` gives M3 `window_start_ts` = 2026-10-01 14:28 UTC (M3's own last completion) and `window_days = 30.99`. That is cadence-normal: no monthly cycle was missed, no catch-up sub-sections are owed, and no `CATCHUP[...]` token is due. The research window is **2026-10-01 → 2026-11-01**.
+`state.routine_catchup_window` gives M3 `window_start_ts` = 2026-11-01 14:27 UTC (M3's own last completion) and `window_days = 35.58`. That is below the 1.5× monthly lookback, so no `CATCHUP[...]` token is due and no missed-month sub-sections are owed: the only month inside the window is **November 2026**, plus 2026-12-01 → 12-06. The research window is **2026-11-01 → 2026-12-06**.
 
-**Same-day double-run guard: clear.** `ops.run_log` had no M3 row of any status for 2026-11-01 before work began.
+**Same-day double-run guard: clear.** `ops.run_log` had no M3 row of any status for 2026-12-06 before work began.
 
 **Scope is roster-derived.** In `strategy/roster.yaml`, A, B, C and E are `reactive` and **D alone is `long_horizon`**. Scope is exactly D, unchanged.
 
@@ -46,514 +36,297 @@ The month's substantive outputs:
 
 ## Book state
 
-**The book is unchanged: 8 names, 12 tranches, no opens or closes in the window.** `state.current_positions` holds 12 rows, all Strategy D.
+**The D book is unchanged: 8 names, 12 tranches, no opens or closes in the window.** `state.current_positions` holds 26 open rows in total; the 12 Strategy D rows are below (the other 14 are Strategy B and are out of this routine's scope).
 
-| Name | Tranches | Shares | Cost basis | Mark (10-29) | Market value | Unrealized | % of D book | Month Δ mark | Recommendation |
+| Name | Tranches | Shares | Cost basis | Mark (12-04) | Market value | Unrealized | % of D book | Window Δ mark (10-29 → 12-04) | Recommendation |
 |---|---|---|---|---|---|---|---|---|---|
-| **GEV** | 1 (08-03) | 0.1244 | $120.656 | $887.85 | $110.449 | −$10.208 (−8.46%) | 20.84% | −6.6% | HOLD |
-| **AMZN** | 2 (07-09, 07-30) | 0.3464 | $88.237 | $243.79 | $84.449 | −$3.788 (−4.29%) | 15.93% | −2.2% | HOLD |
-| **DIS** | 2 (05-07, 08-05) | 0.7244 | $77.308 | $110.91 | $80.343 | +$3.035 (+3.93%) | 15.16% | +5.7% | HOLD |
-| **GOOGL** | 2 (07-09, 07-26) | 0.2577 | $87.823 | $283.82 | $73.140 | −$14.683 (−16.72%) | 13.80% | −17.5% | HOLD |
-| **TSM** | 2 (07-21, 07-29) | 0.1550 | $64.013 | $431.81 | $66.931 | +$2.917 (+4.56%) | 12.63% | −5.3% | HOLD |
-| **ISRG** | 1 (07-20) | 0.1091 | $38.132 | $448.76 | $48.960 | +$10.828 (+28.40%) | 9.24% | +10.4% | HOLD |
-| **UBER** | 1 (07-09) | 0.5156 | $37.746 | $65.74 | $33.896 | −$3.850 (−10.20%) | 6.39% | −4.0% | HOLD |
-| **RTX** | 1 (04-27) | 0.1601 | $28.321 | $199.40 | $31.924 | +$3.602 (+12.72%) | 6.02% | +7.4% | HOLD |
-| **Total** | **12** | — | **$542.237** | — | **$530.091** | **−$12.146 (−2.24%)** | **100.0%** | — | — |
+| **GEV** | 1 (08-03) | 0.1244 | $120.656 | $785.17 | $97.675 | −$22.981 (−19.05%) | 18.73% | −11.6% | HOLD |
+| **DIS** | 2 (05-07, 08-05) | 0.7244 | $77.308 | $130.03 | $94.194 | +$16.886 (+21.84%) | 18.06% | +17.2% | HOLD |
+| **AMZN** | 2 (07-09, 07-30) | 0.3464 | $88.237 | $254.52 | $88.166 | −$0.071 (−0.08%) | 16.91% | +4.4% | HOLD |
+| **GOOGL** | 2 (07-09, 07-26) | 0.2577 | $87.823 | $285.39 | $73.545 | −$14.278 (−16.26%) | 14.10% | +0.6% | HOLD |
+| **TSM** | 2 (07-21, 07-29) | 0.1550 | $64.013 | $358.41 | $55.554 | −$8.460 (−13.22%) | 10.65% | −17.0% | HOLD |
+| **ISRG** | 1 (07-20) | 0.1091 | $38.132 | $421.63 | $46.000 | +$7.868 (+20.63%) | 8.82% | −6.0% | HOLD |
+| **UBER** | 1 (07-09) | 0.5156 | $37.746 | $64.56 | $33.287 | −$4.459 (−11.81%) | 6.38% | −1.8% | HOLD |
+| **RTX** | 1 (04-27) | 0.1601 | $28.321 | $206.26 | $33.022 | +$4.701 (+16.60%) | 6.33% | +3.4% | HOLD |
+| **Total** | 12 | | **$542.24** | | **$521.44** | **−$20.79 (−3.83%)** | 100% | | |
 
-**Mark source.** Marks are the 2026-10-29 closes in `events.daily_marks` (source `connector`, i.e. the IBKR connector). That is the latest ingested session: D2a runs Sun–Thu, so Friday 10-30 lands in tonight's run. Market value reconciles to the cent with `analytics.strategy_nav.deployed_mv` of **$530.09**. NAV is **$530.15**: deposits $524.78 + realized $16.58 + unrealized −$12.15 + dividends $0.94, with `available_funds` $0.06. D is still capital-disabled, so "% of D book" is effectively "% of D NAV" (F-12).
-
-**Friday 10-30 closes (informational).** The 10-30 IBKR closes were read during the correlation pull and are not yet in the warehouse. They would put the book at **$518.17**:
-
-| GEV | TSM | ISRG | AMZN | GOOGL | UBER | RTX | DIS |
-|---|---|---|---|---|---|---|---|
-| 857.87 (−3.4%) | 406.13 (−5.9%) | 432.01 (−3.7%) | 240.35 | 279.84 | 65.25 | 199.80 | 110.94 |
-
-None of these changes any disposition.
-
-**Per-tranche detail** (cost per share is cost basis ÷ shares, commission-inclusive; days to LTCG counted from 2026-11-01):
-
-| Tranche | Cost/sh | Unrealized | LTCG date | Days to LTCG |
-|---|---|---|---|---|
-| D:RTX:2026-04-27 | $176.90 | +12.72% | 2027-04-27 | 177 |
-| D:DIS:2026-05-07 | $111.32 | −0.37% | 2027-05-08 | 188 |
-| D:AMZN:2026-07-09 | $241.24 | +1.06% | 2027-07-09 | 250 |
-| D:GOOGL:2026-07-09 | $359.85 | −21.13% | 2027-07-09 | 250 |
-| D:UBER:2026-07-09 | $73.21 | −10.20% | 2027-07-09 | 250 |
-| D:ISRG:2026-07-20 | $349.51 | +28.40% | 2027-07-20 | 261 |
-| D:TSM:2026-07-21 | $427.86 | +0.92% | 2027-07-21 | 262 |
-| D:GOOGL:2026-07-26 | $327.84 | −13.43% | 2027-07-27 | 268 |
-| D:TSM:2026-07-29 | $392.88 | +9.91% | 2027-07-30 | 271 |
-| D:AMZN:2026-07-30 | $265.69 | −8.24% | 2027-07-31 | 272 |
-| D:GEV:2026-08-03 | $969.91 | −8.46% | 2027-08-04 | 276 |
-| D:DIS:2026-08-05 | $103.79 | +6.86% | 2027-08-06 | 278 |
-
-These per-tranche unrealized figures match D1's 2026-10-29 add-candidate record (`1ec75295`) to the hundredth on all 12.
-
-**D engine state (informational; not exit-triggering).** Values are from `perf.kill_flags` / `perf.strategy_daily` as of 2026-10-29:
-
-| Field | 2026-10-29 | A month ago |
-|---|---|---|
-| `deployed_unit_value` | **1.032827** | 1.070179 (09-30); peak in window 1.074978 (10-14) |
-| `peak_unit_value` | 1.106464 | — |
-| `current_drawdown` | **−6.66%** | −2.54% |
-| `excess_vs_sgov` | **+1.37%** | +5.38% |
-| `beta_hat` | **1.330** | 0.942 |
-| `alpha_annualized` | **−17.5%** | +21.8% |
-
-`deployed_days` is 130, `closed_trades` 1 and `gate_n` 29. **All kill flags are FALSE**: `drawdown_kill`, `runaway_review`, `m2m_underperf_review`, `gate_reached`, `interim_underperf_warning` and `evidence_kill`. `beta_min_n_met` is TRUE.
-
-The alpha estimate swung **39 percentage points in one month**. That is the caveat last month's file attached to the +21.8% reading, now realized in the other direction (F-19).
-
-**Regime and router state (informational; does NOT alter disposition).**
-
-- **Binding activation state is DO-NOT-ACTIVATE.** It was re-held on 2026-10-06 by `div-D-202609-1` (`a6ae4e22`): "DNA now override-manufactured but the override still binds on current data". The `shock_overlay` axis has read **acute** on every M1a/M1R scoring in the window, through the 2026-11-01 scoring. D remains `capital_disabled`, and C is the only capital-enabled strategy.
-- **Fundamental axes (2026-11-01 scoring):** stable growth, **reaccelerating** inflation (it was stable on 10-01 and 10-28), hawkish policy, neutral risk, acute shock.
-- **Technical signals (D2a, 2026-10-29, mechanical):**
-  - SPY_TREND is **UP** (769.36).
-  - EQUITY_BREADTH is **HEALTHY** (63.81%, up from 40.55% on 09-30).
-  - VIX_REGIME is **NORMAL** (17.20).
-  - SUSTAINED_INVERSION is **NOT-SUSTAINED** (10Y 4.98 vs 2Y 4.61, +0.37).
-  - D's technical rule reads ACTIVATE. The override, not the technical half, binds.
-- **This changes no disposition below.** Strategy D's rule: "router deactivation does not force exits on existing D positions." Every recommendation here is criterion-driven.
+Marks are `state.daily_marks_curated` (IBKR connector) 2026-12-04, the latest completed session. The $521.44 book value reconciles to the cent with `analytics.factor_cluster_exposure.book_market_value` (F-9).
 
 ---
 
 ## Cross-cutting findings
 
-Numbering continues the prior series. F-18 and F-19 are new. F-1, F-5, F-7, F-9, F-12, F-13/F-14, F-16 and F-17 are updated.
+Numbering continues the prior series. F-20 is new. F-1, F-5, F-7, F-9, F-12, F-16, F-17, F-18 and F-19 are updated.
 
-### F-18 (NEW). GOOGL: the Rev 55 episode, recorded against the measured segment data
+### F-20 (NEW). DIS: SVOD operating income is being withdrawn — the metric-immutability clock is pre-announced
 
-**What happened.** GOOGL fell **−12.6%** on 2026-10-29 (283.82 vs 324.89, IBKR) after its Q3 print, and a further −1.4% on 10-30. On 10-30 the owner, in an interactive session, adopted **Strategy.md Rev 55** (`eb85a625`). Under that rule, a D thesis constructed on or after 2026-10-30 must also carry a quantitative, falsifiable invalidation test on the issuer's dominant segment whenever that segment is not the thesis segment. The trigger was that both GOOGL tranches carry Cloud-only criteria, so "criteria unbreached" was a true statement while Search, the main line, was the news.
+**What changed (primary).** Disney's FQ4 FY26 8-K Ex-99.1 (2026-11-17) and the call: from FQ1 FY27, Consumer Products moves into Entertainment, Entertainment adds three revenue lines (SVOD; Content & IP; linear plus vMVPD), and — CFO Hugh Johnston — "We no longer believe the supplemental disclosure of SVOD operating income reflects this segment focus and strategy. Accordingly, we do not plan to continue providing this disclosure going forward." SVOD **revenue** stays.
 
-**What this cycle measured** (Alphabet Q3 8-K Ex. 99.1 and 10-Q, primary):
+**What it does to the criteria.**
 
-| Line | Q3'26 | Q3'25 | YoY |
-|---|---|---|---|
-| Google Search & other revenue | $63,350M | $56,567M | **+12.0%** |
-| Consolidated revenue | $127.6B | — | +25% |
-| Consolidated operating income | $40,576M | $31,228M | +30% |
-| GAAP diluted EPS | **$2.12** | $2.87 | — |
+- **c4 (metric immutability, SVOD in its current 8-K Ex-99.1 form):** NOT BREACHED today — FQ4 conformed, 0 of 2 non-conforming quarters. Strategy D's clause (a) auto-invalidates on the release of the **second** non-conforming quarterly report. If Disney follows through, that is FQ2 FY27, about **May 2027**. That falls after the DIS:05-07 tranche's LTCG date (2027-05-08) and before the DIS:08-05 tranche's (2027-08-06).
+- **c1 (SVOD op. margin < 8% for 2 consecutive quarters):** reads 13.6% for FQ4 (FY26 11.5%); it becomes **CANNOT ASSESS from FQ1 FY27**, because its input is discontinued.
 
-- **The miss was at the EPS line.** Consensus was about $3.00 (secondary). The gap between rising operating income and falling EPS sits below the operating line, and this run did not identify its cause.
-- **Capex** was $51.4B in the quarter against $24.0B a year earlier (primary). Free cash flow was reportedly −$9.1B (secondary).
-- **The disclosure about AI summaries.** The sub-agent did **not** find language in the earnings release saying AI summaries / AI Overviews are hurting ad revenue. The release instead says Search query growth is at a five-year high. The language the owner directive cites may come from the call or the 10-Q MD&A, neither of which was read in full. This is recorded as **not located in the release**, which is different from **not said**. This file makes no correction to the owner directive's premise.
+**Disposition.** No criterion is breached, so nothing is owed to M4 this cycle and no recommendation changes. This is recorded now so the mechanical trigger is anticipated rather than discovered: M3's FQ1 FY27 cycle (~March 2027) must record the first non-conforming report, and the FQ2 FY27 cycle (~June 2027) must call the auto-invalidation if the disclosure has not returned. Whether to act before the mechanical trigger is a policy question for the strategy's own rules, not a criterion breach, and this file does not decide it.
 
-**What this means for the open GOOGL tranches: nothing mechanical.**
+### F-19 (updated). Fundamentals and price: the divergence persisted, with different names on each side
 
-- Rev 55 is explicitly forward-only, and both tranches' criteria are immutable.
-- On the reported segment data, Alphabet's dominant line **grew** +12% in the quarter the stock fell. The price reaction is the EPS/capex story.
-- An M3 must not invent a Search criterion for an open position. The prospective-only rule forbids inventing or softening criteria, and that cuts both ways.
+`perf.strategy_daily` (D, as of 2026-12-04): **deployed unit value 1.016** (1.033 last cycle; peak 1.106), **drawdown −8.16%** (−6.66%), `excess_vs_sgov` **−0.67%** (+1.37%), 155 deployed days, 1 closed trade.
 
-The thesis segment is stronger than at entry: Cloud +103% and Cloud RPO +9.1% sequential.
+**What moved the book.** The window's largest moves were sentiment and policy, not prints:
 
-**Routing:** none. This is a record of the measured data behind an owner decision already taken. No queue item and no alert.
+| Name | Window Δ | Driver cited (worker sources) |
+|---|---|---|
+| TSM | −17.0% | 11-05 AI selloff after the midterm sweep (−10.8%); 11-16 BIS remote-access rule filed (−6.3%); 11-20 Nvidia accounting/SEC report (−9.5%); Section 301 proposals; 12-04 OpenAI revenue-miss report |
+| GEV | −11.6% | SoftBank Ohio procurement revision (11-10); data-center policy risk; AI selloff (11-20 low $699.33); 12-04 Redburn downgrade on turbine oversupply (−6.7%) |
+| DIS | +17.2% | FQ4 beat and FY27 guide; 11-25 preliminary injunction for ABC against the FCC |
+| RTX | +3.4% | S&P upgrade to A- (11-13); FY26 guide reaffirmed (11-10); F135 sustainment award (12-04) |
 
-### F-19 (NEW). Fundamentals and price diverged hard this month; the engine's alpha estimate is not yet information
+**Disposition is unaffected and must stay so.** Every one of these moves sits on Strategy D's "Not exit-triggering" list (short-term adverse price moves; results that don't bear on the multi-year thesis). The same alpha caveat as last cycle applies: with 155 deployed days and one closed trade, any annualized alpha reading is noise, and no kill flag fired.
 
-**The six Q3 prints all moved away from their invalidation thresholds** (per-position tables below). Over the same window:
+**Routing:** M4 / M5 context only. No kill trigger fired, no queue item is owed.
 
-- deployed unit value fell 1.070 → 1.033 (−3.5%);
-- drawdown widened to −6.66%;
-- `excess_vs_sgov` compressed from +5.38% to +1.37%;
-- `alpha_annualized` flipped from +21.8% to −17.5%, with `beta_hat` at 1.33.
+### F-18 (updated). GOOGL: the AI-summary language is in the Q3 call, ranked third
 
-**The fall came almost entirely from print-reaction gaps:**
+The Q3 call transcript (10-28, abc.xyz) attributes Search's deceleration first to **FX**, second to **vertical effects** (APAC retail after the EU de-minimis change; a World Cup pull-forward into Q2), and third to "the strong growth in AI Mode queries ... because of the lower monetization we were seeing in AI Mode". Google is scaling ads in AI Overviews and AI Mode. Paid clicks +8% (Q1/Q2 +13%), CPC +4% (sec-api.io analysis of the 10-Q). The 10-Q gives no separate AI-surface revenue line. **Gap remaining:** the 10-Q MD&A text itself was not read directly. Rev 55 is forward-only; nothing changes for the open tranches.
 
-| Name | Date | Move | Context |
-|---|---|---|---|
-| GOOGL | 10-29 | −12.6% | Q3 EPS miss and capex, despite the Cloud beat |
-| GEV | 10-22 | −10.6% | Pre-print, cause not identified this run (see the GEV section) |
-| TSM | 10-30 | −5.9% | Unexplained this run |
-| GEV | 10-30 | −3.4% | 887.85 → 857.87 (IBKR) |
-
-The correlation sub-agent's summary listed this GEV move as −6.3%. Its own closes (887.85 → 857.87) give −3.4%, and the closes are what this file uses.
-
-**Disposition is unaffected and must stay so.** These moves sit exactly on Strategy D's "Not exit-triggering" list, under short-term adverse price moves and results that don't bear on the multi-year thesis.
-
-**The alpha caveat.** On 130 deployed days and one closed trade, `alpha_annualized` is a ±40pp-per-month quantity. The 24-month edge-decay test needs the point estimate ≤ −3pp **and** a 95% upper CI bound ≤ 0pp. `perf.kill_flags` exposes no CI field (the `bigquery/193` path computes it), and no flag fired. Last month this file warned against reading anything into +21.8%. The same warning applies to −17.5%.
-
-**Routing:** M4 / M5 context only. No kill trigger fired, no queue item is owed, and `drawdown_kill` is FALSE.
+Also closed: the **$8.7B equity-securities loss** behind last cycle's "rising operating income, falling EPS" is an unrealized mark on Alphabet's SpaceX stake (CFO on the call; 10-Q line −$8.66B) — non-operating.
 
 ### F-17 (updated). Breach-status backfill: zero backlog, duty discharged for this cycle
 
-`state.current_positions` shows **0 of 12** tranches with `breach_status = 'NOT_ASSESSED_BY_THIS_BACKFILL'`. The seven written on 2026-10-01 read `UNBREACHED`. GEV, TSM:07-29, AMZN:07-30, GOOGL:07-26 and DIS:08-05 carry their own entry-time assessments. **No `events.position_events` write is owed this cycle, and none was made.** The duty covers only `NOT_ASSESSED_BY_THIS_BACKFILL` rows. Re-stamping the 10-01 assessments would add churn without changing the gate's input: every criterion still reads unbreached on this cycle's Q3 measurements, below.
+`state.current_positions` shows **0 of 12** D tranches with `breach_status = 'NOT_ASSESSED_BY_THIS_BACKFILL'` (seven read `UNBREACHED`, five carry their own entry-time assessment). **No `events.position_events` write is owed this cycle, and none was made.**
 
-D1's add-candidate HARD GATE has cleared all 12 tranches on every sweep since 2026-10-01 (`6a138b25` through `1ec75295`). Every flagged dip or strengthened-conviction trigger has been declined for lack of a funding path, not on merit.
+### F-16 (updated). Rates moved back up
 
-### F-16 (updated). The 10Y shock partly reversed
+Pinned month-end (FMP `treasury-rates`, from = to = 2026-11-30; FRED DGS10/DGS2 agree): **10Y 4.93, 2Y 4.74, spread +0.19** (October 4.94 / 4.56 / +0.38). By 12-03 the 10Y was **5.08** (FRED), with a December hike ~95% priced. The curve flattened 19bp over the month. **Not exit-triggering for any position.** No D thesis carries a rate criterion.
 
-The 10Y has come back down from last month's high. Readings below are from D2a's daily SUSTAINED_INVERSION rationale, using the FMP treasury-rates pinned read:
+### F-12 (updated). Sector-cap reading: Communication Services is back above 30% at market
 
-| Date | 10Y | 2Y | Spread |
-|---|---|---|---|
-| 09-30 | **5.29** | 4.88 | +0.41 |
-| 10-15 | 5.10 | 4.77 | +0.33 |
-| 10-22 | 4.96 | 4.65 | +0.31 |
-| 10-29 | **4.98** | 4.61 | +0.37 |
-
-That is about −31bp, giving back roughly 60% of September's +54bp. Last month's point stands in weakened form: `div-D-202608-1`'s "10Y flat at 4.75" premise was stale, and the 10-06 review (`div-D-202609-1`) was taken on post-shock data. The level is still about 23bp above that premise.
-
-**Not exit-triggering for any position.** No D thesis carries a rate criterion.
-
-**Source note.** The structured `TREASURY_10Y` row in `events.regime_events` ends on 2026-10-14. That is by design: its only reader, the park allocator's rates axis, was retired on 2026-10-15 (commit `a0c54648`, `bigquery/256`). The rationale text is now the source, so this is not a defect.
-
-### F-12 (updated). Sector-cap reading: Industrials and Communication Services both drifted down
-
-Readings on market value / cost against D's book of $530.09:
+Readings on market value / cost against D's book ($521.44 at market, $542.24 at cost):
 
 | Sector | Names | Market value | Cost |
 |---|---|---|---|
-| Industrials | GEV, UBER, RTX | **33.25%** | **34.44%** |
-| Communication Services | GOOGL, DIS | **28.95%** | **30.45%** |
-| Consumer Discretionary | AMZN | 15.93% | — |
-| Information Technology | TSM | 12.63% | — |
-| Health Care | ISRG | 9.24% | — |
+| Communication Services | GOOGL, DIS | **32.17%** | **30.45%** |
+| Industrials | GEV, UBER, RTX | **31.45%** | **34.44%** |
+| Consumer Discretionary | AMZN | 16.91% | 16.27% |
+| Information Technology | TSM | 10.65% | 11.81% |
+| Health Care | ISRG | 8.82% | 7.03% |
 
-Communication Services fell back under 30% at market on GOOGL's drop. **The adjudication is unchanged** (W5 FIX, commit `4c8d06d`):
+Communication Services crossed back above 30% at market on DIS's +17%. **The adjudication is unchanged** (W5 FIX, commit `4c8d06d`): Entry criterion 5 is entry-scoped, so no exit is triggered or available; nothing is blocked, because D is DO-NOT-ACTIVATE and capital-disabled; Q2 carries the denominator caveat. Nothing is owed.
 
-- Entry criterion 5 is entry-scoped, so no exit is triggered or available.
-- Nothing is blocked, because D is DNA and capital-disabled.
-- Q2 carries the denominator caveat.
+### F-9 (updated). The AI-capex cluster (`analytics.factor_cluster_exposure`, cluster `AI_CAPEX`, as of 2026-12-06)
 
-Nothing is owed.
+| Field | D row | ALL row |
+|---|---|---|
+| `cluster_tickers` | AMZN, GEV, GOOGL, TSM | AMZN, GEV, GOOGL, TSM |
+| `cluster_market_value` | **$314.94** (cost $360.73) | $314.94 |
+| `book_market_value` | $521.44 | $4,460.29 |
+| `cluster_share_of_book_pct` | **60.40%** | 7.06% |
+| `account_nav` | $10,929.93 | $10,929.93 |
+| `cluster_share_of_account_pct` | **2.88%** | **2.88%** |
+| `latest_mark_date` | 2026-12-04 | 2026-12-04 |
+| `names_missing_mark` | 0 | 0 |
 
-### F-9 (updated). The AI-capex cluster, now measured by `analytics.factor_cluster_exposure`
+The ALL row now differs from the D row because Strategy B holds positions (B's AI_CAPEX row is empty: zero cluster names). My recompute from the tranche table gives $314.94 and 60.40%, reconciling to the cent. **VOO/SGOV park look-through is excluded** by the view's definition; no account-wide estimate including VOO's index weight is attempted. **Record-only: no threshold, no alert, no block.**
 
-This cycle reads the new `bigquery/272` view (Rev 55 companion, `eb85a625`), cluster `AI_CAPEX`, as of 2026-11-01. The D row and the ALL row are identical, because only D holds positions.
-
-| Field | Value |
-|---|---|
-| `cluster_tickers` | AMZN, GEV, GOOGL, TSM |
-| `cluster_market_value` | **$334.97** (cost $360.73) |
-| `book_market_value` | $530.09 |
-| `cluster_share_of_book_pct` | **63.19%** |
-| `account_nav` | $12,382.02 |
-| `cluster_share_of_account_pct` | **2.71%** |
-| `latest_mark_date` | 2026-10-29 |
-| `names_missing_mark` | 0 |
-
-My independent recompute from the tranche table above gives $334.97 and 63.19%, which reconciles to the cent.
-
-**Scope of the reading:**
-
-- **VOO park look-through is excluded**, per the view's own definition. Any account-wide AI-capex share that includes VOO's index weight would be an approximate estimate and is not attempted here.
-- This is **record-only**: no threshold, no alert, no block.
-
-**Why the share fell from 66.2% last month.** It is price, not book change: GOOGL −17.5%, GEV −6.6% and TSM −5.3%, against ISRG +10.4%, RTX +7.4% and DIS +5.7%.
-
-**This month's evidence on the cohort risk points two ways:**
-
-- Demand side: every AI-capex name printed accelerating demand, and TSM guided Q4 at about +58% YoY.
-- Financing side, which sharpened further:
-  - AMZN TTM free cash flow is **−$42.4B**, and long-term debt went from $68.8B to **$180.9B** in nine months (10-Q, primary).
-  - GOOGL quarterly capex doubled to $51.4B.
-  - TSM's CFO said 2026–28 capex will be "significantly higher than the past three years".
-
-No criterion in any of the four names tests FCF, leverage or capex intensity. That is unchanged, and it is recorded for future thesis construction only.
+**Why the share fell from 63.19%:** price — TSM −17.0%, GEV −11.6% against DIS +17.2%. **Financing evidence sharpened again** (record only, no criterion tests it): AMZN priced a **$13.0B 0.75% convertible** on 12-01 (8-K 12-04), its first since the dot-com era, after ~$97B of 2026 bonds; total debt $294.7B (+93% YoY) and TTM FCF −$42.4B (10-Q via iFAST); GOOGL purchase commitments $924.4B and ~$62B of new equity in 9M26 with no buybacks; the ECB's 11-18 Financial Stability Review flagged > $4T of off-balance-sheet hyperscaler commitments.
 
 ### F-7 (updated). Correlation recompute
 
 This is the monthly post-entry recompute required by Entry criterion 5 (rev 28).
 
-**Source.** IBKR `get_price_history`, one call per contract ID (never batched), `ONE_YEAR` / `ONE_DAY`, regular trading hours only. All 8 returned **251 bars with identical date sets**, 2025-10-31 → 2026-10-30, so **n = 250 returns** on all 28 pairs. Dates come from the returned timestamps, converted to America/New_York; this closes last month's synthetic-calendar caveat. **Every series' 2026-10-29 close matched `events.daily_marks` exactly**, so no series swap occurred.
+**Source.** IBKR `get_price_history` (`step_count=253`, `ONE_DAY`, regular trading hours only), from this session's M2 bar pull, which included the eight D names for this purpose. The common date set is 2025-12-04 → 2026-12-04; the window used is the latest 251 common closes, 2025-12-05 → 2026-12-04, so **n = 250 returns** on all 28 pairs. Every 2026-12-04 close matches `state.daily_marks_curated` (AMZN 254.52, DIS 130.03, GEV 785.17, GOOGL 285.39, ISRG 421.63, RTX 206.26, TSM 358.41, UBER 64.56).
 
 ```
          AMZN     DIS     GEV   GOOGL    ISRG     RTX     TSM    UBER
-  AMZN  1.000   0.159   0.197   0.597   0.261  -0.002   0.319   0.264
-   DIS  0.159   1.000  -0.108   0.177   0.336   0.077   0.038   0.305
-   GEV  0.197  -0.108   1.000   0.174   0.030   0.146   0.620  -0.055
- GOOGL  0.597   0.177   0.174   1.000   0.271   0.028   0.301   0.228
-  ISRG  0.261   0.336   0.030   0.271   1.000   0.144   0.112   0.258
-   RTX -0.002   0.077   0.146   0.028   0.144   1.000  -0.018   0.074
-   TSM  0.319   0.038   0.620   0.301   0.112  -0.018   1.000   0.147
-  UBER  0.264   0.305  -0.055   0.228   0.258   0.074   0.147   1.000
+  AMZN  1.000   0.213   0.208   0.621   0.287   0.032   0.347   0.275
+   DIS  0.213   1.000  -0.093   0.210   0.372   0.100   0.077   0.341
+   GEV  0.208  -0.093   1.000   0.208  -0.014   0.184   0.648  -0.083
+ GOOGL  0.621   0.210   0.208   1.000   0.258   0.038   0.368   0.227
+  ISRG  0.287   0.372  -0.014   0.258   1.000   0.151   0.113   0.297
+   RTX  0.032   0.100   0.184   0.038   0.151   1.000   0.062   0.078
+   TSM  0.347   0.077   0.648   0.368   0.113   0.062   1.000   0.133
+  UBER  0.275   0.341  -0.083   0.227   0.297   0.078   0.133   1.000
 ```
 
-- **Above 0.6: GEV–TSM at 0.620**, essentially unchanged from 0.614. Under Rev 35, bucket membership is informational only.
+- **Above 0.6: GEV–TSM 0.648** (0.620 last month) and **AMZN–GOOGL 0.621** (0.597 — it crossed 0.6 this month). Both are AI-capex cluster pairs (F-9). Under Rev 35, bucket membership is informational only.
 - **Above the 0.7 post-entry emergent threshold: none.**
-- **AMZN–GOOGL rose to 0.597**, from 0.537 last month and 0.504 the month before. It now sits just under the 0.6 line, again a cross-sector AI-capex pair (F-9). Both names printed on consecutive days (10-28 and 10-29), and both moved down on 10-29, which by itself lifts the coefficient.
-- **Mean pairwise correlation is 0.181**, against ~0.19 last month. RTX is uncorrelated with everything (all |r| ≤ 0.146).
+- **Mean pairwise correlation is 0.202** (0.181 last month): November's common-factor selloff lifted most pairs slightly. RTX remains uncorrelated with everything (all |r| ≤ 0.184).
 
-**Caveats, stated.**
+**Caveats.** At n = 250 the 95% CI half-width on r is about ±0.06–0.07, so neither 0.648 nor 0.621 is distinguishable from last month. Transcription control: the bar files were written by scripted copy with count assertions, and the population-wide anchor check (M2) matched every pair ticker's 2026-10-30 close against the prior edition's independent pull; the eight 12-04 closes match the warehouse. Pure-Python Pearson on log returns; whether the IBKR prices are dividend-adjusted is unknown.
 
-- At n = 250 the 95% CI half-width on r is about ±0.06–0.07, so neither the 0.620 nor the 0.597 is distinguishable from last month's value.
-- The final two sessions of the window carry several outsized moves: GOOGL −12.6%, GEV −6.3%, TSM −5.9% and ISRG −3.7%. The end-of-window coefficients are sensitive to those days.
-- **Process caveat:** the closes were re-entered from tool output into files, which is transcription. The controls applied:
-  - every file length-checked to 251;
-  - all eight 10-29 closes matched the warehouse;
-  - the 10-30 closes were checked against the returned arrays.
+### F-1 (updated). Completion criteria: GEV leg (ii) is now measurable and far from met
 
-  Interior values are not machine-verified. The date index for seven of the eight series reuses AMZN's identical timestamp list, a visual match.
-- pandas and numpy were unavailable, so the computation used pure-Python Pearson. Whether the prices are dividend-adjusted is unknown.
+- **Leg (i), backlog ≥ $200B:** $197B at Q3 ($104.1B equipment + $92.7B services). Management reiterated > $200B in Q4 and guided ≥ $250B by end-2027 (Goldman Sachs Industrials conference, 12-03). **NOT MET**; testable at the 2027-01-27 print.
+- **Leg (ii), trailing-4Q organic orders growth ≤ 25%:** now computable. Q4'25 organic orders **+65%** (Q4'25 8-K Ex.99, SEC 2026-01-28), then +71%, +88%, +96%. Weighting by prior-year quarterly orders ($13.2B, $10.2B, $12.4B, $14.6B from the 4Q'25 deck) gives about **+81%** (worker arithmetic, approximate: organic rates applied to reported bases). **NOT MET, far.**
 
-### F-13 / F-14 (updated). Criteria testability: one new watch item, one deferral, one labelling note
-
-- **UBER c2 (F-14), deferred again.** The first live test of whether Uber still discloses Adjusted EBITDA as a % of Gross Bookings was expected at the Q3 print. **Uber had not reported by 2026-11-01:** EDGAR shows no Item 2.02 8-K after 2026-09-15. Secondary sources give 11-02 or 11-03. Next cycle owns this test.
-- **DIS c4 (F-14), unchanged.** The first test is the ~Feb 2027 Q1 FY27 report.
-- **ISRG c3 (NEW watch, not a breach).** On the Q3 call, management said pricing actions will lower I&A revenue per procedure by about **3–5%** on a mix-constant basis once fully implemented: extended-use instruments, volume-based pricing, and a China price cut effective Q4. Source is a secondary transcript. c3 reads "recurring-rev decouples down from procedures". Q3 shows I&A **+18% against procedures +14–15%**, so there is no decoupling. A deliberate per-procedure price reduction is the mechanism by which a downward decoupling could appear **by design** in 2027 without any adoption failure.
-  - This is an F-13-class observation, a bare criterion that fires on a known input. It is recorded so next cycles read c3 with that context.
-  - Criteria are immutable, and nothing changes.
-  - c3 as written has no consecutive-quarter count. Any future reading of "decouple" must be made literally, per the PROSPECTIVE ONLY rule.
-- **AMZN c3 labelling (NEW note).** The Q3 10-Q states "commitments not yet recognized … approximately $578 billion as of September 30, 2026". The sub-agent could not confirm from the summarized text whether that sentence is AWS-specific or company-wide. Last cycle's $496B Q2 figure is the same disclosure line and was primary-confirmed, so the series is like-for-like, and it **rose** about $82B (+16.5%) sequentially. That reads UNBREACHED on either labelling. Next cycle should quote the 10-Q note's exact scope wording once, so the criterion's metric is pinned in this file.
-
-### F-1 (updated). Completion-criteria gap: GEV is the first name to approach a completion leg
-
-GEV is still the only position with a testable completion criterion. At Q3:
-
-- **Leg (i), backlog ≥ $200B: $197B**, up $20B sequentially. Management expects it to exceed $200B in Q4 (secondary). Leg (i) will very likely be **met at the Q4 print, ~late January 2027**.
-- **Leg (ii), trailing-4Q organic orders growth ≤ 25% for at least one quarter: not met, and moving away.** Organic orders were +71%, +88% and **+96%** in Q1–Q3'26. The disclosed quarterly series cannot produce a trailing-4Q figure without the Q4'25 organic number, which was not retrieved. With three of the four quarters at +71% to +96%, the trailing figure is far above 25%.
-
-**Completion requires BOTH legs, so GEV is not near completion.** The thesis is completing on the size of the book while the growth rate is still accelerating. That is exactly the case the two-leg design was written for: backlog size alone is not "fulfillment" while orders are still compounding.
-
-**For M4: no completion call, now or at the Q4 print, unless leg (ii) also turns.** The other seven names still have no completion mechanism. That is unchanged and recorded, not actionable.
+Completion requires both legs, so GEV is **not a completion candidate**. No completion call is owed to M4.
 
 ### F-5 (updated). Source reliability this cycle
 
-1. **Earnings figures come from primary filings** (8-K Ex. 99.1, 10-Q and 6-K on `sec.gov`), retrieved through `WebFetch`. The fetch tool returns a model-summarized rendering of the document, not verbatim text, so every primary figure is "primary source via a summarizer". Numbers that matter were cross-checked against D1's independent same-day reads where those exist:
-   - GEV +96%;
-   - GOOGL Cloud +103% / 36.2% and the $567.7B RPO;
-   - AMZN AWS +39.3% / 38.65%.
-
-   All agreed.
-2. **Prior-quarter comparatives** come from this file's own prior cycles or from secondary sources, labelled per position: RTX Q2 $289B, TSM sub-7nm 77%, AMZN Q2 $496B.
-3. **Stock-reaction claims from web search were unreliable this cycle.**
-   - A secondary snippet claiming ISRG fell 10.5% after hours to about $392 is **contradicted by the IBKR series**: ISRG has no October daily move larger than −3.7%, and it closed $448.76 on 10-29. The snippet is treated as stale or misdated.
-   - Only the IBKR-measured moves are cited in this file.
-4. **Not read:** the GOOGL call transcript and full 10-Q MD&A (F-18); the RTX 10-Q (any powder-metal accrual update); the GOOGL ad-tech final judgment; the Disney IR earnings-date page.
+Primary sources carried every criterion reading that changed: Uber's Q3 release and 10-Q (11-04), Disney's 8-K Ex-99.1 (11-17), TSMC's October revenue release (11-10), the GEV and RTX 8-Ks, the Anthropic S-1/A (11-02, 11-10) for the AMZN/GOOGL counterparty commitments, Federal Register 2026-23529 for the BIS rule, and the Senate defense explanatory statement for RTX c6. Secondary-only items are marked as such in the sections below (prices from quote sites were cross-checked against `state.daily_marks_curated`; they agree on every 11-30 and 12-04 close). One RTX item (an ETDefence "$22.9B Tomahawk" story dated 12-05) was discarded as misdated/recycled.
 
 ---
 
 ## Per-position deep-dives
 
-Each section covers the six required items: (1) thesis status, (2) driver check, (3) fundamental developments, (4) invalidation check, (5) sector and theme, and (6) tax.
-
-Status vocabulary for criteria:
-
-- **UNBREACHED**: the last measurement does not meet the trigger.
-- **NOT ENGAGED**: no new data point arrived in the window.
-- **"0 of 2"**: zero of the two consecutive quarters a criterion requires are in breach territory.
+Each section: thesis status, driver check, developments in the window, the invalidation-criteria table, sector context, and the recommendation. Every criterion is the at-entry criterion as recorded in last cycle's file; none was re-derived or re-stamped.
 
 ### GEV — GE Vernova · 1 tranche · HOLD
 
-**Thesis (Subtype B):** total-company organic orders growth continues; the gas-turbine and grid super-cycle is driven by AI-datacenter and electrification power demand. **Status: intact and strengthening.**
+**Thesis (Subtype B, total-company organic orders growth on AI-datacenter and electrification power demand): intact and strengthening on fundamentals.** No GEV filing landed in the window; the new information is the 12-03 Goldman Sachs conference.
 
-**Developments in window** (Q3 8-K Ex. 99.1 and 10-Q filed 2026-10-28, primary; these are the only two GEV filings in the window):
+**Drivers — progressing.** Q4 gas-contract outlook raised to **15–20 GW** (from ≥ 13 GW); gas equipment under contract expected **≥ 150 GW by end-2027** (≥ 90 GW firm), which management says sells deliveries out through 2032; new gas contracts priced 10–20% above end-2025 like-for-like; > 400 new machines installed, 30 GW/yr capacity for 2030 on track; a 6 GW HVDC project for PowerGrid India booked (press release 11-06). 2026 revenue ≥ $47B; 2027 FCF > 100% of EBITDA; Capital Markets Day spring 2027.
 
-- **Orders $29.3B, +96% organically.** Power was $21.8B (+178%), Electrification $5.4B (−9% organic, against large synchronous-condenser orders in Q3'25) and Wind $2.1B (+16%). Power services orders were +12%.
-- **Backlog $197B**, up $20B sequentially.
-- **Gas turbine backlog plus slot reservations: 116 → 122 GW** (64 GW backlog + 58 GW slots). The YE2026 target is now **"at least 130 GW"**, up from ≥125 GW.
-- **FY26 guidance raised:**
+**Developments.** The $10B → $20B buyback increase is confirmed in the primary Q3 8-K ($10.1B remaining). **Negative:** SoftBank booked a $3.7B loss on 11-10 after revising Ohio data-center procurement; GEV said no financial impact, and at the conference sized the contract at just under 8 GW with > 50% of cash collected and shipments in 2028–29. It weakens the "reservations ≈ orders" argument (58 of 122 GW under contract were reservations at Q3). Rothschild & Co Redburn downgraded to Neutral on 12-04 (target cut, oversupply into the 2030s).
 
-  | Line | New guide | Prior guide |
-  |---|---|---|
-  | Revenue | $46.5–47.5B | $45.5–46.5B |
-  | Adjusted EBITDA margin | 13.5–14.5% | 12–14% |
-  | FCF | **$16–17B** | $11.5–12.5B |
-- **Portfolio:**
-  - agreed to acquire Trench Group (~$9.0B; close expected late 2027);
-  - bought the remaining 50% of Prolec GE (+$4.0B pre-tax remeasurement gain);
-  - sold Proficy;
-  - Vineyard Wind litigation resolved.
+| # | Criterion | Fresh reading | Status |
+|---|---|---|---|
+| Inv | Organic orders growth < 15% YoY for 2 consecutive quarters | No new quarter (Q3 +96%); Q4 gas contracts guided above plan | **NOT BREACHED** (0 of 2) |
+| Imm | Organic-orders disclosure lapses in comparable form for 2 consecutive quarters | No new filing; Q3 disclosed in the same form | **NOT BREACHED** |
+| Comp (i) | Backlog ≥ $200B | $197B (Q3); > $200B expected in Q4 | NOT MET |
+| Comp (ii) | Trailing-4Q organic orders growth ≤ 25% | ≈ +81% (65 / 71 / 88 / 96) | NOT MET (far) |
 
-  A buyback increase to $20B was reported by a secondary source only and was not confirmed in the primary document.
-- **Stock:** −10.6% on 10-22, **before** the print. This run did not identify a cause, and the research found no GEV filing or company event that day. The stock fell a further 10-30. The month's move was −6.6%.
+**Watch at the 2027-01-27 print:** Q4 organic orders against the 15% floor; backlog against $200B; firm orders versus reservations within the 15–20 GW; any reservation cancellations (the first test of the oversupply thesis).
 
-| # | Criterion | New data? | Status | Evidence |
-|---|---|---|---|---|
-| Inv | Organic orders growth YoY < 15% for 2 consecutive Q | **Yes** | **UNBREACHED** | +71% → +88% → **+96%** (Q3'26); 0 of 2 |
-| Imm | Organic-orders disclosure lapses in comparable form for 2 consecutive Q | **Yes** | **UNBREACHED** | Q3 still discloses total-company organic orders growth in the same form |
-| Comp (i) | Backlog ≥ $200B | **Yes** | **NOT MET** (close) | $197B; > $200B expected in Q4 (secondary) |
-| Comp (ii) | Trailing-4Q organic orders growth ≤ 25% for ≥ 1 Q | **Yes** | **NOT MET** (far) | Accelerating; see F-1 |
-
-**Drivers:** progressing on every axis (orders, slots, capacity, margin). **Sector:** the AI-power scarcity narrative is intact. The October drawdown is price, not driver. **Next test:** Q4 print ~late January 2027. **Tax:** LTCG 2027-08-04 (276 days). Completion is not near (F-1), so there is no LTCG coordination question.
-
-**Recommendation: HOLD.** The −8.5% mark is short-term price action and is explicitly not exit-triggering.
-
-### AMZN — Amazon · 2 tranches · HOLD
-
-**Thesis (Subtype B):** AWS growth, margin and backlog compound, anchored by large AI-lab compute commitments. **Status: intact and strengthening.**
-
-**Developments in window** (Q3 8-K Ex. 99.1 filed 10-29 and 10-Q filed 10-30, primary):
-
-- **AWS net sales $45,984M, +39.3% YoY**, the "fastest growth in nearly five years". AWS operating income was $17,773M, a **38.7%** margin (Q2 39.4%; Q3'25 34.6%).
-- **Commitments not yet recognized: ~$578B** (Q2 ~$496B); see F-14 for the labelling note. The release names new AWS agreements with Meta, NVIDIA, OpenAI and Oracle, without values.
-- **Anthropic / OpenAI (10-Q):** every disclosed movement is an **expansion**, with no reduction or churn.
-  - Anthropic expanded its commitment by more than $100B over 10 years in Q2'26.
-  - OpenAI's $38B commitment was expanded by $100B over 8 years in Q1'26.
-  - Amazon funded $21.3B of its OpenAI preferred commitment in Q3.
-- **Financing** (F-9): TTM free cash flow −$42.4B; long-term debt $180.9B (from $68.8B at year-end 2025); a $17.5B term loan drawn in September. The 2026 capex outlook of ~$220B is unchanged.
-- **Q4 guide:** net sales $240–247B, operating income $28.5–33.5B.
-- **EU DMA:** the AWS gatekeeper designation was **not** finalized in October. A report says it is planned for November (secondary).
-
-| # | Criterion | New data? | Status | Evidence |
-|---|---|---|---|---|
-| 1 | AWS YoY < 18% for 2 consecutive Q | **Yes** | **UNBREACHED** | +37.0% → **+39.3%**; 0 of 2 |
-| 2 | AWS op margin < ~30% for 2 consecutive Q | **Yes** | **UNBREACHED** | 39.4% → **38.7%**; 0 of 2 |
-| 3 | AWS backlog declines sequentially for 2 consecutive Q | **Yes** | **UNBREACHED** | ~$496B → **~$578B**; 0 of 2 (F-14 labelling note) |
-| 4 | Anthropic/OpenAI commitments renegotiated down or churned | **Yes** | **UNBREACHED** | 10-Q shows expansions only |
-| 5 | AWS segment reporting restructures for ≥ 2 Q | **Yes** | **UNBREACHED** | North America / International / AWS unchanged |
-
-**Drivers:** progressing. Jassy projects AWS growth above 40% in 2027–28 (release). **Sector:** debt-funded capex escalation (F-9). **Next tests:** EU DMA designation (~November); Q4 print ~early February 2027. **Tax:** LTCG 2027-07-09 and 2027-07-31.
-
-**Recommendation: HOLD.**
+**Recommendation: HOLD.** Both criteria clear; not a completion candidate; the −11.6% move is not exit-triggering.
 
 ### DIS — Walt Disney · 2 tranches · HOLD
 
-**Thesis (Subtype B):** streaming profitability expansion, the EPS-growth framework and buyback execution. **Status: intact. A second quiet month; FQ4 has not printed.**
+**Thesis (streaming profitability + EPS-growth framework + buyback execution): intact on fundamentals; the SVOD measurement basis is being withdrawn (F-20).**
 
-**Developments in window:**
+**FQ4 FY26 (11-17, 8-K Ex-99.1, primary).** Revenue $25.947B (+16%); total segment OI $4.970B (+43%; +29% ex-53rd week); adj. EPS $1.77. SVOD OI **$824M** (from $402M; ~$160M from the 53rd week), **margin 13.6%**, SVOD revenue $6.05B (+19%). Segments: Entertainment $1.327B (+92%), Sports $1.393B (+53%), Experiences $2.250B (+20%; domestic +36%, international −7%). FY26: revenue $102.3B, segment OI $19.73B (+12%), adj. EPS $7.02 (+18%; ~+16% ex-53rd week), FCF $10.57B, buybacks **$9.0B**; dividend +33% to $2.00. FY27 guide: double-digit adj. EPS growth ex-53rd week, segment OI ~+8%, capex ~$9B, FCF ~$11B, buybacks ~$9B.
 
-- **EDGAR shows only Forms 4 in the window**: 12 filings, on 10-02, 10-09 and 10-19. There is no 8-K, 10-K or 10-Q (primary).
-- **FQ4/FY26 results are reported for Tuesday 2026-11-17, before the open.** This is secondary and not confirmed on Disney IR.
-- **FCC / ABC licences** (ABC v. FCC, D.D.C. 1:26-cv-02902): Judge AliKhan heard the preliminary-injunction argument on **2026-10-06** and did not rule. Supplemental filings were due 10-14. **No ruling on the PI or on the FCC's motion to dismiss was found** as of 11-01 (secondary). No FCC final order restricting station ownership was found.
-- **Pricing:** Disney+, Hulu and ESPN prices rose by $0.50–3 per month. New subscribers pay from 09-23; existing bills from 10-21 (secondary).
-- No guidance, buyback, segment-reporting or CEO-succession news was found. The searches were not exhaustive.
+**Other.** 11-25: Judge AliKhan (D.D.C.) denied the FCC's motion to dismiss and granted ABC a partial preliminary injunction against early license-renewal action (memorandum opinion, 2026cv2902-72). No management change beyond the settled CEO (D'Amaro) / CFO (Johnston) team.
 
-| # | Criterion | New data? | Status | Evidence |
-|---|---|---|---|---|
-| 1 | SVOD op margin < 8% for 2 consecutive Q | No | **UNBREACHED** (not engaged) | ~12.9% FQ3 FY26; 0 of 2 |
-| 2 | FY26 adj EPS growth guide cut to ≤ 6% | No | **UNBREACHED** (not engaged) | ~12% reiterated at FQ3; no 8-K since |
-| 3 | Buyback below run-rate, or a suspension 8-K | No | **UNBREACHED** (un-breachable for FY26) | 9-month $7,245M vs the ≤$5B Q3 floor; no 8-K |
-| 4 | Metric-immutability (SVOD in its current 8-K Ex-99.1 form) | No | **UNBREACHED** | First test ~Feb 2027 |
-| 5 | ESCALATION: FCC final order **AND** a Disney material-adverse 8-K | Litigation only | **NOT ENGAGED** | Neither leg present |
+| # | Criterion | Fresh reading | Status |
+|---|---|---|---|
+| 1 | SVOD op. margin < 8% for 2 consecutive quarters | FQ4 13.6%; FY 11.5%; 0 of 2 | **NOT BREACHED** (CANNOT ASSESS from FQ1 FY27) |
+| 2 | FY26 adj. EPS growth guide cut to ≤ 6% | FY26 printed +18% (+16% ex-53rd week); never cut | **NOT BREACHED** (test complete) |
+| 3 | Buyback below run-rate, or a suspension 8-K | FY26 $9.0B vs ≥ $9B; FY27 ~$9B; no suspension | **NOT BREACHED** |
+| 4 | Metric immutability (SVOD OI in current Ex-99.1 form) | FQ4 conformed; discontinuation announced | **NOT BREACHED** (0 of 2; pre-announced, F-20) |
+| 5 | ESCALATION: FCC final order **and** a Disney material-adverse 8-K | No final order; court ruled for ABC; no adverse 8-K | **NOT ENGAGED** |
 
-**Drivers:** carried as progressing; the price increases are mildly supportive of SVOD margin. **Next tests:** FQ4 FY26 print **~2026-11-17**, which tests c1, c2 and c3 for the full year; the D.D.C. PI ruling. **Tax:** LTCG 2027-05-08 (parent, 188 days) and 2027-08-06.
+**Price.** 10-30 $110.94 → 11-30 $128.59 (+15.9% in November); print reaction −1.5% on 11-17, +4.6% on 11-18. The +4.2% on 11-04 has no cause found.
+
+**Recommendation: HOLD.** Next test FQ1 FY27 (~Feb 2027), which is also the first non-conforming report for c4.
+
+### AMZN — Amazon · 2 tranches · HOLD
+
+**Thesis (Subtype B: AWS growth, margin and backlog, anchored by AI-lab commitments): intact; the anchor-commitment evidence strengthened.**
+
+**Drivers.** re:Invent (11-30 → 12-04): Trainium3SR, P7 Vera Rubin instances, Trainium4 ahead of targets (production 2H27), ~2M more NVIDIA GPUs in 2027–28. **Anthropic S-1/A (SEC, 11-02 and 11-10): a minimum $110.0B Amazon commitment, May 2026 → April 2036, take-or-pay with true-up, cancellable only on Amazon's uncured breach.** OpenAI expanded its AWS partnership at re:Invent. No reductions found.
+
+**Developments.** $13.0B 0.75% convertible due 2030 priced 12-01 (8-K Ex.99.2, filed 12-04), ~30% premium; total debt $294.7B, debt/EBITDA 1.60x, interest coverage 23.3x, capex ~$220B in 2026 and "meaningfully more" in 2027, contractual commitments $883.6B (10-Q via iFAST, secondary). 10-year spread ~86bp (IG) — not priced as stress. EU DMA: AWS/Azure reported set for cloud-gatekeeper designation (Reuters 11-30); no final decision found. FTC monopolization trial still set for 2027-03-29; the ads-auction case does not touch AWS.
+
+| # | Criterion | Fresh reading | Status |
+|---|---|---|---|
+| 1 | AWS YoY < 18% for 2 consecutive Q | No new quarter (Q3 +39.3%) | **NOT BREACHED** |
+| 2 | AWS op. margin < ~30% for 2 consecutive Q | No new quarter (Q3 38.7%) | **NOT BREACHED** |
+| 3 | AWS backlog falls sequentially for 2 consecutive Q | No new quarter (Q3 ~$578B) | **NOT BREACHED** |
+| 4 | Anthropic/OpenAI commitments cut or churned | Anthropic ≥ $110B take-or-pay disclosed; OpenAI expanded | **NOT BREACHED** |
+| 5 | AWS segment reporting restructured for ≥ 2 Q | No filing since 10-30 | **NOT BREACHED** |
+
+**Watch items (not criteria):** financing escalation (convertible, ~$80B secured facility from 2027, falling coverage); data-center regulation after the midterm sweep (Goldman: 45% of planned US capacity at risk) — a real, unquantified multi-year capacity-supply risk no criterion covers.
+
+**Price.** 10-30 $240.35 → 11-30 $258.74 (+7.6%) against a falling Nasdaq.
 
 **Recommendation: HOLD.**
 
 ### GOOGL — Alphabet · 2 tranches · HOLD
 
-**Thesis (Subtype B):** Google Cloud revenue growth, margin and backlog keep compounding, and structural-remedy risk stays bounded. **Status: intact. The thesis segment is markedly stronger; the stock fell on the parent's EPS (F-18).**
+**Thesis (Subtype B: Google Cloud growth, margin and backlog; structural-remedy risk bounded): intact.**
 
-**Developments in window** (Q3 8-K Ex. 99.1 and 10-Q, 2026-10-28, primary):
+**Drivers.** TPU 8tx/8i Max launched 11-09 ("nearly 100" TPU customers); Anthropic S-1/A shows **≥ $121.3B** to Google Cloud (April 2026 → July 2033, take-or-pay, non-cancellable), up from $114.5B in the 10-26 S-1; Oracle to host TPUs from 2027.
 
-- **Google Cloud revenue $30,709M, +102.6% YoY** (Q2 +81.8%). Cloud operating income was $11,121M, a **36.2%** margin, up from 35.6% in Q2 and 23.7% a year ago.
-- **RPO:** Alphabet total **$567.7B**, of which **Google Cloud is $560.8B**, against $513.9B in Q2 (+$46.9B, +9.1%). The $567.7B figure D1 quoted is the Alphabet total; the criterion's Cloud figure is $560.8B. Just over 55% of RPO is to be recognized within 24 months. $16.8B comes from an agreement with an unconsolidated equity-method joint venture (Crux AI).
-- **Segments unchanged:** Google Services, Google Cloud, Other Bets.
-- **Ad-tech remedies (E.D. Va.):** behavioral only. The DOJ's structural remedies were rejected on 09-02. Whether the final judgment was entered in October was **not found** (secondary; no docket access). Google says it will appeal liability.
-- **Search case (D.C. Cir.):** "Oral Argument Not Yet Scheduled". No ruling.
-- **Price:** −12.6% on 10-29 and −1.4% on 10-30. The month's move was −17.5% (F-18, F-19).
+**Remedies.** Ad-tech (E.D. Va.): the 10-02 joint proposed final judgment is still not entered as of a 12-03 docket re-check (secondary); remedies are behavioural, six-year term. Search (D.C. Cir. 26-5023): briefing complete, argument not scheduled. EU: AG Kokott (11-12) recommended remanding the AdSense fine annulment (fine-only, non-binding). No new DMA decision.
 
-| # | Criterion | New data? | Status | Evidence |
-|---|---|---|---|---|
-| 1 | Cloud rev YoY < 20% for 2 consecutive Q | **Yes** | **UNBREACHED** | +81.8% → **+102.6%**; 0 of 2 |
-| 2 | Cloud op margin contracts for 2 consecutive Q | **Yes** | **UNBREACHED** | 35.6% → **36.2%** (expanded); 0 of 2 |
-| 3 | Cloud RPO/backlog declines sequentially for 2 consecutive Q | **Yes** | **UNBREACHED** | $513.9B → **$560.8B**; 0 of 2 |
-| 4 | Adverse structural remedy | Searched | **UNBREACHED** | No structural remedy in any jurisdiction found; ad-tech remedies behavioral |
-| 5 | Cloud revenue reported comparably for ≥ 2 Q | **Yes** | **UNBREACHED** | Segment unchanged |
+| # | Criterion | Fresh reading | Status |
+|---|---|---|---|
+| 1 | Cloud revenue YoY < 20% for 2 consecutive Q | No new quarter (Q3 +102.6%) | **NOT BREACHED** |
+| 2 | Cloud op. margin contracts for 2 consecutive Q | No new quarter (Q3 36.2%, expanding) | **NOT BREACHED** |
+| 3 | Cloud RPO falls sequentially for 2 consecutive Q | No new quarter ($560.8B); Anthropic minimum rose to $121.3B | **NOT BREACHED** |
+| 4 | Adverse structural remedy | Ad-tech behavioural, judgment not entered; search appeal pending; EU fine-only | **NOT BREACHED** |
+| 5 | Cloud reported comparably for ≥ 2 Q | No filing since 10-28 | **NOT BREACHED** |
 
-**Drivers:** Cloud and TPU demand are accelerating. TPU systems sales were cited as a Cloud contributor (secondary). **Sector:** AI-capex monetization scrutiny is now acute in the price (F-9, F-19). The parent's dominant line, Search, grew +12% (F-18). **Next tests:** ad-tech final-judgment entry and appeal; Q4 print ~early February 2027. **Tax:** LTCG 2027-07-09 and 2027-07-27.
+**Price.** 10-30 $279.84 → 11-30 $295.16 (+5.5%, all of it on 11-30: +7.35% on Morgan Stanley's buy-list addition and the AI rebound); 52-week closing low $265.29 on 11-20.
 
-**Recommendation: HOLD.** Both tranches are below cost (−21.1% and −13.4%). That is price action against an intact, strengthening criterion set, and it is not exit-triggering. Rev 55 does not apply retroactively.
+**Recommendation: HOLD.** Next tests: entry of the ad-tech final judgment; Q4 print in early February.
 
 ### TSM — Taiwan Semiconductor · 2 tranches · HOLD
 
-**Thesis:** AI-accelerator-driven leading-edge foundry demand, gross margin, node leadership (N2/A16) and CoWoS. **Status: intact and strengthening.**
+**Thesis (AI/leading-edge foundry demand, margin, node leadership): intact; the business accelerated while the price fell.**
 
-**Developments in window** (6-Ks filed 10-08 and 10-15, primary, unless noted):
+**Developments.** October revenue NT$586.89B, **+59.7% YoY**, an all-time monthly record (TSMC release 11-10). N2 credited for the ramp. Arizona: Fab 5 groundbreaking 12-04 (total stays $265B, TSMC clarification); Fab 2 (N3) volume Q3 2027; a $22.6B Texas campus filing. **BIS "Addressing Remote Access to Advanced Semiconductors"** (Federal Register 2026-23529, effective 11-19) closed the foundry exemption for unapproved designers; TSMC halted ≤ 16nm orders for some Chinese designers without licenses (Reuters 11-19) — the affected revenue is not quantified. **Section 301 proposals (USTR 11-25):** up to 15% on Taiwan goods (25% alternative); final decision in 2027; semiconductor carve-outs unknown. Taiwan: a large unannounced PLA exercise in early November and 294 air sorties in November (2026 high); no blockade or kinetic incident. Last cycle's open gap is closed: the 10-30 −5.9% was a sector-wide selloff on Intel's guidance, with no TSMC-specific cause.
 
-- **Q3'26 revenue was US$46.72B, +41.2% YoY** (+16.2% QoQ). **GM 66.4%**, down 1.3pt from 67.7% on N2 ramp dilution (secondary transcript).
-- **Wafer revenue by node:** N2 8%, N3 33%, N5 28%, N7 10%. **Advanced (7nm and below) was 79%**, against Q2's 77%.
-- **Q4 guide:** revenue US$52.3–54.3B, about +58% YoY at the midpoint (secondary arithmetic); GM 65–67%. FY26 USD growth about 44%, and FY26 capex US$60–64B, reiterated (secondary).
-- **Demand commentary** (secondary transcript): demand is "still far above our capability today to supply"; CoWoS is "still the number one choice", with a back-end shortage.
-- **N2:** "ramping successfully in multiple phases"; N2-family capacity is to more than double by 2027.
-- **A16:** not mentioned on the call. A14 risk production is in 2027. Arizona fab 2 volume production is now expected in Q3 2027, "slightly ahead" of schedule.
-- **Monthly revenue:** September was NT$511.86B, +54.6% YoY. October is due ~11-10.
-- **Unchecked or unremarkable:** the 6-K of 10-22 was not read. No in-window Section 232 action was found. One Taiwan-geopolitics search found no verified October incident.
-- **Price:** −5.9% on 10-30 (unexplained this run); the month's move was −5.3%.
+| # | Criterion | Fresh reading | Status |
+|---|---|---|---|
+| 1 | GM < 55% OR USD revenue YoY < 15% for 2 consecutive Q | No new quarter; October +59.7% YoY (NT$); Q4 guide ~+58% USD, GM 65–67% | **NOT BREACHED** |
+| 2 | N2/A16 ramp pushed out OR sub-7nm share declines for 2 consecutive Q | No new quarter (sub-7nm 79%); N2 ramping; no A16 pushout reported (A16 date still not primary-confirmed, second cycle) | **NOT BREACHED** |
+| 3 | Structural AI-capex reset | Sentiment reset, no capex cuts; Nvidia guided up | **NOT BREACHED** (watch) |
 
-| # | Criterion | New data? | Status | Evidence |
-|---|---|---|---|---|
-| 1 | GM < 55% OR USD rev YoY < 15% for 2 consecutive Q | **Yes** | **UNBREACHED** | GM 66.4%; USD rev **+41.2%**; 0 of 2 |
-| 2 | N2/A16 ramp pushed out OR sub-7nm share declines for 2 consecutive Q | **Yes** | **UNBREACHED** | No pushout (N2 at 8% of revenue, ramping); sub-7nm 77% → **79%** |
-| 3 | Structural AI-capex reset | Continuous | **UNBREACHED**; evidence points the other way | Demand exceeds supply; Q4 guide +58% YoY |
+**Price.** 10-30 $406.13 → 11-30 $365.37 (−10.0%); 12-04 $358.41. Key days: 11-05 −10.8%, 11-16 −6.3%, 11-20 −9.5%, 11-23 +14.1% (Huang reinstated).
 
-**Drivers:** progressing. A16 status was **not found** this cycle, so the "A16" half of c2's pushout leg is evidenced only by the absence of any reported slip. Next cycle should confirm A16 explicitly. **Sector:** demand is not the issue; capital intensity is rising (F-9). **Next tests:** October revenue ~11-10; Q4 print ~mid-January 2027. **Tax:** LTCG 2027-07-21 and 2027-07-30.
+**Watch items (not criteria):** the China share hit by the BIS rule; the final Section 301 rate; Taiwan contingency risk; November revenue (12-10).
 
 **Recommendation: HOLD.**
 
 ### ISRG — Intuitive Surgical · 1 tranche · HOLD
 
-**Thesis:** da Vinci procedure growth, system placements and recurring-revenue attach, against competitive entry. **Status: intact.**
+**Thesis (procedure growth, placements, recurring-revenue attach): intact; competition stepped up without displacement.**
 
-**Developments in window** (Q3 8-K Ex. 99.1 filed 10-20 and 10-Q filed 10-21, primary):
+**Developments.** Medtronic Hugo won FDA clearance for upper-abdominal general surgery, inguinal hernia and appendectomy (~3.5M US procedures/yr; press release 11-17), targeting > 250 cumulative installs by April 2027. **J&J announced the first commercial Ottava installation, at Memorial Hermann-Texas Medical Center** (press release 11-19) — the first named IDN win for a rival, at a former trial site. Against that: 12,094 da Vinci systems installed. The $450M antitrust settlement's preliminary-approval motion was filed 11-20 (hearing 2027-04-01). A Chennai manufacturing plant was announced. Board addition effective 2027-01-01 (8-K 11-02).
 
-- **da Vinci procedures about +14% YoY** (about +15% including Ion; Ion +31%). By region: US +10%, OUS +20% (secondary).
-- **Placements 546 vs 427 (+28%)**, of which 315 were da Vinci 5.
-- **I&A $1.80B, +18%.** Total revenue $3.05B (+22%).
-- **FY26 procedure guide** narrowed to about 14–15%, "closer to the midpoint".
-- **$450M antitrust settlement** (In re: da Vinci Surgical Robot Antitrust Litigation) with agreed injunctive relief, subject to court approval. It was booked as a Q3 SG&A charge, about $0.99/share.
-- **Pricing actions** will cut I&A per procedure by about 3–5% (F-14 watch).
-- **No competitor disclosure of a named-IDN displacement** was found in the filing or the call. A separate news search was not run.
-- **Price:** +10.4% over the month. The circulating "−10.5% after hours" claim is refuted by the IBKR series (F-5).
+| # | Criterion | Fresh reading | Status |
+|---|---|---|---|
+| 1 | Procedure growth < 10% YoY for 2 consecutive Q | No new quarter (Q3 +14%) | **NOT BREACHED** |
+| 2 | Placements decline YoY for 2 consecutive Q | No new quarter (Q3 546 vs 427) | **NOT BREACHED** |
+| 3 | Recurring revenue decouples down from procedures | No new quarter; the China instrument price cut is live from November | **NOT BREACHED** (watch Q4) |
+| 4 | A competitor displaces da Vinci at named large IDNs | First named rival install (Ottava at Memorial Hermann-TMC); no da Vinci removal or replacement found | **NOT BREACHED** (closest call this cycle) |
 
-| # | Criterion | New data? | Status | Evidence |
-|---|---|---|---|---|
-| 1 | Procedure growth < 10% YoY for 2 consecutive Q | **Yes** | **UNBREACHED** | +16% → +15% → **+14%** (da Vinci); 0 of 2. The trend is gently decelerating, still 4pt clear |
-| 2 | Placements decline YoY for 2 consecutive Q | **Yes** | **UNBREACHED** | **546 vs 427 (+28%)**; 0 of 2 |
-| 3 | Recurring revenue decouples down from procedures | **Yes** | **UNBREACHED** | I&A +18% vs procedures +14%; pricing-driven watch (F-14) |
-| 4 | Competitor displaces da Vinci at named large IDNs | Partial | **UNBREACHED** | None in the filing or call; no separate competitor search |
+**Price.** 10-30 $432.01 → 11-30 $428.83 (−0.7%); +9.4% on 11-04 (post-midterm health-care rally), −10.0% in the week of 11-16 (macro, no company news).
 
-**Drivers:** progressing (dV5 placements, Ion). **Watch:** US da Vinci growth of +10% is the single closest reading to any threshold in the book. Note that c1's threshold applies to the **worldwide** procedure figure, at +14%. **Next test:** Q4 print ~late January 2027. **Tax:** LTCG 2027-07-20 (261 days).
-
-**Recommendation: HOLD.** The +28.4% unrealized gain is not a completion signal, because ISRG has no completion criterion (F-1).
+**Recommendation: HOLD.** Next test: Q4 print (~2027-01-28), with 2027 guidance. For c4, track named Hugo/Ottava installs and any IDN fleet replacement.
 
 ### UBER — Uber Technologies · 1 tranche · HOLD
 
-**Thesis (Subtype B):** Gross Bookings growth, margin expansion and Uber One flywheel compounding. **Status: intact. No new data: Q3 had not printed by 11-01.**
+**Thesis (Gross Bookings growth, margin expansion, Uber One flywheel): intact; volume is decelerating and AV competition intensified.**
 
-**Developments in window:**
+**Q3 (11-04, release + 10-Q, primary).** GB $59.82B, **+20% cc** (Q2 +22%); trips +16%, MAPCs 215M (+14%); revenue $14.77B (+10%; UK model change −8pts); adj. EBITDA $2.963B (+31%), **5.0% of GB vs 4.5%**; Mobility margin a record 8.0%; Q3 FCF $2.535B, TTM $10.42B; Uber One ~55M. Q4 guide GB $63.25–65.25B (+18–22% cc), adj. EBITDA $3.13–3.23B. Delivery Hero: ~87.13% secured at the 11-24 acceptance close; closing H2 2027.
 
-- **EDGAR shows only Forms 4 and a CERT** from 09-15 through 10-20 (primary). **Q3 is not yet reported.** The date is unconfirmed: secondary sources say 11-02 or 11-03, and investor.uber.com returned template content only.
-- The Q3 guide carried from Q2 is GB $58.25–60.25B (secondary).
-- **Delivery Hero:** the €41.50 offer's acceptance period ends **2026-11-05**. The minimum acceptance is 50% + 1 share, with Prosus irrevocably committed for ~16.7%. Settlement is expected in H2 2027, subject to regulatory approval (secondary). The running acceptance level was not found.
-- No October AV news was found. The Lucid/Nuro robotaxi is planned for late 2026 (secondary, pre-window).
-- **Price:** −4.0% over the month.
+**AV.** Zoox live on Uber in Las Vegas (11-16); Nuro/Lucid driverless testing (Bay Area launch Q1 2027); Motional driverless rides planned. **Negative:** Waymo ends Uber exclusivity in Austin and Atlanta in January 2028 with its own app (Bloomberg 11-04) — the clearest disintermediation signal so far; Tesla's Texas fleet growing.
 
-| # | Criterion | New data? | Status | Evidence |
-|---|---|---|---|---|
-| 1 | GB cc YoY < ~15% for 2 consecutive Q | No | **UNBREACHED** (not engaged) | +21%, +22%; 0 of 2 |
-| 2 | Adj-EBITDA % of GB contracts YoY for 2 consecutive Q | No | **UNBREACHED** (not engaged) | +26bp, +40bp. **Testability test deferred to the Q3 print** (F-14) |
-| 3 | Uber One membership stalls or declines sequentially | No | **UNBREACHED** | "Another all-time high" at Q2 |
-| 4 | GB disclosure structurally changes | No | **UNBREACHED** | No filing |
+| # | Criterion | Fresh reading | Status |
+|---|---|---|---|
+| 1 | GB cc YoY < ~15% for 2 consecutive Q | Q3 +20%; Q4 guide 18–22% | **NOT BREACHED** |
+| 2 | Adj. EBITDA % of GB contracts YoY for 2 consecutive Q | 5.0% vs 4.5% (+50bp) | **NOT BREACHED** |
+| 3 | Uber One stalls or declines sequentially | ~55M vs "more than 50M" (9-10); exact Q2 count not found | **NOT BREACHED** |
+| 4 | GB disclosure structurally changes | Reported as before; definition footnote unchanged | **NOT BREACHED** |
 
-**Next tests:** Q3 print ~11-02/03 (c1–c4 plus the c2 testability test); Delivery Hero acceptance close 11-05. **Tax:** LTCG 2027-07-09.
+F-14's testability question for c2 is resolved: adj. EBITDA as % of GB is still explicitly disclosed.
 
-**Recommendation: HOLD.** The −10.2% mark is price action only.
+**Price.** 10-30 $65.25 → 11-30 $65.84 (+0.9%); print +4.9% on 11-04, given back on 11-19/20 (tech selloff, AV worries).
+
+**Recommendation: HOLD.** Next test: Q4 print (~Feb 2027).
 
 ### RTX — RTX Corporation · 1 tranche · HOLD
 
-**Thesis:** commercial aerospace aftermarket and GTF fleet recovery, plus the defense backlog. **Status: intact and strengthening.**
+**Thesis (commercial aftermarket + GTF fleet recovery + defense backlog): intact.**
 
-**Developments in window** (Q3 8-K Ex. 99 and 10-Q, 2026-10-20, primary; the only 8-K in the window):
+**Drivers.** 9M commercial aftermarket +16% organic; GTF aftermarket sold out through 2027; PW1100 MRO output +35% in Q3 (Baird conference transcript, 11-10, company-hosted). GTF Advantage entered service in October with United; powder-metal compensation accrual down to $0.2B at 09-30 (from $0.7B). Defense: ~$70B of munitions framework agreements converted to undefinitized contracts; $2.5B F135 sustainment award (12-04); SLCM-N development agreement (11-24). **S&P upgraded RTX to A- on 11-13.** FY26 guide reaffirmed 11-10: sales $97.0–97.5B, adj. EPS $7.65–7.75, **FCF $9.0–9.2B**.
 
-- **Backlog $340B** ($176B commercial, $164B defense), up from $289B in Q2 (+17.6%). Q3 included Tomahawk and AMRAAM multi-year undefinitized awards (secondary).
-- **FY26 guidance raised:**
+| # | Criterion | Fresh reading | Status |
+|---|---|---|---|
+| 1 | Airbus damages ruling > $2B | No ruling or quantum disclosed | **NOT BREACHED** |
+| 2 | New powder-metal-style quality event with > $1B charge | Accrual $0.2B; no new event | **NOT BREACHED** |
+| 3 | GTF Advantage EIS slips beyond Q1'27 | Entered service October 2026 | **NOT BREACHED** (resolved) |
+| 4 | Backlog declines for 2 consecutive Q | No new quarter ($268B → $289B → $340B) | **NOT BREACHED** |
+| 5 | FY26 FCF guide < $7.5B | $9.0–9.2B reaffirmed | **NOT BREACHED** |
+| 6 | FY27 defense procurement cut ≥ 10% YoY | Nothing enacted; CR at FY26 levels to 12-11; Senate bill recommends $285.6B procurement | **NOT BREACHED** |
 
-  | Line | New guide | Prior guide | Basis |
-  |---|---|---|---|
-  | FCF | **$9.0–9.2B** | $8.50–8.75B | primary |
-  | Adjusted sales | $97.0–97.5B | — | secondary |
-  | Adjusted EPS | $7.65–7.75 | — | secondary |
+**Watch items:** the 12-11 CR expiry and the Iran-war funding dispute; the Senate NDAA's limits on contractor buybacks/dividends; a Democratic Congress from 2027-01-03 writing FY28 — the main future channel for c6.
 
-  Q3 FCF was $2.1B, −47% YoY (secondary).
-- **Charges:** a $363M P&W charge for a customer bankruptcy, well under $1B and not a fleet-quality event. Powder metal appears only in risk-factor language. The 10-Q itself was **not read**.
-- **GTF Advantage:** first delivery 2026-09-24; no slip reported.
-- **Airbus damages:** no ruling or settlement found.
-- **FY27 appropriations:** the CR (P.L. 119-103) runs to **2026-12-11** at FY26 levels. No full-year FY27 defense bill has been enacted. A lapse would begin 12-12.
-- **Price:** +7.4% over the month.
-
-| # | Criterion | New data? | Status | Evidence |
-|---|---|---|---|---|
-| 1 | Airbus damages ruling > $2B | Searched | **UNBREACHED** | None found |
-| 2 | New powder-metal-style quality event > $1B charge | **Yes** | **UNBREACHED** | Only a $363M customer-bankruptcy charge (not a quality event); 10-Q unread |
-| 3 | GTF Advantage EIS slips beyond Q1'27 | Yes | **UNBREACHED** | Entered service 2026-09-24 |
-| 4 | Backlog declines for 2 consecutive Q | **Yes** | **UNBREACHED** | $271B → $289B → **$340B**; 0 of 2 (Q1/Q2 comparatives secondary or prior-cycle) |
-| 5 | FY26 FCF guide < $7.5B | **Yes** | **UNBREACHED** | Raised to **$9.0–9.2B** |
-| 6 | FY27 defense procurement cut ≥ 10% YoY | Yes | **UNBREACHED** | CR at FY26 levels to 12-11; nothing enacted below |
-
-**Watch:** CR expiry on **2026-12-11**. A lapse, a further CR or a full-year bill is the next c6 data point. **Tax:** LTCG 2027-04-27 (177 days), the nearest in the book. **Separate trigger:** the falsifiable-milestone reassessment at Q1'27 earnings.
+**Price.** 10-30 $199.80 → 11-30 $199.02 (−0.4%); 12-04 $206.26.
 
 **Recommendation: HOLD.**
 
@@ -561,59 +334,53 @@ Status vocabulary for criteria:
 
 ## Long-term tax treatment — full book
 
-No tranche reaches LTCG inside the next quarter. The nearest are **RTX on 2027-04-27 (177 days)** and the **DIS parent on 2027-05-08 (188 days)**. The other ten fall between 2027-07-09 and 2027-08-06.
+| Tranche | LTCG date | Days from 2026-12-06 | Unrealized at 12-04 mark |
+|---|---|---|---|
+| RTX:04-27 | 2027-04-27 | 142 | gain |
+| DIS:05-07 | 2027-05-08 | 153 | gain |
+| AMZN:07-09 | 2027-07-09 | 215 | gain |
+| GOOGL:07-09 | 2027-07-09 | 215 | loss |
+| UBER:07-09 | 2027-07-09 | 215 | loss |
+| ISRG:07-20 | 2027-07-20 | 226 | gain |
+| TSM:07-21 | 2027-07-21 | 227 | loss |
+| GOOGL:07-26 | 2027-07-27 | 233 | loss |
+| TSM:07-29 | 2027-07-30 | 236 | loss |
+| AMZN:07-30 | 2027-07-31 | 237 | loss |
+| GEV:08-03 | 2027-08-04 | 241 | loss |
+| DIS:08-05 | 2027-08-06 | 243 | gain |
 
-No position is at a completion or invalidation signal. GEV's leg (i) alone does not complete its thesis (F-1). **No LTCG-timing coordination question arises.** Under Rev 39, exit timing is governed by thesis criteria alone. All 12 tranches carry a populated `ltcg_date`.
+No thesis-completion signal suggests LTCG timing coordination this cycle. The one dated mechanical event on the horizon — DIS c4's earliest auto-invalidation (~May 2027, F-20) — falls after DIS:05-07's LTCG date and before DIS:08-05's.
 
 ---
 
 ## Summary of recommendations
 
-| Name | Recommendation | Basis | Next scheduled test |
+| Name | Tranches | Recommendation | Criterion / gap cited |
 |---|---|---|---|
-| GEV | **HOLD** | 0 of 2 breached; completion leg (i) $197B vs $200B, leg (ii) far | Q4 ~late Jan 2027 |
-| AMZN | **HOLD** | 0 of 5 breached; AWS +39.3% / 38.7% | EU DMA ~Nov; Q4 ~early Feb |
-| DIS | **HOLD** | 0 of 4 breached; c5 not engaged | FQ4 ~11-17; D.D.C. PI ruling |
-| GOOGL | **HOLD** | 0 of 5 breached; Cloud +103% / 36.2% / RPO +9.1% | Ad-tech judgment and appeal; Q4 ~early Feb |
-| TSM | **HOLD** | 0 of 3 breached; GM 66.4%, USD +41.2% | Oct revenue ~11-10; Q4 ~mid-Jan |
-| ISRG | **HOLD** | 0 of 4 breached; c3 pricing watch | Q4 ~late Jan |
-| UBER | **HOLD** | 0 of 4 breached; Q3 not yet printed | Q3 ~11-02/03; DH tender close 11-05 |
-| RTX | **HOLD** | 0 of 6 breached; backlog $340B, FCF guide raised | CR expiry 12-11; Q4 ~late Jan |
+| GEV | 1 | HOLD | Inv / Imm clear; completion legs NOT MET |
+| DIS | 2 | HOLD | c1–c3 clear; c4 0 of 2 (pre-announced, F-20); c5 not engaged |
+| AMZN | 2 | HOLD | c1–c5 clear |
+| GOOGL | 2 | HOLD | c1–c5 clear |
+| TSM | 2 | HOLD | c1–c3 clear |
+| ISRG | 1 | HOLD | c1–c4 clear (c4 closest call) |
+| UBER | 1 | HOLD | c1–c4 clear |
+| RTX | 1 | HOLD | c1–c6 clear |
 
-**For M4:** there are no exits to stage, no research deferrals to schedule and no IMMEDIATE-ACTION flag. **GEV is not a completion candidate** (F-1). F-18 (the GOOGL / Rev 55 record), F-19 (the price-fundamentals divergence and alpha swing) and F-16 (rates) are **context only**. Manufacturing an action from any of them would be an error.
+**Nothing for M4 to stage or defer:** no close call, no further-research call, no IMMEDIATE-ACTION flag.
 
 ## Items owned by a routine other than M4's exit path
 
-- **D1 (add-candidate HARD GATE):** all 12 tranches remain affirmatively assessed (F-17). This cycle's Q3 data supports the "strengthened conviction" reads D1 recorded for GEV, GOOGL and AMZN. Adds remain unfundable while D is DNA and capital-disabled.
-- **Next M3 (2026-12):** must cover four things:
-  - UBER Q3, including the c2 Adjusted EBITDA testability test;
-  - DIS FQ4;
-  - the TSM A16 confirmation;
-  - the AMZN 10-Q RPO scope wording (F-14).
+- **DIS c4 clock (F-20):** M3's own FQ1/FQ2 FY27 cycles record and, if triggered, call it. No queue item is owed today because no criterion is breached.
+- **Data-center regulation and hyperscaler financing (F-9, AMZN/GOOGL/GEV):** record-only; no criterion tests them.
 
 ## Method, and what this run did not do
 
+- **Hosting.** Executed inline by OPS2 on 2026-12-06 under M3's slice (`task_plan/M3.md`), at full model fidelity; M3's same-day guard and run-logging ran in OPS2's orchestrating context first.
 - **Sources.**
-  - BigQuery for positions, marks, engine, NAV, regime, factor-cluster exposure, decision log, queue and alerts.
-  - Four Sonnet research sub-agents ran on SEC EDGAR / `sec.gov` (`WebFetch`), issuer IR and free web search: **52 calls**, all on the free `web_search` / `web_fetch` surfaces.
-  - A fifth sub-agent made 8 read-only IBKR `get_price_history` calls for the correlation recompute (unmetered).
-  - The orchestrator made no web call.
-- **No FMP, no Tavily, no metered spend.** The `ops.web_calls` rows are logged with `credits = 0`.
-- **Writes.**
-  - This file.
-  - `ops.run_log` start and end rows.
-  - `ops.web_calls` telemetry.
-  - **No `events.position_events` row** (F-17: zero backlog).
-- **Not done, deliberately:**
-  - No order, queue item or calendar event (M3 stages nothing).
-  - No re-derivation or re-stamping of any criterion.
-  - No retroactive application of Rev 55.
-- **Not done, coverage gaps (stated):**
-  - GOOGL call transcript and MD&A (F-18).
-  - RTX 10-Q.
-  - GOOGL ad-tech final-judgment docket.
-  - Disney IR date page.
-  - Uber's Q3 date confirmation.
-  - The cause of GEV's 10-22 drop and TSM's 10-30 drop.
-  - ISRG competitor news search.
-  - GEV Q4'25 organic orders (needed for a trailing-4Q figure).
+  - BigQuery for positions, marks, `perf.strategy_daily`, factor-cluster exposure and the catch-up window.
+  - Four research sub-agents (two names each) on Parallel `web_search`/`web_fetch` against SEC EDGAR, issuer IR and reputable press: **39 web_search + 1 web_fetch = 40 calls**.
+  - The F-7 correlation recompute reused M2's IBKR bar pull of this session (unmetered).
+  - The orchestrator made no web call for M3.
+- **Writes.** This file; `ops.run_log` start and end rows; `ops.web_calls` telemetry. **No `events.position_events` row** (F-17: zero backlog). No order, queue item or calendar event (M3 stages nothing).
+- **Not done, deliberately:** no re-derivation or re-stamping of any criterion; no retroactive application of Rev 55.
+- **Coverage gaps (stated):** GOOGL 10-Q MD&A and AWS 10-Q text not read directly; ad-tech docket via secondary re-check; GEV Q1/Q2'26 organic-order dollars (the +81% is approximate); RTX and GEV 10-Qs read via excerpts; Airbus damages quantum undisclosed; the Uber One Q2 count; DIS's 11-04 move; TSMC November revenue (due 12-10); the China revenue share hit by the BIS rule.

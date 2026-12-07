@@ -1,232 +1,221 @@
-2026-11
+2026-12
 
-# E Pair Divergence Screen — November 2026
+# E Pair Divergence Screen — December 2026
 
-**Run 2026-11-01 (M2, deep research; a Sunday — M2's cron fires on the 1st, ahead of the 2026-11-02 first trading day).** Every correlation, beta, volatility and spread below was re-measured this session from IBKR regular-session daily closes. Nothing is carried over from the October edition. The catch-up evidence window resolved to 30.98 days (`state.routine_catchup_window`, back to M2's own last completed run at 2026-10-01 13:34 UTC). That is cadence-normal and single-period, so no missed-period sub-sections are owed.
+SCAN MODE: ROUTER-GATED (E DO-NOT-ACTIVATE — PENDING div-E-202612-1)
 
-## Activation state — fundamental DO-NOT-ACTIVATE; technical gate now passes
+**Run 2026-12-06 (M2, deep research), executed inline by OPS2 as a catch-up of the missed 2026-12-01 cycle** (miss_key `M2|2026-12-01`; the 12-01 cron produced no run). Every correlation, beta, volatility and spread below was re-measured this session from IBKR regular-session daily closes. The catch-up evidence window resolved to 35.62 days (`state.routine_catchup_window`, back to M2's own last completed run at 2026-11-01 13:39 UTC): under 1.5× a monthly lookback, single-period, so no missed-period sub-sections and no `CATCHUP` token are owed.
 
-- **Binding state: `DO-NOT-ACTIVATE`**, most recently re-affirmed by divergence review `div-E-202610-1` (resolved 2026-10-22, `events.regime_events` 4396bd01… scope `STRATEGY_ACTIVATION`, key `E`, theater MIXED). **This morning's M1b (2026-11) keeps the raw fundamental call at DO-NOT-ACTIVATE**, on within-group common factors: the AI-capex selloff, the oil shock (`shock_overlay = acute`, Brent peak 116.72 on 10-23, structure still open) and a hawkish rate path. The Shock Transmission Register shows E as `SPREAD`, `override_applies = TRUE` (`binds: class SPREAD`, Rev 53), so an ACTIVATE would have been overridden anyway.
-- **The technical gate now PASSES.** SPY Trend UP (769.36 > SMA50 767.63 > SMA200 728.53), VIX NORMAL (17.20) and Breadth HEALTHY (63.81%, as of 2026-10-29). In October breadth was WEAK at 40.55 and the gate failed. M1b records **Divergence: YES** (Tech ACTIVATE / Fund DO-NOT-ACTIVATE).
-- **What happened to October's shortlist.** M4 2026-10-02 enqueued MCHP/ADI, MDB/SNOW and CB/TRV. D2 declined all three on 2026-10-04 on the item conservative_default (router-gate limb), not on the merits. MTZ/PWR was REST watch-grade and was not enqueued. None entered.
+## Activation state — E GATED; PART 1 in full, PART 2 carried forward
 
-**Consequence.** PART 2 is research feedstock for M4 and the next divergence review, not a queue to drain into orders. All pair dispositions were set **before** the activation state was read, and none depends on it.
+- **Read at run start (ROUTER-GATED SCAN RULE):** `state.current_regime` `STRATEGY_ACTIVATION` E = **`DO-NOT-ACTIVATE — PENDING div-E-202612-1`** (D2 2026-12-06 held state on its measured re-risking rail; the review is due 2026-12-07). A held DNA value is GATED.
+- **What that changes.** PART 1, its `research-screen` row and the Rev 50 `e_corr_*` fields run in full. PART 2 does no research: the 2026-11 shortlist is carried forward unchanged and marked unverified.
+- **This cycle's M1b (2026-12-06, same session) keeps E's raw fundamental call at DO-NOT-ACTIVATE**, on within-group theme and rate factors. With `shock_overlay = latent` the register would NOT override an ACTIVATE this cycle. The technical line passes (SPY NEUTRAL, VIX NORMAL 21.67, breadth HEALTHY 60.27 as of 2026-12-04), so M1b records Divergence: YES for E. That ordering — dispositions measured before the activation state was used — matches last cycle.
 
 ## This screen's own measurement for the Shock Transmission Register (Rev 50)
 
-Over the **63-pair spec-floor population** (252d corr ≥ 0.50, in population, PART 1A), the trailing-60-day log-return correlation has **median 0.6937**, and **16 of 63 (0.254)** pairs sit at ≥ 0.80. Measured as of the 2026-10-30 close. In 35 of 63 pairs the 60d correlation is above the 252d one. That is in the same direction as August's 66 of 89 and still a majority, but narrower. These four figures are logged as `e_corr_median_60d` / `e_corr_share_60d_ge_080` / `e_corr_population_n` / `e_corr_as_of` on this screen's research-screen row for `state.shock_transmission_status`. Rev 53 currently leaves E's breaker gate thresholds undefined (`gate_defined = FALSE`), so the figures are published but trip nothing.
+Over the **67-pair spec-floor population** (252d corr ≥ 0.50, in population, PART 1A), the trailing-60-day log-return correlation has **median 0.7456**, and **23 of 67 (0.343)** pairs sit at ≥ 0.80. Measured as of the **2026-12-04** close. In 53 of 67 pairs the 60d correlation is above the 252d one (35 of 63 last cycle), consistent with November's common-factor selloff lifting within-group correlation. These four figures are logged as `e_corr_median_60d` / `e_corr_share_60d_ge_080` / `e_corr_population_n` / `e_corr_as_of` on this screen's research-screen row for `state.shock_transmission_status`. Rev 53 leaves E's breaker gate undefined (`gate_defined = FALSE`), so the figures are published but trip nothing.
 
 ## Cross-strategy conflicts and the E book
 
-**Strategy E's own book is empty.** `state.current_positions` holds 12 open positions, all Strategy D (AMZN ×2, DIS ×2, GEV, GOOGL ×2, ISRG, RTX, TSM ×2, UBER), the same as in October. The "either leg in the open E book" exclusion therefore removes nothing. **GEV remains open long in D**, so **VRT/GEV** (0.6351) stays recorded and not advanced.
+**Strategy E's own book is empty**, so the "either leg in the open E book" exclusion removes nothing. `state.current_positions` holds 12 Strategy D tranches (AMZN, DIS, GEV, GOOGL, ISRG, RTX, TSM, UBER) and 14 Strategy B rows. **GEV remains open long in D**, so **VRT/GEV** (0.6894) stays recorded and not advanced. No B-held name is a leg of any measured pair.
 
 ## Structurally invalid or compromised pairs
 
-**Permanently excluded (unchanged):** SYF/DFS, SPR/HWM, JNPR/ANET, EA/TTWO. None was re-probed.
-
-**New this cycle: three legs no longer exist as listed common stock, and one pair is removed from the universe.**
-
-| Leg / pair | What was found (public sources) | Disposition |
-|---|---|---|
-| **QRVO** (QRVO/SWKS) | The Skyworks–Qorvo merger **closed 2026-10-05** ($32.50 cash + 0.960 SWKS per QRVO share; Qorvo 8-K seen via search result, not opened). IBKR returns only a `VALUE`-exchange row and "Details currently unavailable" for history. | **Permanently excluded.** The pair is now one company. |
-| **WBD** (WBD/NFLX) | **Acquired and delisted 2026-10-06** by "Skydance Corporation (formerly Paramount Skydance Corporation, 'SKYD')" at $31.0167 cash (WBD 8-K, accession 0001193125-26-415055, opened). No US STK row on IBKR. | **Permanently excluded.** |
-| **PSKY** (PSKY/FOXA) | `search_contracts("PSKY")` returns nothing. The WBD 8-K names the acquirer as "formerly Paramount Skydance", ticker **SKYD**, so a rename at closing is indicated. Not independently confirmed. | **Not measured.** FOXA/SKYD would be a post-merger company with a structurally changed business. The pair was below the 0.30 rail last cycle (0.2153). Re-admission requires a fresh SKYD contract and ≥ 252 post-merger sessions. |
-| **TMUS/CMCSA** | Not the same GICS industry group (501020 vs 502010), as flagged in October. | **Removed from the universe** this cycle, as October recommended. |
-| **WDAY** (WDAY/NOW) | The Silver Lake take-private is **still an unconfirmed report** (Reuters 2026-08-13). Workday held its 2026-10-13 analyst day as a standalone company, and the CEO said publicly that he "did not come back to sell" ("never say never"). Nothing has been signed and nothing abandoned. | **Rejected (structural), unchanged.** It matters this month: NOW fell ~27% on 2026-10-29, so WDAY would now be the SHORT leg, carrying an undated take-private bid. |
-| **KMB** (KMB/PG) | The Kenvue transaction is **still pending**. The EC cleared it 2026-10-13 with an EEA feminine-care divestiture, and Brazil and Australia cleared by 10-20. Closing is guided Q4 2026. (Secondary sources; no issuer release opened.) | Rejected (structural), unchanged. |
-| **IP** (IP/PKG) | International Paper is planning to separate EMEA (DS Smith) by spin or sale, with a DS Smith capital-markets day on 2026-11-03 (per snippets). It also took a $1.38B EMEA goodwill impairment in Q3. | **Newly flagged.** The IP leg is contaminated by a pending separation, so the pair is not advanced. |
+Carried from the 2026-11 edition and **not re-researched this cycle** (router-gated): permanently excluded SYF/DFS, SPR/HWM, JNPR/ANET, EA/TTWO, QRVO/SWKS, WBD/NFLX; PSKY/FOXA not measured; TMUS/CMCSA removed; WDAY/NOW, KMB/PG and IP/PKG rejected (structural) — each still measured in PART 1 for continuity, none advanced.
 
 ---
 
 # PART 1 — measured population
 
-All figures were measured this session from **IBKR regular-session daily closes** (`get_price_history`, `step=ONE_DAY`, `outside_rth=false`, `step_count=253`, the `close` array). That gives **253 bars per ticker, 2025-10-29 → 2026-10-30, and 252 aligned daily log returns per pair**, so the trailing-252-day spec is met exactly this cycle. October's feed ceiling of 249/251 returns did not recur with `step_count=253`. FITB is the one exception at 251 returns (see Data integrity). Pearson correlation is on log returns. Beta is the OLS slope of A's returns on B's. Vol is annualised ×√252. **1M = 2026-09-30 → 2026-10-30**, anchored to the October screen's last close. **3M = 2026-07-31 → 2026-10-30.** Spread = A's total return minus B's, in percentage points. **167 tickers and 87 pairs were measured.** The universe is October's 91 pairs, minus TMUS/CMCSA (removed) and the three pairs with a vanished leg (QRVO/SWKS, WBD/NFLX, PSKY/FOXA). Six research workers pulled the bars.
+All figures were measured this session from **IBKR regular-session daily closes** (`get_price_history`, `step=ONE_DAY`, `outside_rth=false`, `step_count=253`). **IBKR returned 252 bars (2025-12-04 → 2026-12-04) for most tickers and 253 for a few**, so almost every pair has **251 aligned daily log returns — one short of the 252-day spec.** This is the feed's response to the same request shape that returned 253 last cycle; it is recorded, not padded. F/GM has 250 (GM is missing its 2026-11-16 bar). Pearson correlation is on log returns over the aligned dates. Beta is the OLS slope of A's returns on B's. Vol is annualised ×√252. **1M = 2026-10-30 → 2026-12-04**, anchored to the November screen's last close. **3M = 2026-09-04 → 2026-12-04.** Spread = A's total return minus B's, in percentage points. **171 tickers and 87 pairs were measured** (the November universe, unchanged, plus the eight D names for M3's correlation recompute). Six sequential bar workers pulled the data (one at a time, under the IBKR pacing rule).
 
-**Layer-1 population rail (mechanical, a cost bound):** same 6-digit GICS industry, 252-day correlation ≥ 0.30, large-cap with adequate ADV, and both legs reported earnings or filed a 10-Q/10-K within 90 days (on or after **2026-08-03**).
+**Layer-1 population rail (mechanical, a cost bound):** same 6-digit GICS industry, 252-day correlation ≥ 0.30, large-cap with adequate ADV, and both legs reported earnings or filed a 10-Q/10-K within 90 days (on or after **2026-09-07**).
 **Spec floor (mechanical, derived from Strategy E's spec_hash-frozen Entry criterion 3):** 252-day correlation ≥ 0.50 to be eligible to advance.
 
-**Population this cycle: 81 pairs clear the rail.** Of these, 63 are above the spec floor and 18 sit in the 0.30–0.49 context band. **Out of population:** 5 pairs on the 90-day recency gate (PART 1C) and FITB/HBAN, withheld on data quality (PART 1D). **No measured pair falls below the 0.30 rail on correlation alone.** DELL/STX (0.3044), PCG/NEE (0.3068) and ILMN/DHR (0.3191) all moved up into the band. LYV/SPOT (0.1640) is below the rail but is listed under the gate.
+**Population this cycle: 83 pairs clear the rail.** 67 are above the spec floor and 16 sit in the 0.30–0.49 context band. **Out of population:** 2 pairs on the recency gate (PART 1C) and 2 withheld on data quality (PART 1D). **No measured pair falls below the 0.30 rail on correlation alone.** The thinnest leg is KBH (30-day $ADV ≈ $27.7M); every leg clears the ADV floor used in prior editions.
 
-**Crossings of the 0.50 floor since October** (none is rounded):
-- **Up:** **AMD/NVDA 0.5345** (after five consecutive months below), GILD/AMGN 0.5243, TXT/GD 0.5025, and CVS/CI 0.5222. CVS/CI is out of population on CI's recency gate.
-- **Down:** none.
-- **Hedge breakdown inside the eligible set:** **LII/TT** 60d 0.1235 and **CMI/PCAR** 60d 0.2745 are both below E's own 0.3 correlation-breakdown exit. Either would be exited on day one, so neither is advanceable whatever its 252d reads.
+**Crossings of the 0.50 floor since November** (none is rounded):
+- **Up:** **AAP/ORLY 0.5313** (after four consecutive readings within 0.01 below), **BMY/MRK 0.5150**, **INTC/TXN 0.5011** (carrying a −48.1pp 3M spread from INTC's 10-30 collapse).
+- **Down:** **CVS/CI 0.4497** (was 0.5222; it re-enters the population on CI's recency gate this cycle, but below the floor).
+- **Hedge breakdown inside the eligible set:** **LII/TT** 60d **0.1969**, below E's own 0.3 correlation-breakdown exit for the second cycle. CMI/PCAR's 60d recovered to 0.3911 (0.2745 last cycle).
 
-## The 90-day recency gate — SEC EDGAR primary filings, 166 of 170 resolved
+## The 90-day recency gate — SEC EDGAR primary filings, 171 of 171 resolved
 
-The gate ran on **SEC EDGAR's submissions API**. For each ticker the date taken is the later of its latest 10-Q/10-K and its latest 8-K carrying **Item 2.02**. All 167 measured tickers plus the 3 vanished ones were checked (168 HTTPS requests, off-ledger). **Result: 160 PASS, 6 FAIL, 4 UNRESOLVED.**
-
-- **The 6 FAILs were re-verified directly by the orchestrator against EDGAR this session.** In each case the latest Item 2.02 8-K and 10-Q fall before the 2026-08-03 cutoff, and no newer one exists: **SWKS 07-28, VRSK 07-29, SWK 07-29, LYV 07-30, CI 07-30, BEN 07-31.** These are timing failures, not defects. All six report Q3 in early November, so all are expected back in population in December. The cost this cycle: **CVS/CI** (now 0.5222, above the floor for the first time), **EFX/VRSK**, **SWK/ITW**, **BEN/TROW** and LYV/SPOT drop out.
-- **UNRESOLVED:** QRVO, WBD and PSKY are absent from `company_tickers.json` (structural, above). **SPOT** is still a foreign private issuer (6-K 2026-10-22, no 10-Q). Nothing turns on it, because LYV fails the gate and the pair is below the rail.
-- **Closest PASSes:** MAR and ON, both exactly on the cutoff (2026-08-03), then J and PFE (08-04).
+The gate ran on **SEC EDGAR's submissions API** (one scripted `curl` batch, `company_tickers.json` + `data.sec.gov/submissions/`). For each ticker the date taken is the later of its latest 10-Q/10-K and its latest 8-K carrying **Item 2.02**. **Result: 168 PASS, 3 FAIL, 0 UNRESOLVED.**
+- **FAIL: TOL** (latest 10-Q 2026-08-28, Item 2.02 8-K 2026-08-18 — its FQ4 report is due in December), **SPOT** (a foreign private issuer: 6-K 2026-10-22, no 10-Q), **TSM** (6-K filer; not a pair leg, measured only for M3). Cost this cycle: **TOL/NVR** (0.7327) and **LYV/SPOT** drop out.
+- **All six of November's timing failures are back in population** (SWKS's pair is gone; VRSK, SWK, LYV, CI, BEN all reported in early November). So **EFX/VRSK, SWK/ITW, BEN/TROW and CVS/CI** re-enter (CVS/CI below the floor).
+- **Closest PASSes:** AVGO (2026-09-10), GIS (09-23), CAG (09-30).
 
 ## Data integrity — five checks, all on the full population
 
-1. **Swap detector** (no two tickers may share a close series): **CLEAN**, run across all 167.
-2. **Frozen-print detector** (≥3 identical consecutive closes): one hit, the known one. **FITB again returns 53.42 for the 2026-06-12 → 06-22 run and is missing the 2026-06-11 bar** (its series starts one session earlier to compensate, giving 251 aligned returns). This is the same value, same run and same dates for the third consecutive pull. **FITB/HBAN stays withheld on data quality, not thesis.** It would otherwise be the sixth-highest correlation in the population (0.8667).
-3. **Independent re-pull transcription audit.** 24 randomly chosen tickers were re-pulled by a separate worker using a different request (`period=ONE_YEAR`). 23 resolved (QRVO is gone). The re-pulls were compared close by close over 251 overlapping sessions each: **0 mismatches across 5,773 closes, and contract IDs identical.**
-4. **NEW — population-wide cross-edition anchor check.** Every one of the **167** tickers' 2026-09-30 close in this pull was compared against the `Last` closes the October edition recorded from its own independent pull. **167 of 167 match.** Together with check 3, this matters because three of the six bar workers transcribed arrays from tool output rather than writing them programmatically, and one caught and fixed its own volume copy slip (KBH). Volume feeds only the ADV column, never a correlation.
-5. **Single-day jumps > 25%.** Eight hits.
-   - **Six are October's known event dates, reproduced exactly:** SNOW +36.5% (2026-05-28), MRVL +32.5% (06-02), DELL +32.8% (05-29), DY +25.8% (05-27), NXPI +25.5% (04-29), MOH −25.5% (02-06).
-   - **Two are new and are real October prints:** **NOW −26.9% on 2026-10-29** (Q3, 53.1M shares) and **INTC −28.6% on 2026-10-30** (~310M shares).
-   - FDX, BDX and KLAC carry back-adjusted histories (spin/split adjustments). Returns are valid.
+1. **Swap detector** (no two tickers may share a close series): **CLEAN**, across all 171.
+2. **Frozen / stale-print detector.** Two hits. **FITB** again returns 53.42 for the 2026-06-08 → 06-16 run and is missing the 2026-06-11 bar — the same defect for a fourth consecutive pull, so **FITB/HBAN stays withheld** (it would read 0.8779). **NEW: TRV** returns flat zero-volume bars (open = high = low = close) on **2026-11-30 (403.64)** and **2026-12-01 (400.06)** — placeholders, not trades, inside the 1M and 60d windows. **TRV/CB is withheld on data quality this cycle** (it would read 0.7396 / 60d 0.7819); re-pull next cycle.
+3. **Missing bar:** **GM** lacks 2026-11-16, so F/GM is computed on 250 aligned returns.
+4. **Population-wide cross-edition anchor check.** Every one of the **164** pair tickers' **2026-10-30 close** in this pull was compared against the `Last` closes the November edition recorded from its own independent pull. **164 of 164 match.** This is this cycle's transcription audit; no separate re-pull worker was run.
+5. **Single-day jumps > 25%.** Nine hits, all real: the eight known event dates (SNOW +36.5% 05-28, MRVL +32.5% 06-02, DELL +32.8% 05-29, DY +25.8% 05-27, NXPI +25.5% 04-29, MOH −25.5% 02-06, NOW −26.9% 10-29, INTC −28.6% 10-30) and one new: **NVDA +31.5% on 2026-11-23** (after −14% the prior session; the CEO reinstatement). FDX, BDX, KLAC and NOW carry back-adjusted histories (spin/split adjustments); returns are valid.
 
-## PART 1A — ABOVE the 0.50 spec floor (63 pairs, eligible to advance)
+## PART 1A — ABOVE the 0.50 spec floor (67 pairs, eligible to advance)
 
 ### Technology
 
 | GICS | Pair (A/B) | 252d | 60d | beta | vol A | vol B | 1M spr | 3M spr | Last A | Last B |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 452020 Tech Hardware | WDC/STX | 0.8830 | 0.9267 | 0.9576 | 80.29% | 74.04% | 10.67 | -8.09 | 366.11 | 644.58 |
-| 453010 Semi Equip | LRCX/KLAC | 0.8757 | 0.8903 | 0.9331 | 65.5% | 61.46% | -8.22 | -4.77 | 239.11 | 157.91 |
-| 451030 Software | PANW/CRWD | 0.8559 | 0.9147 | 0.7657 | 49.49% | 55.33% | -2.5 | -20.95 | 365.87 | 250.43 |
-| 453010 Semis | MCHP/ADI | 0.8028 | 0.7741 | 1.0862 | 49.37% | 36.49% | -5.7 | -9.42 | 77.34 | 417.11 |
-| 453010 Semi Equip | TER/AMAT | 0.7668 | 0.7280 | 0.9653 | 76.31% | 60.61% | -7.85 | -2.22 | 274.37 | 390.09 |
-| 453010 Semis | ON/NXPI | 0.7255 | 0.7380 | 0.9638 | 63.48% | 47.79% | -16.06 | -25.47 | 71.67 | 259.61 |
-| 451030 Software | WDAY/NOW | 0.6947 | 0.4564 | 0.5618 | 53.52% | 66.18% | 25.42 | 28.87 | 197.82 | 105.12 |
-| 451030 Software | FTNT/CRWD | 0.6805 | 0.6690 | 0.5966 | 48.5% | 55.33% | -18.47 | -47.19 | 136.08 | 250.43 |
-| 451030 Software | MDB/SNOW | 0.6158 | 0.5941 | 0.7085 | 72.74% | 63.22% | 11.11 | 0.22 | 352.96 | 306.08 |
-| 453010 Semis | AMD/NVDA | 0.5345 | 0.5467 | 0.9851 | 68.55% | 37.19% | -7.09 | 4.08 | 504.8 | 204.64 |
-| 453010 Semis | MRVL/AVGO | 0.5276 | 0.4822 | 0.9139 | 80.21% | 46.31% | -18.52 | 20.95 | 196.4 | 326.08 |
+| 452020 Tech Hardware | WDC/STX | 0.9145 | 0.9750 | 0.9760 | 85.54% | 80.16% | 1.96 | 3.57 | 315.64 | 543.12 |
+| 453010 Semi Equip | LRCX/KLAC | 0.8958 | 0.9514 | 0.9507 | 72.20% | 68.03% | -10.06 | -14.60 | 196.5 | 145.65 |
+| 451030 Software | PANW/CRWD | 0.8556 | 0.8794 | 0.7791 | 54.34% | 59.68% | 20.79 | 14.58 | 466.61 | 267.31 |
+| 453010 Semis | MCHP/ADI | 0.8075 | 0.8133 | 0.9444 | 54.30% | 46.43% | -3.12 | -12.38 | 62.5 | 350.09 |
+| 453010 Semi Equip | TER/AMAT | 0.8024 | 0.8798 | 0.9875 | 82.28% | 66.85% | 3.43 | -4.74 | 235.6 | 321.6 |
+| 453010 Semis | ON/NXPI | 0.7536 | 0.8563 | 0.9968 | 67.13% | 50.75% | -10.83 | -28.63 | 66.39 | 268.6 |
+| 451030 Software | WDAY/NOW | 0.6953 | 0.5089 | 0.5511 | 53.30% | 67.25% | 7.37 | 28.84 | 173.52 | 84.46 |
+| 451030 Software | FTNT/CRWD | 0.6735 | 0.5804 | 0.5849 | 51.83% | 59.68% | 24.25 | -11.39 | 178.25 | 267.31 |
+| 451030 Software | MDB/SNOW | 0.6259 | 0.6318 | 0.7340 | 74.83% | 63.82% | -22.10 | -16.42 | 260.09 | 293.19 |
+| 453010 Semis | MRVL/AVGO | 0.5793 | 0.7643 | 0.9998 | 87.51% | 50.70% | -19.92 | -20.67 | 151.91 | 317.18 |
+| 453010 Semis | AMD/NVDA | 0.5103 | 0.5570 | 0.7674 | 76.54% | 50.90% | 21.54 | 34.21 | 451.14 | 138.81 |
 
 ### Financials
 
 | GICS | Pair (A/B) | 252d | 60d | beta | vol A | vol B | 1M spr | 3M spr | Last A | Last B |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 401010 Banks | USB/PNC | 0.8836 | 0.8938 | 0.9278 | 22.14% | 21.08% | 0.41 | 3.16 | 59.45 | 227.86 |
-| 401010 Banks | RF/KEY | 0.8695 | 0.9080 | 0.8806 | 23.08% | 22.79% | 1.06 | -1.18 | 28.57 | 21.12 |
-| 401010 Banks | TFC/MTB | 0.8482 | 0.8384 | 0.9390 | 23.36% | 21.1% | 3.94 | 4.5 | 48.79 | 220.72 |
-| 402030 Capital Markets | STT/BNY | 0.8012 | 0.8356 | 0.8906 | 24.06% | 21.65% | -4.48 | -1.92 | 169.77 | 147.11 |
-| 402020 Consumer Finance | COF/AXP | 0.7666 | 0.6991 | 0.9280 | 31.33% | 25.88% | 1.17 | 3.11 | 204.85 | 319.11 |
-| 403010 Insurance | TRV/CB | 0.7304 | 0.7755 | 0.7755 | 20.44% | 19.25% | -0.81 | 2.01 | 396.22 | 364.12 |
-| 403010 Insurance | ALL/PGR | 0.7088 | 0.6293 | 0.6588 | 25.44% | 27.38% | 5.57 | -10.99 | 259.87 | 231.28 |
-| 403010 Insurance | MET/PRU | 0.6931 | 0.7622 | 0.7290 | 23.77% | 22.6% | 3.7 | 8.66 | 100.02 | 116.45 |
-| 401010 Banks | WFC/C | 0.6748 | 0.6922 | 0.5895 | 25.58% | 29.28% | 9.47 | 3.88 | 83.4 | 122.64 |
-| 402010 Capital Markets | RJF/LPLA | 0.6554 | 0.4706 | 0.4087 | 25.1% | 40.25% | 6.71 | 9.12 | 157.22 | 283.74 |
-| 403010 Insurance | AIG/HIG | 0.5166 | 0.6265 | 0.6167 | 23.8% | 19.94% | 1.69 | 10.79 | 81.9 | 132.59 |
+| 401010 Banks | USB/PNC | 0.8933 | 0.9246 | 0.9298 | 22.47% | 21.58% | 2.01 | 2.85 | 56.72 | 212.82 |
+| 401010 Banks | RF/KEY | 0.8885 | 0.9324 | 0.9008 | 23.36% | 23.04% | 1.51 | 0.23 | 26.43 | 19.22 |
+| 401010 Banks | TFC/MTB | 0.8546 | 0.8808 | 0.9744 | 24.10% | 21.14% | 0.71 | 2.96 | 46.1 | 206.98 |
+| 402030 Capital Markets | STT/BNY | 0.8203 | 0.8820 | 0.9200 | 25.22% | 22.48% | -3.22 | -4.65 | 163.19 | 146.14 |
+| 402020 Consumer Finance | COF/AXP | 0.7505 | 0.6840 | 0.8986 | 31.03% | 25.92% | -10.40 | -14.11 | 177.09 | 309.04 |
+| 403010 Insurance | ALL/PGR | 0.7239 | 0.7783 | 0.6801 | 26.19% | 27.87% | 3.81 | -1.65 | 267.39 | 229.16 |
+| 403010 Insurance | MET/PRU | 0.7150 | 0.7659 | 0.7197 | 23.90% | 23.75% | -2.86 | 4.26 | 99.53 | 119.21 |
+| 402010 Capital Markets | RJF/LPLA | 0.6976 | 0.5885 | 0.4445 | 25.51% | 40.04% | 6.91 | 14.93 | 161.64 | 272.11 |
+| 401010 Banks | WFC/C | 0.6736 | 0.7452 | 0.5832 | 26.09% | 30.13% | 1.56 | 4.92 | 80.59 | 116.59 |
+| 403010 Insurance | AIG/HIG | 0.5624 | 0.6438 | 0.6675 | 23.96% | 20.19% | -3.43 | 8.12 | 80.25 | 134.47 |
 
 ### Energy/Materials/Utilities
 
 | GICS | Pair (A/B) | 252d | 60d | beta | vol A | vol B | 1M spr | 3M spr | Last A | Last B |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 151010 Chemicals | DOW/LYB | 0.8989 | 0.8856 | 0.8745 | 41.59% | 42.75% | 6.56 | 3.99 | 34.7 | 68.64 |
-| 101020 E&P | DVN/EOG | 0.8562 | 0.8746 | 1.0075 | 34.26% | 29.12% | -6.89 | 4.22 | 52.15 | 165.54 |
-| 101020 E&P | APA/FANG | 0.7968 | 0.8162 | 1.0775 | 44.18% | 32.67% | 11.77 | 37.03 | 52.82 | 212.08 |
-| 551010 Utilities | EXC/AEP | 0.7566 | 0.8493 | 0.8249 | 20.12% | 18.45% | 4.51 | -1.1 | 46.16 | 130.21 |
-| 101010 Energy Equip | HAL/SLB | 0.7444 | 0.8110 | 0.6631 | 32.38% | 36.35% | 3.44 | 3.79 | 36.17 | 53.74 |
-| 151010 Chemicals | PPG/SHW | 0.7238 | 0.5767 | 0.7996 | 30.21% | 27.35% | 11.67 | 10.56 | 119.52 | 332.61 |
-| 151030 Packaging | IP/PKG | 0.7197 | 0.6034 | 1.1617 | 44.5% | 27.57% | -2.37 | -15.39 | 36.37 | 256.82 |
-| 101010 Energy Equip | HAL/BKR | 0.6015 | 0.5780 | 0.5710 | 32.38% | 34.11% | 13.14 | 20.85 | 36.17 | 55.23 |
-| 151040 Metals | CLF/NUE | 0.5951 | 0.6486 | 1.2687 | 66.42% | 31.16% | 12.26 | 17.25 | 14.25 | 273.87 |
-| 151010 Chemicals | EMN/CE | 0.5785 | 0.4632 | 0.3608 | 31.77% | 50.94% | -8.5 | -15.13 | 66.53 | 49.3 |
+| 151010 Chemicals | DOW/LYB | 0.9072 | 0.9051 | 0.8842 | 40.87% | 41.93% | 4.16 | 12.81 | 29.44 | 55.38 |
+| 101020 E&P | DVN/EOG | 0.8695 | 0.9042 | 1.0446 | 36.62% | 30.48% | -6.97 | -12.55 | 43.59 | 149.91 |
+| 101020 E&P | APA/FANG | 0.8214 | 0.8655 | 1.0872 | 44.82% | 33.86% | -0.11 | 14.51 | 45.36 | 182.37 |
+| 151010 Chemicals | PPG/SHW | 0.7681 | 0.7299 | 0.8173 | 31.22% | 29.34% | -4.03 | 2.85 | 125.44 | 362.5 |
+| 151030 Packaging | IP/PKG | 0.7475 | 0.6158 | 1.1906 | 44.02% | 27.64% | -6.31 | -16.36 | 32.73 | 247.32 |
+| 101010 Energy Equip | HAL/SLB | 0.7443 | 0.8359 | 0.6804 | 33.44% | 36.58% | -2.59 | 1.19 | 31.66 | 48.43 |
+| 551010 Utilities | EXC/AEP | 0.7312 | 0.7044 | 0.7820 | 19.71% | 18.43% | -0.03 | 1.16 | 45.96 | 129.68 |
+| 101010 Energy Equip | HAL/BKR | 0.6239 | 0.6434 | 0.5811 | 33.44% | 35.90% | -1.03 | 8.38 | 31.66 | 48.91 |
+| 151040 Metals | CLF/NUE | 0.6142 | 0.6872 | 1.2329 | 66.93% | 33.34% | -16.67 | -9.89 | 11.89 | 274.16 |
+| 151010 Chemicals | EMN/CE | 0.5603 | 0.4136 | 0.3515 | 30.90% | 49.26% | -4.39 | -20.39 | 61.17 | 47.49 |
 
 ### Consumer
 
 | GICS | Pair (A/B) | 252d | 60d | beta | vol A | vol B | 1M spr | 3M spr | Last A | Last B |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 252010 Homebuilders | KBH/DHI | 0.8588 | 0.8924 | 0.9502 | 39.04% | 35.29% | -3.68 | -14.84 | 47.94 | 146.0 |
-| 302020 Food | CAG/GIS | 0.8219 | 0.8743 | 0.8689 | 31.72% | 30.0% | 1.78 | 4.5 | 14.57 | 34.29 |
-| 253020 Hotels | H/MAR | 0.7288 | 0.6962 | 0.9336 | 34.47% | 26.91% | 1.61 | -3.36 | 180.57 | 399.3 |
-| 252010 Homebuilders | TOL/NVR | 0.7129 | 0.7573 | 0.8644 | 34.1% | 28.12% | 11.49 | 3.11 | 145.95 | 5958.56 |
-| 255030 Broadline Retail | DLTR/DG | 0.6351 | 0.6654 | 0.6846 | 40.87% | 37.92% | 6.77 | 1.1 | 133.87 | 132.3 |
-| 251020 Automobiles | F/GM | 0.5900 | 0.6279 | 0.6306 | 35.57% | 33.28% | -11.93 | -14.91 | 12.25 | 87.4 |
-| 255040 Specialty Retail | ROST/TJX | 0.5866 | 0.4889 | 0.7165 | 26.11% | 21.38% | -8.24 | 1.75 | 228.28 | 140.31 |
-| 303010 Household Prod | CLX/CHD | 0.5776 | 0.5656 | 0.8129 | 32.15% | 22.84% | -5.18 | -16.4 | 88.0 | 107.23 |
-| 303010 Household Prod | KMB/PG | 0.5592 | 0.6757 | 0.7845 | 29.06% | 20.72% | -0.43 | -13.07 | 107.94 | 161.57 |
+| 252010 Homebuilders | KBH/DHI | 0.8601 | 0.8821 | 0.9630 | 40.60% | 36.26% | -5.36 | -15.70 | 46.56 | 149.62 |
+| 302020 Food | CAG/GIS | 0.8265 | 0.8904 | 0.8786 | 33.35% | 31.37% | 1.86 | 6.22 | 14.51 | 33.51 |
+| 253020 Hotels | H/MAR | 0.7536 | 0.7790 | 0.9520 | 33.37% | 26.42% | 0.32 | -10.02 | 191.88 | 423.03 |
+| 255030 Broadline Retail | DLTR/DG | 0.6781 | 0.7772 | 0.8092 | 43.75% | 36.66% | 9.72 | 12.56 | 152.82 | 138.17 |
+| 303010 Household Prod | KMB/PG | 0.6470 | 0.7568 | 0.7864 | 25.33% | 20.84% | -7.16 | -15.52 | 109.77 | 175.88 |
+| 255040 Specialty Retail | ROST/TJX | 0.6272 | 0.6842 | 0.7181 | 27.92% | 24.39% | -9.13 | -16.23 | 205.03 | 138.83 |
+| 251020 Automobiles | F/GM | 0.6104 | 0.7387 | 0.6529 | 37.31% | 34.88% | 1.24 | -14.22 | 11.98 | 84.39 |
+| 303010 Household Prod | CLX/CHD | 0.6007 | 0.6071 | 0.9034 | 33.46% | 22.25% | 21.51 | 5.16 | 112.71 | 114.27 |
 
 ### Industrials
 
 | GICS | Pair (A/B) | 252d | 60d | beta | vol A | vol B | 1M spr | 3M spr | Last A | Last B |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 202020 Prof Services | EFX/TRU | 0.8640 | 0.8741 | 0.8388 | 41.06% | 42.29% | 8.87 | 9.27 | 184.6 | 76.79 |
-| 203020 Airlines | AAL/DAL | 0.8474 | 0.8547 | 1.0308 | 46.52% | 38.24% | -1.79 | -9.15 | 12.6 | 80.15 |
-| 203040 Ground Transport | XPO/ODFL | 0.7401 | 0.7322 | 0.8140 | 41.96% | 38.14% | 8.46 | 12.99 | 189.57 | 172.56 |
-| 201010 Aero&Defense | NOC/LMT | 0.7147 | 0.7427 | 0.6802 | 28.43% | 29.87% | -9.76 | -6.53 | 557.54 | 636.95 |
-| 201040 Electrical Equip | VRT/NVT | 0.7124 | 0.7865 | 0.9459 | 67.36% | 50.73% | 17.79 | 14.35 | 232.5 | 125.98 |
-| 201030 Constr&Eng | MTZ/PWR | 0.7101 | 0.6191 | 0.8403 | 53.01% | 44.8% | -9.51 | -22.29 | 186.06 | 620.73 |
-| 203010 Air Freight | FDX/UPS | 0.6644 | 0.6936 | 0.6228 | 28.16% | 30.04% | -5.96 | -1.95 | 313.28 | 108.25 |
-| 201060 Machinery | DOV/IR | 0.6571 | 0.6599 | 0.4883 | 24.73% | 33.28% | 4.48 | 5.52 | 207.74 | 80.05 |
-| 201040 Electrical Equip | VRT/GEV | 0.6351 | 0.6483 | 0.8003 | 67.36% | 53.45% | 6.09 | 9.62 | 232.5 | 857.87 |
-| 201040 Electrical Equip | HUBB/NVT | 0.6259 | 0.6166 | 0.3948 | 32.0% | 50.73% | 14.57 | 7.5 | 422.44 | 125.98 |
-| 201030 Constr&Eng | ACM/J | 0.5915 | 0.5535 | 0.6864 | 38.1% | 32.83% | -6.86 | -27.09 | 63.34 | 154.62 |
-| 201040 Electrical Equip | VRT/HUBB | 0.5819 | 0.5267 | 1.2250 | 67.36% | 32.0% | 3.22 | 6.85 | 232.5 | 422.44 |
-| 201030 Constr&Eng | DY/EME | 0.5615 | 0.5575 | 0.6595 | 52.79% | 44.95% | -5.45 | -28.44 | 227.7 | 679.55 |
-| 201020 Bldg Products | LII/TT | 0.5304 | 0.1235 | 0.7558 | 42.46% | 29.8% | 6.21 | -7.38 | 344.08 | 410.0 |
-| 201060 Machinery | CMI/PCAR | 0.5059 | 0.2745 | 0.6910 | 36.45% | 26.69% | 4.0 | 2.04 | 500.09 | 101.91 |
-| 201010 Aero&Defense | TXT/GD | 0.5025 | 0.7131 | 0.6401 | 28.61% | 22.46% | 0.18 | 3.34 | 85.7 | 372.59 |
+| 202020 Prof Services | EFX/TRU | 0.8677 | 0.8761 | 0.8449 | 41.85% | 42.98% | -3.84 | 4.19 | 178.77 | 77.31 |
+| 203020 Airlines | AAL/DAL | 0.8563 | 0.9227 | 1.0543 | 47.52% | 38.59% | -6.73 | -10.63 | 12.26 | 83.38 |
+| 201040 Electrical Equip | VRT/NVT | 0.7750 | 0.8920 | 1.0031 | 73.30% | 56.63% | -6.59 | -3.56 | 191.54 | 112.09 |
+| 203040 Ground Transport | XPO/ODFL | 0.7598 | 0.7252 | 0.8182 | 40.66% | 37.76% | 0.46 | 6.07 | 200.72 | 181.92 |
+| 201030 Constr&Eng | MTZ/PWR | 0.7556 | 0.7877 | 0.8982 | 61.49% | 51.72% | -8.18 | -28.54 | 181.06 | 654.85 |
+| 201010 Aero&Defense | NOC/LMT | 0.7244 | 0.7363 | 0.6748 | 28.97% | 31.09% | 6.79 | -5.44 | 586.8 | 627.11 |
+| 203010 Air Freight | FDX/UPS | 0.6929 | 0.8280 | 0.6599 | 28.59% | 30.02% | -6.51 | -15.89 | 324.28 | 119.1 |
+| 201040 Electrical Equip | VRT/GEV | 0.6894 | 0.8067 | 0.9004 | 73.30% | 56.13% | -9.14 | -15.08 | 191.54 | 785.17 |
+| 201060 Machinery | DOV/IR | 0.6823 | 0.7314 | 0.5268 | 26.30% | 34.06% | -8.14 | -5.62 | 211.12 | 87.87 |
+| 201040 Electrical Equip | HUBB/NVT | 0.6683 | 0.7456 | 0.3977 | 33.71% | 56.63% | 15.86 | 24.28 | 442.85 | 112.09 |
+| 201030 Constr&Eng | DY/EME | 0.6506 | 0.7397 | 0.8626 | 58.60% | 44.20% | -15.92 | -26.14 | 188.18 | 669.82 |
+| 201040 Electrical Equip | VRT/HUBB | 0.6255 | 0.6956 | 1.3603 | 73.30% | 33.71% | -22.45 | -27.84 | 191.54 | 442.85 |
+| 201030 Constr&Eng | ACM/J | 0.5300 | 0.4608 | 0.6201 | 38.44% | 32.86% | 35.47 | 23.08 | 86.14 | 155.44 |
+| 201020 Bldg Products | LII/TT | 0.5179 | 0.1969 | 0.7227 | 43.19% | 30.95% | 3.98 | -0.03 | 368.14 | 422.35 |
+| 201060 Machinery | CMI/PCAR | 0.5113 | 0.3911 | 0.7241 | 38.17% | 26.95% | -22.77 | -11.98 | 444.05 | 113.69 |
+| 201010 Aero&Defense | TXT/GD | 0.5053 | 0.6552 | 0.6418 | 29.21% | 23.00% | -4.03 | 0.41 | 83.29 | 377.11 |
 
 ### Health Care
 
 | GICS | Pair (A/B) | 252d | 60d | beta | vol A | vol B | 1M spr | 3M spr | Last A | Last B |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 351020 HCDistributors | COR/MCK | 0.7108 | 0.7989 | 0.7535 | 32.26% | 30.44% | -6.3 | -9.9 | 330.84 | 994.58 |
-| 352030 Life Sci Tools | RVTY/TMO | 0.6947 | 0.6937 | 0.9249 | 38.81% | 29.15% | -0.56 | 18.17 | 157.0 | 697.0 |
-| 351020 Managed Care | ELV/UNH | 0.6715 | 0.5041 | 0.6693 | 35.59% | 35.71% | -2.83 | 13.56 | 420.07 | 406.97 |
-| 351020 Managed Care | CNC/MOH | 0.5754 | 0.7992 | 0.5025 | 45.77% | 52.4% | 1.9 | 5.33 | 68.45 | 204.78 |
-| 351010 HCEquipment | ZBH/SYK | 0.5359 | 0.7453 | 0.5773 | 33.52% | 31.12% | 0.42 | 11.02 | 94.52 | 291.86 |
-| 352010 Biotech | GILD/AMGN | 0.5243 | 0.6777 | 0.4789 | 26.98% | 29.54% | 3.95 | 10.09 | 170.68 | 466.01 |
+| 352030 Life Sci Tools | RVTY/TMO | 0.7099 | 0.7802 | 0.9367 | 40.06% | 30.36% | -0.94 | 5.96 | 157.53 | 705.92 |
+| 351020 HCDistributors | COR/MCK | 0.7000 | 0.7273 | 0.7434 | 32.78% | 30.86% | 0.49 | -9.84 | 358.81 | 1073.8 |
+| 351020 Managed Care | ELV/UNH | 0.6924 | 0.7319 | 0.6742 | 36.54% | 37.53% | 3.60 | 4.26 | 388.96 | 362.16 |
+| 351010 HCEquipment | ZBH/SYK | 0.6559 | 0.8236 | 0.6446 | 32.49% | 33.06% | 7.14 | 6.99 | 109.18 | 316.29 |
+| 201060 Machinery | SWK/ITW | 0.6278 | 0.5889 | 1.0785 | 37.73% | 21.96% | 2.46 | 5.85 | 109.58 | 288.23 |
+| 351020 Managed Care | CNC/MOH | 0.5884 | 0.8174 | 0.5095 | 46.55% | 53.76% | -9.71 | -9.79 | 65.27 | 215.15 |
+| 352010 Biotech | GILD/AMGN | 0.5850 | 0.7731 | 0.5426 | 27.35% | 29.48% | -1.67 | 4.84 | 174.92 | 485.35 |
+| 402030 Capital Markets | BEN/TROW | 0.5665 | 0.7461 | 0.6531 | 29.36% | 25.46% | 7.44 | 3.22 | 34.14 | 104.38 |
+| 202020 Prof Services | EFX/VRSK | 0.5459 | 0.5882 | 0.6242 | 41.85% | 36.60% | -6.33 | -8.03 | 178.77 | 202.52 |
+| 255040 Specialty Retail | AAP/ORLY | 0.5313 | 0.6241 | 1.1763 | 57.80% | 26.11% | -8.07 | -6.33 | 42.98 | 91.07 |
+| 352020 Pharma | BMY/MRK | 0.5150 | 0.6454 | 0.4775 | 27.22% | 29.35% | 7.16 | 0.93 | 64.88 | 144.56 |
+| 453010 Semis | INTC/TXN | 0.5011 | 0.5949 | 0.9178 | 87.14% | 47.59% | -4.83 | -48.11 | 58.51 | 282.19 |
 
-## PART 1B — 0.30–0.49 band, BELOW the spec floor (18 pairs) — context / SL1 ideation only
-
-| GICS | Pair (A/B) | 252d | 60d | beta | vol A | vol B | 1M spr | 3M spr | Last A | Last B |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 255040 Specialty Retail | AAP/ORLY | 0.4952 | 0.4614 | 1.1116 | 58.35% | 26.0% | 12.76 | -17.4 | 45.11 | 88.12 |
-| 201020 Bldg Products | MAS/CARR | 0.4846 | 0.4071 | 0.4880 | 35.37% | 35.12% | 21.89 | 26.05 | 80.64 | 53.63 |
-| 351010 HCEquipment | BAX/BDX | 0.4804 | 0.3143 | 0.8384 | 44.67% | 25.59% | -14.71 | -31.56 | 23.0 | 197.88 |
-| 352010 Biotech | BIIB/VRTX | 0.4762 | 0.4911 | 0.5586 | 34.06% | 29.04% | 5.38 | 7.83 | 253.62 | 558.88 |
-| 452020 Tech Hardware | HPQ/DELL | 0.4570 | 0.3036 | 0.2858 | 46.5% | 74.35% | 13.13 | 0.87 | 28.78 | 424.3 |
-| 351010 HCEquipment | MDT/BSX | 0.4570 | 0.4305 | 0.2817 | 24.6% | 39.91% | 15.7 | 23.22 | 96.54 | 41.98 |
-| 453010 Semis | INTC/TXN | 0.4523 | 0.4531 | 0.9114 | 83.7% | 41.54% | -52.71 | -36.2 | 65.76 | 300.84 |
-| 352020 Pharma | BMY/MRK | 0.4522 | 0.5118 | 0.4297 | 28.18% | 29.66% | -2.77 | -19.17 | 62.48 | 149.52 |
-| 352020 Pharma | PFE/LLY | 0.4420 | 0.6287 | 0.2713 | 21.63% | 35.24% | -15.5 | -1.36 | 30.52 | 1417.54 |
-| 201060 Machinery | CR/ITW | 0.4391 | 0.3112 | 0.7001 | 33.72% | 21.15% | -11.21 | -4.31 | 198.02 | 278.55 |
-| 302010 Beverages | KDP/MNST | 0.4065 | 0.5290 | 0.3981 | 25.55% | 26.09% | 4.38 | 16.93 | 35.84 | 47.34 |
-| 351010 HCEquipment | PODD/DXCM | 0.4031 | 0.4468 | 0.4637 | 46.39% | 40.33% | 19.36 | -8.09 | 149.68 | 82.29 |
-| 402030 Capital Markets | NDAQ/CME | 0.3540 | 0.5261 | 0.3997 | 28.34% | 25.1% | -0.26 | -0.42 | 106.23 | 303.14 |
-| 253020 Restaurants | SBUX/CMG | 0.3400 | 0.3059 | 0.2083 | 27.41% | 44.75% | 10.52 | 12.82 | 103.67 | 31.89 |
-| 253020 Restaurants | YUM/QSR | 0.3346 | 0.6067 | 0.3407 | 24.65% | 24.21% | 12.11 | 3.56 | 155.4 | 72.41 |
-| 352030 Life Sci Tools | ILMN/DHR | 0.3191 | 0.5803 | 0.5554 | 52.56% | 30.2% | -18.59 | -4.04 | 235.99 | 232.23 |
-| 551010 Utilities | PCG/NEE | 0.3068 | 0.1400 | 0.5292 | 36.02% | 20.88% | -2.93 | -20.47 | 13.18 | 83.71 |
-| 452020 Tech Hardware | DELL/STX | 0.3044 | 0.2949 | 0.3056 | 74.35% | 74.04% | 8.99 | 29.38 | 424.3 | 644.58 |
-
-## PART 1C — OUT OF POPULATION on the 90-day recency gate (5 pairs; measured, shown for continuity)
+## PART 1B — 0.30–0.49 band, BELOW the spec floor (16 pairs) — context / SL1 ideation only
 
 | GICS | Pair (A/B) | 252d | 60d | beta | vol A | vol B | 1M spr | 3M spr | Last A | Last B |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 201060 Machinery | SWK/ITW | 0.6198 | 0.4994 | 1.0617 | 36.23% | 21.15% | 8.5 | 12.3 | 103.44 | 278.55 |
-| 202020 Prof Services | EFX/VRSK | 0.5228 | 0.5947 | 0.6045 | 41.06% | 35.51% | 17.56 | 6.2 | 184.6 | 196.3 |
-| 351020 Managed Care | CVS/CI | 0.5222 | 0.7103 | 0.4976 | 31.79% | 33.36% | -4.39 | -20.45 | 90.25 | 298.23 |
-| 402030 Capital Markets | BEN/TROW | 0.5209 | 0.5504 | 0.5970 | 27.45% | 23.95% | -1.35 | 0.47 | 31.64 | 103.9 |
-| 502020 Media | LYV/SPOT | 0.1640 | 0.3457 | 0.1087 | 30.82% | 46.52% | -16.69 | -16.54 | 177.89 | 593.44 |
+| 351010 HCEquipment | BAX/BDX | 0.4891 | 0.3169 | 0.8000 | 42.29% | 25.85% | 5.57 | -14.91 | 26.57 | 217.58 |
+| 201020 Bldg Products | MAS/CARR | 0.4855 | 0.4287 | 0.4926 | 36.26% | 35.74% | 4.55 | 27.10 | 87.93 | 56.04 |
+| 352020 Pharma | PFE/LLY | 0.4767 | 0.7075 | 0.2931 | 21.46% | 34.90% | -5.90 | -22.46 | 28.86 | 1424.07 |
+| 201060 Machinery | CR/ITW | 0.4621 | 0.4275 | 0.7412 | 35.23% | 21.96% | 11.88 | 4.89 | 228.42 | 288.23 |
+| 351010 HCEquipment | MDT/BSX | 0.4587 | 0.4123 | 0.2826 | 25.43% | 41.27% | -9.69 | 5.80 | 94.06 | 44.97 |
+| 351010 HCEquipment | PODD/DXCM | 0.4537 | 0.5108 | 0.5067 | 46.32% | 41.48% | 0.80 | 7.75 | 133.11 | 72.52 |
+| 351020 Managed Care | CVS/CI | 0.4497 | 0.2522 | 0.5861 | 35.06% | 26.91% | 3.53 | -7.97 | 86.05 | 273.82 |
+| 452020 Tech Hardware | DELL/STX | 0.4413 | 0.6795 | 0.4551 | 82.66% | 80.16% | -0.55 | 3.81 | 355.17 | 543.12 |
+| 302010 Beverages | KDP/MNST | 0.4333 | 0.4871 | 0.4579 | 28.23% | 26.72% | 2.73 | 4.85 | 35.16 | 45.15 |
+| 352010 Biotech | BIIB/VRTX | 0.4114 | 0.2329 | 0.5239 | 38.38% | 30.13% | 20.96 | 36.33 | 301.54 | 547.34 |
+| 253020 Restaurants | YUM/QSR | 0.3912 | 0.6782 | 0.3822 | 24.30% | 24.88% | -3.11 | 11.07 | 168.6 | 80.81 |
+| 452020 Tech Hardware | HPQ/DELL | 0.3899 | 0.2566 | 0.2243 | 47.56% | 82.66% | 25.74 | 28.74 | 31.5 | 355.17 |
+| 253020 Restaurants | SBUX/CMG | 0.3783 | 0.4447 | 0.2591 | 27.29% | 39.84% | -15.70 | 0.12 | 109.37 | 38.65 |
+| 352030 Life Sci Tools | ILMN/DHR | 0.3703 | 0.5780 | 0.6049 | 50.43% | 30.87% | -10.85 | -15.43 | 210.75 | 232.6 |
+| 402030 Capital Markets | NDAQ/CME | 0.3698 | 0.4913 | 0.4243 | 28.96% | 25.23% | -0.66 | 1.26 | 111.24 | 319.43 |
+| 551010 Utilities | PCG/NEE | 0.3077 | 0.2216 | 0.5261 | 36.10% | 21.11% | 6.09 | -2.92 | 14.57 | 87.44 |
 
-## PART 1D — measured but WITHHELD on data quality (1 pair)
+## PART 1C — OUT OF POPULATION on the 90-day recency gate (2 pairs; measured, shown for continuity)
 
 | GICS | Pair (A/B) | 252d | 60d | beta | vol A | vol B | 1M spr | 3M spr | Last A | Last B |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 401010 Banks | FITB/HBAN | 0.8667 | 0.8747 | 0.8260 | 24.75% | 25.97% | 3.1 | 2.74 | 53.87 | 15.78 |
+| 252010 Homebuilders | TOL/NVR | 0.7327 | 0.8278 | 0.8430 | 35.04% | 30.46% | 4.62 | 12.73 | 145.56 | 5667.34 |
+| 502020 Media | LYV/SPOT | 0.2059 | 0.3079 | 0.1241 | 28.04% | 46.52% | 1.49 | -5.78 | 191.65 | 630.52 |
+
+## PART 1D — measured but WITHHELD on data quality (2 pairs)
+
+| GICS | Pair (A/B) | 252d | 60d | beta | vol A | vol B | 1M spr | 3M spr | Last A | Last B |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 403010 Insurance | TRV/CB | 0.7396 | 0.7819 | 0.7854 | 20.84% | 19.62% | -0.71 | -0.06 | 407.72 | 377.29 |
+| 401010 Banks | FITB/HBAN | 0.8779 | 0.9163 | 0.8407 | 25.29% | 26.41% | 1.42 | 6.39 | 49.58 | 14.3 |
 
 ## PART 1B notes — the three sub-floor pairs recorded
 
-Per §19 the 0.50 bar **derives from** Strategy E's spec_hash-frozen Entry criterion 3 and is not a screen tune. Sub-floor pairs are recorded `below_spec_floor=true` as SL1 ideation evidence only and are **never** entry candidates. The cap is 3 per call, and these are the same three pairs as the fields-JSON `passed` items.
+Per §19 the 0.50 bar **derives from** Strategy E's spec_hash-frozen Entry criterion 3 and is not a screen tune. Sub-floor pairs are recorded `below_spec_floor=true` as SL1 ideation evidence only and are **never** entry candidates. The cap is 3 per call, and these are the same three pairs as the fields-JSON `passed` sub-floor items.
 
 | Pair | 252d | 60d | Why it is recorded |
 |---|---|---|---|
-| **AAP/ORLY** (255040) | **0.4952** | 0.4614 | **Closest miss in the population.** It misses by 0.0048 and is not rounded up. Its fourth consecutive reading within 0.01 of the floor (0.499 in August, 0.4772, 0.4911, now 0.4952). AAP +12.8pp 1M against −17.4pp 3M. |
-| **BAX/BDX** (351010) | **0.4804** | 0.3143 | **Second cycle recorded.** The hedge is decaying toward E's 0.3 breakdown line (60d 0.46 → 0.31), while the spread blew out to **−31.6pp 3M / −14.7pp 1M** against BAX. A divergence on a dissolving hedge is the exact shape E's correlation rule exists to refuse. |
-| **INTC/TXN** (453010) | **0.4523** | 0.4531 | **The largest single-month divergence measured anywhere: −52.7pp 1M.** INTC fell 28.6% on 2026-10-30 on ~310M shares. That is a single-name event on a sub-floor pair, recorded as SL1 evidence of the AI-capex/foundry factor cutting through a GICS group, and nothing more. |
+| **BAX/BDX** (351010) | **0.4891** | 0.3169 | **Third cycle recorded; closest miss.** The hedge sits just above E's 0.3 breakdown line while the 3M spread is −14.9pp against BAX — a divergence on a dissolving hedge. |
+| **MAS/CARR** (201020) | **0.4855** | 0.4287 | Second-closest miss, with a +27.1pp 3M spread in MAS's favour. |
+| **PFE/LLY** (352020) | **0.4767** | 0.7075 | 60d correlation far above 252d (0.71 vs 0.48) with a −22.5pp 3M spread: the GLP-1 / obesity factor still sorting the group. |
 
-## PART 1E — reconciliation of the 2026-10-01 shortlist
+## PART 1E — reconciliation of the 2026-11 shortlist
 
-| Prior pair | Prior tier | Status | Reason (public information only) |
+| Prior pair | Prior tier | Status | Reason |
 |---|---|---|---|
-| **MCHP/ADI** (0.8028) | TOP-3 #1 | **KEEP — TOP-3 #1** | The spread kept widening without a laggard-specific cause: −5.70pp 1M, −9.42pp 3M (October measured −14.61pp 3M on a June base). The decisive event is now days away (MCHP FQ2, **2026-11-05**). See PART 2 §1. |
-| **MDB/SNOW** (0.6158) | TOP-3 #2 | **DROP — realised on price** | The October thesis targeted only the 09-28 CEO-departure increment. **The spread reversed +11.11pp in MDB's favour in October**, and the 3M gap is now **+0.22pp**. MDB 348.61 → 352.96 and SNOW 339.56 → 306.08. No permanent CEO had been named in the sources found (interim Ittycheria; guidance reaffirmed). Nothing is left to harvest at the pair level. |
-| **CB/TRV** (TRV/CB 0.7304) | TOP-3 #3 | **DROP — resolved against the thesis** | The thesis was that TRV's Q3 would show the late-September nor'easter. **TRV's Q3 (8-K, 2026-10-16) was a large beat**: core EPS $9.18 against $8.14 a year earlier and ~$7.1–7.4 consensus, with cat losses of $538M, mainly wind/hail. The release does not mention a nor'easter, and $234M of favourable reserve development helped. **CB (8-K 10-20, call 10-21) took the larger cat hit** ($705M against $285M) on core EPS $7.66 (+0.8%). The storm mechanism did not show up. October's prominent caveat ("nothing about the storm may be relied on until the 10-16 print") was the correct one, and the pair is declined at that print as October pre-committed. |
-| **MTZ/PWR** (0.7101) | REST (watch) | **DROP — earned** | Both reported 2026-10-29 (8-Ks opened). **PWR**: revenue $12.01B, adj-EPS $6.06, record $63.7B backlog, FY guide **raised** to $17.90–18.30. **MTZ**: adj-EPS $2.96 against its own $2.98 guide, record $24.5B backlog, but Pipeline EBITDA −18% and Communications EBITDA −48%, FY EBITDA ~flat, and Pipeline starts slipping into 2027. The −9.51pp 1M / −22.29pp 3M widening is earned by the print. The short leg just raised guidance, and no dated catalyst lands before ~February 2027. |
+| **MCHP/ADI** (0.8075) | TOP-3 #1 | **CARRIED, router-gated, unverified** | Still above the floor (60d 0.8133, up from 0.7741). Spread −3.12pp 1M, −12.38pp 3M. Its decision point (MCHP FQ2, 2026-11-05) has passed and was NOT read this cycle (no research while gated). |
+
+**Watch list carried from 2026-11 (not re-researched):** ACM/J (1M +35.5pp, now the largest 1M spread in the eligible population, with 60d 0.461 — the hedge is weakening), ON/NXPI (−28.6pp 3M), AMD/NVDA (+34.2pp 3M; NVDA's 11-23 jump), CLX/CHD (+21.5pp 1M), RVTY/TMO, WDAY/NOW (+28.8pp 3M).
 
 ---
 
-# PART 2 — Ranked shortlist of divergence theses (public-information-only)
+# PART 2 — CARRIED FORWARD FROM 2026-11, router-gated, not re-researched
+
+**Carry-forward note (2026-12-06).** E is GATED this run (`state.current_regime` `STRATEGY_ACTIVATION` E = `DO-NOT-ACTIVATE — PENDING div-E-202612-1`), so per the ROUTER-GATED SCAN RULE no PART 2 research was done: no narrative read, no web call, no sub-agent. The text below is the 2026-11 edition's PART 2, copied unchanged so a re-enable has candidates at once. **Its tiers, readings, dates and figures are as of 2026-11-01 and are unverified until a thesis re-validates them.** Pair-level re-measurement for every pair named below is in this run's PART 1 tables. Drop test applied: every pair named below is still measured in PART 1, and no leg is in the open E book (E holds nothing), so nothing was dropped. The one shortlisted pair, **MCHP/ADI, remains above the floor at 0.8075** (60d 0.8133; spread −3.12pp 1M, −12.38pp 3M as of 2026-12-04). Its stated decision point, MCHP FQ2 on 2026-11-05, has PASSED and was not re-read this cycle — the carried TOP-3 #1 tier is therefore stale and must be re-validated before any use.
+
+---
+
+## (carried text, 2026-11-01) Ranked shortlist of divergence theses (public-information-only)
 
 **How this ranking was produced.** October's four pairs were reconciled against dated public evidence (PART 1E). Eighteen further pairs were researched from public sources by five research workers: the largest 1M/3M spreads in the eligible population, the four new floor-crossers, and two prior rejects whose spread moved materially. In total the workers made **78 metered calls (57 web_search, 12 web_fetch, 9 Tavily basic search)** plus 24 off-ledger SEC EDGAR requests. **This is a Q3-earnings month, so most legs had already printed by 2026-10-31.** That produced unusually decisive evidence, and it ran overwhelmingly one way: **most measured divergences this cycle are EARNED, closed by prints that moved fundamentals.** Short-interest/borrow data was **not retrievable for any short leg**. Several stock-reaction and consensus figures are aggregator-sourced and flagged as such.
 
@@ -292,15 +281,14 @@ Total shortlist: **1 pair**, carried forward. **Three of October's four were dro
 
 ---
 
+---
+
 ## Data-provenance and defect notes
 
-- **Transcription is now cross-checked population-wide.** The 24-series independent re-pull (0 mismatches over 5,773 closes) is joined this cycle by a 167-of-167 anchor match against the October edition's independently pulled 09-30 closes. Recommended as a standing pair of checks: the anchor check is free and covers every ticker.
-- **The IBKR window ceiling did not recur.** `step_count=253` returned 253 bars for every ticker except FITB, so the trailing-252-day spec is met exactly (252 returns). October's ONE_YEAR (250 bars) / partial-253 ceiling looks request-shape-dependent, not a feed property.
-- **FITB's frozen-print defect is stable for a third pull**: the same 53.42, the same 2026-06-12 → 06-22 run, the same missing 2026-06-11 bar. Recorded, not resolved.
-- **IBKR `search_contracts` rate limit: 30/minute (10/second).** Several workers hit it and recovered after ~60s. The contract IDs used are now in this run's bar files; carrying them forward would let next cycle skip ~170 searches. That is a suggestion for this routine, not a filed defect.
-- **FMP was not used** (fourth consecutive cycle). **Tavily: 9 basic searches** this cycle, with no 429s observed.
-- **SEC EDGAR recency work remains off-ledger.** It ran over direct HTTPS (198 requests: 168 by the gate worker, 6 orchestrator re-verifications, 24 by two research workers). `ops.web_calls.provider` admits no SEC value. This was referred in prior cycles and is not re-filed.
-- **Research call timestamps are approximate.** The five research workers returned verbatim targets but not per-call clock times. The `ops.web_calls` rows carry approximated per-call `call_ts` (worker start + ~25s spacing, 2026-11-01 ~13:24–13:32 UTC), not measured times.
-- **One worker statement corrected here:** a research worker described PANW as the 3M "outperformer". On the measured spread (A=PANW minus B=CRWD = −20.95pp 3M) PANW is the 3M laggard. The disposition is unaffected.
-- **GICS labels are inherited** from prior editions and were not re-derived (no GICS connector). The TMUS/CMCSA error found last month suggests others may carry the same unverified status.
-- **Screen record.** One `entry_type='research-screen'` row (screen `pair-divergence`) was logged via `ops.sp_log_decision`. It is **`events.decision_log` `67f68f9a-a4ea-489e-aa71-f57e8eb82c82`**, read back and verified: `fields` parsed, `surfaced_count` 4 = `ARRAY_LENGTH(passed)`, 63 `rejected_notable` items (62 above-floor AI rejections plus FITB/HBAN withheld), agreement both 1 / ai_only 3 / rule_only 63. It carries the four Rev 50 `e_corr_*` fields, and `state.shock_transmission_status` for E now reads it as its `measurement_entry_id` (median 0.6937, share 0.254, n 63).
+- **Router-gated run.** No Parallel, FMP, Tavily or HF call was made for M2 this cycle; PART 2 is carried text. Metered spend: ZERO (no `ops.web_calls` rows owed for M2).
+- **IBKR bar pulls:** 171 tickers, six sequential workers: 166 `search_contracts` and 182 `get_price_history` calls (8 transient `-32400` errors, each re-issued once and recovered), all read-only and unmetered. Contract IDs are in this run's bar files.
+- **The 252-return spec is one short this cycle** (251 returns on 252 bars). The same request shape (`step_count=253`) returned 253 bars last cycle; recorded, not padded.
+- **FITB's frozen-print defect is stable for a fourth pull**; **TRV's two zero-volume placeholder bars (11-30, 12-01) are new.** Both pairs withheld.
+- **SEC EDGAR recency work remains off-ledger** (one scripted batch, 172 HTTPS requests). `ops.web_calls.provider` admits no SEC value; previously referred, not re-filed.
+- **GICS labels are inherited** from prior editions and were not re-derived (no GICS connector).
+- **Screen record.** One `entry_type='research-screen'` row (screen `pair-divergence`) is logged via `ops.sp_log_decision`, **`events.decision_log` `8d0da2f2-81fc-4f16-b137-ebd59ff44739`**, read back and verified: `surfaced_count` 4 = `ARRAY_LENGTH(passed)` (MCHP/ADI carried + three sub-floor), 68 `rejected_notable` items (every other legacy-rule-passing in-gate pair, including the two withheld pairs), agreement both 1 / ai_only 3 / rule_only 68. It carries the four Rev 50 `e_corr_*` fields (median 0.7456, share 0.343, n 67, as of 2026-12-04) and `fields.screen_mode = 'router-gated'`.
