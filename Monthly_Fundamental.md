@@ -1,94 +1,55 @@
-2026-11
+2026-12
 
 # Monthly Fundamental — Strategy Mapping and Activation Calls (M1b)
 
-Routine: M1b strategy-mapping. Coverage period: regime scoring is the **October 2026** M1a output (`events.regime_events` scope `FUNDAMENTAL_AXIS`, `as_of_date = 2026-11-01`). Compiled 2026-11-01 (America/Denver), a Sunday, on the same day as M1a's completion.
+Routine: M1b strategy-mapping. Coverage period: regime scoring is the **November 2026** M1a output (`events.regime_events` scope `FUNDAMENTAL_AXIS`, `as_of_date = 2026-12-06`). Compiled 2026-12-06 (America/Denver), a Sunday, inline by OPS2 as a catch-up of the missed 2026-12-01 cycle, on the same day as M1a's completion.
 fallback_suppression = FALSE
 
-Cycle lineage: M1a completed on 2026-11-01 (`ops.run_log` M1a `completed`, run date 2026-11-01), and `ops.sp_assert_deps('M1b', ['M1a'], 2026-11-01)` passed. The prior M1b cycle ran on 2026-10-02, a catch-up against the September regime (`as_of_date = 2026-10-01`). Between the two cycles, M1R wrote one out-of-cycle snapshot (`as_of_date = 2026-10-28`, item `regime-refresh-20261027`) in which no axis moved. One cycle, no gap. `state.routine_catchup_window` = 30.19 days, which is normal for a monthly routine, so there are no widened-window sub-sections and no `CATCHUP` token.
+Cycle lineage: M1a completed on 2026-12-06 (`ops.run_log` M1a `completed`, run date 2026-12-06, hosted by OPS2), and `ops.sp_assert_deps('M1b', ['M1a'], 2026-12-06)` passed. The prior M1b cycle ran on 2026-11-01 against the October regime (`as_of_date = 2026-11-01`). Between the two cycles M1R wrote seven out-of-cycle snapshots (`as_of_date` 11-02, 11-05, 11-09, 11-16, 11-18, 11-22, 11-24): `shock_overlay` fell acute → latent on 11-05 and `risk_sentiment` moved neutral → stressed on 11-09 (back to neutral on 11-16, stressed again 11-18). `state.routine_catchup_window` = 35.67 days, under 1.5× a monthly lookback, so there are no widened-window sub-sections and no `CATCHUP` token.
 
-Inputs read for this routine (per M1b read-scope discipline):
+**Inputs read:**
+- `events.regime_events` scope `FUNDAMENTAL_AXIS`: `as_of_date = 2026-12-06` (this cycle) and `2026-11-24` / `2026-11-01` for the month-over-month comparison. This is M1a's strategy-blind scoring and the ONLY regime input.
+- `events.regime_events` scope `TECHNICAL_SIGNAL` (as of 2026-12-04) and `STRATEGY_ACTIVATION`; `state.strategy_roster`; `state.shock_transmission_status`; `state.open_queue`; Strategy.md (router section and each strategy's activation rule); the prior `Monthly_Fundamental.md`.
 
-- `events.regime_events` scope `FUNDAMENTAL_AXIS`: `as_of_date = 2026-11-01` (this cycle), plus `2026-10-28` (the M1R snapshot) and `2026-10-01` (the prior cycle) for the month-over-month comparison. This is M1a's strategy-blind scoring and the ONLY regime input.
-- `strategy/02_regime_router.md` and `strategy/03_strategy_a.md`–`07_strategy_e.md`: per-strategy technical rules, fundamental questions, reconciliation rules, the Shock Transmission Register and the immutable output format, read via the slice map.
-- `state.shock_transmission_status` (Rev 50 / Rev 53 register), read once, after step 1.
-- `events.regime_events` scope `TECHNICAL_SIGNAL` / `TECHNICAL_INPUT`, for divergence flagging only.
-- `events.regime_events` scope `STRATEGY_ACTIVATION`, for the prior-call lookup.
-- `state.strategy_roster`, for roster enumeration.
-- `state.open_queue`, to check for open divergence or regime-refresh items.
-- The prior `Monthly_Fundamental.md` (2026-10), for the prior M1b raw and post-reconciliation calls.
-
-Inputs explicitly NOT read (architectural blinding per Strategy.md "Two-routine blinded scoring"): `events.macro_series`, `events.macro_fred`, and every other macro, Fed, earnings, geopolitical or policy source for October 2026. Every `events.regime_events` read used an explicit `scope = …` predicate, never the unfiltered `state.current_regime` view.
-
-**Disclosure.** The pre-flight read only the status of M1a's `ops.run_log` rows, not their notes. Every regime figure in this file is quoted from M1a's `FUNDAMENTAL_AXIS` rationales.
-
-`fallback_suppression = FALSE`: M1a's integrative row records that all five primary categories were retrieved. Absent inputs were recorded rather than substituted: the October ISM and jobs prints (not yet released), the month-end HY OAS print, a named sovereign-spread gauge, the forward 12-month EPS level, a Nov-1 FedWatch reading, and the cross-cycle analogue panel. The full mapping runs and divergence flags are computed.
+`fallback_suppression = FALSE`: M1a's integrative row records that all five primary categories were retrieved. M1a recorded as absent rather than substituted: the official October CPI 12-month change (it does not exist — BLS gap), November CPI/PPI/retail (released after the run) and the compensatory cross-cycle analogue panel. The full mapping runs and divergence flags are computed.
 
 ---
 
-## PART 1 — Echo of M1a regime scoring (October 2026)
+## PART 1 — Echo of M1a regime scoring (November 2026)
 
-The five axis assignments, reproduced from `events.regime_events` scope `FUNDAMENTAL_AXIS`, `as_of_date = 2026-11-01`. This is the only regime context downstream consumers and the divergence-review attacker receive.
+The five axis assignments, reproduced verbatim from `events.regime_events` scope `FUNDAMENTAL_AXIS`, `as_of_date = 2026-12-06`. This is the only regime context downstream consumers and the divergence-review attacker receive.
 
-**Provenance (State-provenance rule): these are M1a's ASSERTIONS, echoed, not M1b measurements.** M1b is blinded from M1a's sources and can only check internal arithmetic. It did, and every check passes:
+| Axis | 2026-12-06 (this cycle) | 2026-11-24 (M1R) | 2026-11-01 (prior cycle) |
+|------|------|------|------|
+| growth_momentum | **stable** | stable | stable |
+| inflation_trend | **reaccelerating** | reaccelerating | reaccelerating |
+| policy_stance | **hawkish** | hawkish | hawkish |
+| risk_sentiment | **neutral** | stressed | neutral |
+| shock_overlay | **latent** | latent | acute |
 
-- **Brent triplet.** Elevation 116.72 − 87.20 = 29.52. Midpoint 87.20 + 14.76 = 101.96. The current price of 111.57 sits 9.61 above the midpoint, and (116.72 − 111.57) / 29.52 = 17.4% retraced.
-- **CPI.** Headline 3.4% → 3.7% and core 2.4% → 2.6% are both higher than the September-cycle rows (the 2026-10-01 row has 3.4% / 2.4%). This is consistent with the axis flip.
-- **VIX.** 16.34 → 19.42, which is inside the 15–25 band M1a cites.
-- **10-year yield.** 5.29% → 4.94% is −35bp.
+### growth_momentum = stable
 
-All five tokens are in the Rev 48 frozen vocabulary.
+stable, UNCHANGED vs the 11-24 standing value. Output and surveys stayed firm: Q3 GDP second estimate 4.3% SAAR (from 3.4% advance; private domestic final sales 5.8%, BEA 11-25), ISM manufacturing 55.5 Oct / 55.4 Nov and services 54.5 Oct / 55.8 Nov (the Nov prints were released Dec 1 and Dec 3, December-published data), Oct retail control group +0.6% (headline +0.2%, 6.8% y/y), and FactSet Q4 EPS growth estimates rose to 29.5% with 85% of Q3 reporters beating. Against that, hiring stalled and activity breadth narrowed: November payrolls -6k with -78k of revisions (three-month average +47k; BLS, released Dec 4, December-published), October real PCE flat, October industrial production -0.4%, and the 11-25 Beige Book down to 8 of 12 Districts growing from 9. Firm output and profits offset by a stalling labor market reads as stable, not accelerating or decelerating; U-3 eased to 4.0% partly on lower participation (61.8%).
 
-| Axis | Assignment | Move vs prior cycle (2026-10-01, and the 2026-10-28 M1R snapshot) |
-|------|------------|---------------------|
-| `growth_momentum` | **stable** | UNCHANGED |
-| `inflation_trend` | **reaccelerating** | **FLIP** from `stable` |
-| `policy_stance` | **hawkish** | UNCHANGED (from delivering a hike to pausing with a further hike priced) |
-| `risk_sentiment` | **neutral** | UNCHANGED |
-| `shock_overlay` | **acute** | UNCHANGED (re-escalated: new Brent peak 116.72 on 10-23) |
+### inflation_trend = reaccelerating
 
-**`growth_momentum` = stable.** Output firmed but hiring softened, so M1a finds neither direction established.
+reaccelerating, UNCHANGED vs the 11-24 standing value. BLS published NO 12-month change for October CPI headline or core (October 2025 indexes were never collected in the 2025 appropriations lapse), so no official CPI y/y exists for October and the unofficial gap estimates (JEC 4.02%/2.81%, EY 4.1%/2.8%) are NOT used as prints; the CPI read rests on m/m (headline +0.4%, core +0.3% for a third month, both above consensus) with the last official y/y at September 3.7%/2.6%, and the November CPI (due Dec 10) is not yet released. The 12-month measures that did publish rose again: PPI final demand 6.5% y/y (largest since Nov 2022, from 6.3%; core 5.0%), PCE 3.8% y/y and core PCE 3.3% (from 3.7% and about 3.1-3.2%), with gasoline CPI +37.4% y/y and the Beige Book reporting input costs still outpacing selling prices. Early counter-signals are recorded but do not yet reverse the trend: ISM prices eased (manufacturing 70.2, services 68.5 in Nov, the first sub-70 services reading in 5 months), Brent fell about 20% in November, and average hourly earnings slowed to 3.0% y/y.
 
-- **Firmer:** Q3 GDP advance 3.4% SAAR (from 2.2%; private domestic final sales 4.9%), September industrial production +0.7%, retail sales +0.8%, ISM manufacturing / services 54.5 / 54.9, and FactSet blended Q3 EPS growth 30.2%, with Q4 negative guidance at 40% against a 60% norm.
-- **Softer:** September payrolls +29k with July–August revised down a net 60k (three-month average about 51k), U-3 up to 4.2%, retail control group +0.1%, and real PCE flat with real disposable income −0.3%.
+### policy_stance = hawkish
 
-The October ISM and jobs prints are absent.
+hawkish, UNCHANGED vs the 11-24 standing value. No FOMC decision fell in November (next meeting Dec 8-9), but the Oct 27-28 minutes (released 11-18) say almost all participants judged further increases likely appropriate and a couple flagged more than 25bp, and Waller (50bp probably necessary), Logan (at least two more 25bp moves), Hammack, Cook and Jefferson all argued for further tightening; only Bowman stressed costs. CME FedWatch via secondary outlets priced the Dec 9 meeting at about 95.6% for +25bp and 4.4% for +50bp with 0% hold at the Dec 4 close, with futures implying about 4.50-4.75% by late 2027, above the September SEP 2027 median of 4.1%; the weak November payrolls trimmed 2027 hike pricing only at the margin.
 
-**`inflation_trend` = reaccelerating (FLIP).** The oil shock passed into September prints:
+### risk_sentiment = neutral
 
-- CPI +0.6% m/m, 12-month 3.7% from 3.4%; core 2.6% from 2.4%.
-- PPI final demand +1.3% m/m, 6.3% y/y from 5.4%.
-- PCE +0.5% m/m, 3.6% y/y; core 3.1% from 3.0%.
+neutral, MOVED from stressed (11-24) to neutral. VIX (state.signal_marks_curated ^VIX) has closed in the NORMAL 15-25 band for six straight sessions since its last HIGH close of 28.29 on 11-25 (11-30 21.96, 12-03 18.46, 12-04 21.67), well off the 35.89 close of 11-20, and FRED HY OAS has narrowed to 3.48 (12-02/12-03) from 3.60 at the 11-30 month-end and about 3.68-3.77 near 11-25, close to the 3.44 October month-end, with IG OAS back to 0.93. November itself was stressed in character (S&P 500 -3.1%, its worst November since 2008 and third straight monthly loss; a near 9% drawdown 11-13..11-20 on AI-capex and financing doubts), but by month-end the index had recovered about 6.3% from its low, breadth sits at about 57% above the 200-day (small providers only), and the forward P/E is 17.5, so the current snapshot supports neither stressed nor risk-on.
 
-The move is energy-led (gasoline +9.1%, energy CPI +20.4% y/y), but it is no longer only energy. Core CPI and core PCE rates rose, ISM services prices reached 74.0, and Beige Book districts describe robust or strong price growth. Last month this axis held `stable` only because the surge had not yet reached reported prices.
+### shock_overlay = latent
 
-**`policy_stance` = hawkish.** The FOMC held at 3.75–4.00% on 10-28 by 10–2, with two dissents for a further 25bp hike. It kept "Inflation remains elevated" and upgraded activity to "a strong pace". Futures price roughly 70–85% odds of a December hike (CME FedWatch about 85%) and imply about 4.2% by March 2027 and 4.4% by June 2027, above the September SEP 2026 median of 4.1%. Waller, Williams and Musalem all signalled that further hikes are appropriate. M1a reads a pause after a hike, with hike dissents and a priced December move, as hawkish, not neutral.
+latent, UNCHANGED (no transition). STRUCTURE: the Gulf/Hormuz/Saudi oil-supply structure opened 2026-09-09 remains OPEN. SWEEP AND COVERAGE: the 11-24 rationale recorded no unswept session through 11-23, so this sweep's coverage starts 11-24 and runs through 12-06 (Sunday, run date); every day 11-24..12-06 has at least one dated source (Euronews, AP, JINSA, Critical Threats/ISW, Bloomberg, CBC, Reuters via Euronext, UKMTO/JMIC 118-120, Vanguard, Seatrade, Riviera, ABC, CNBC, Al Jazeera, Iran International, CENTCOM). Plateau-window sessions 11-20..11-23 were swept by the 11-24 record. No session is unswept, so no anchor candidate is admitted and no hold applies. NO QUALIFYING RESOLUTION EVENT: the US blockade was enforced through 12-06 (CENTCOM disabled M/T Fogas, 7 disabled and 166 redirected), attacks spread to the Fujairah, Khor Fakkan and Dibba anchorages 12-04..12-06, Trump said on 12-02 he was not seeking a deal, and Iranian 7-condition and two-day reopening plans and Qatari/Pakistani mediation remain proposals, not a settlement in force (criterion ii fails, per 2.4); no two-session Brent drop over $5 attributable to resolution (November's roughly 20% fall is attributed by wires to Gulf export recovery, the IEA surplus and US stock builds, not to any lifting or settlement). PENDING CANDIDATES RE-RULED, windows now complete, stored curated BZUSD (all January contract, no roll inside these windows): (13) 11-21 Khasab tankers (UKMTO-confirmed) and Bahrain waves: P 11-20 92.57 / S1 11-23 89.37 (-3.20) / S2 11-24 91.40 (-1.17), oil NOT met; (14) 11-22 Rabigh claim (still unconfirmed) and Chabahar incident (reclassified as blockade enforcement): same window, NOT met; (15) 11-23/24 IRGC claim of escorted tankers mined (uncorroborated per JMIC): off 11-23 the same window, NOT met; off 11-24 P 11-23 89.37 / S1 11-24 91.40 (+2.03) / S2 11-25 94.61, and under rule (d) the 11-25 session is credited to the separately dated Ras Tanura candidate because wires (Reuters/PVM) attribute it to that claim, so (15) is NOT met on S1. FX on the same dates under 2% (EURUSD 11-20 1.09679 to 11-24 1.09654; USDJPY 158.517 to 159.249, +0.46%). Trade-flow and spread criteria NOT met for (11)..(15): JMIC US-assisted transits rose (about 32/day 11-22..25 to 36/day 11-26..28) and Lloyd's List non-Iran transits rose 100 to 113 in 16-22 Nov, and the Markaz Gulf CDS widening (KSA 67.24 on 11-16 to 79.31 peak 11-26) is attributed by no source to the channel, with Bank Audi tying the mid-November bond moves to US Treasuries and EM CDS widening broadly 99 to 123. All three ruled NOT QUALIFYING. NEW CANDIDATES 11-24..12-06: Ras Tanura Houthi drone strike (Saudi reports 4 drones downed, ISW satellite plume likely a hit, damage unconfirmed), dated 11-24 (ISW intercepts) or 11-25 (Bloomberg/HNGN first-public), recorded both per dating rule (3). Off 11-24: P 11-23 89.37 / S1 11-24 91.40 / S2 11-25 94.61, move +5.24, single contract, MET. Off 11-25: P 11-24 91.40 / S1 11-25 94.61 (+3.21) / S2 11-27, where the stored series rolls January to February (stored 11-25 is January, 11-27 is February), so per rule (e) read on one contract from Goodman Macro settlements: January 91.40 / 94.61 / 95.44 (+4.04), February 88.78 / 90.64 / 90.84 (+2.06), NOT met. Per rule (c) the larger move (+5.24) is used, so Ras Tanura is RULED QUALIFYING, attributable to the named channel (new physical strike on Saudi export-refining capacity; Reuters/PVM name the claim, alongside pre-holiday short covering); it opens nothing (structure already open) and does not move the peak. Other candidates, NOT met on oil: 11-26 Jazan refinery strike (Saudi Energy Ministry confirmed): P 11-25 to S1 11-27 / S2 11-30 spans the roll, single contract January 94.61 / 95.44 / 95.66 (+1.05), February 90.64 / 90.84 / 90.44 (+0.20); the stored series has no 11-26 session (a January 11-26 settle near 96.6 is only implied by a reported -1.2% on 11-27, is not a cited settlement and is not used; it would not change any verdict). 11-27 LEADER hit (spans roll): January +1.05 max, February +0.20 max. 11-28 DORRA hit, 11-29 CENTCOM mine-laying drone boat destroyed and Liberia tanker hit, 11-30 Khamis Mushait strike: P 11-27 90.84 / S1 11-30 90.44 / S2 12-01 94.79 (+3.95, all February). 12-01 IRGC mine claims (US official: false) and Qalibaf threat: P 11-30 90.44 / S1 12-01 94.79 (+4.35) / S2 12-02 95.33 (+4.89), NOT met (FX 11-30..12-02 EURUSD -0.42%). 12-02 GLASGOW LNG tanker hit and Abqaiq/Khurais claim: P 12-01 94.79 / S1 95.33 (+0.54) / S2 12-03 92.94. 12-03 second drone boat (public 12-04): off 12-03 P 12-02 95.33 / S1 92.94 / S2 12-04 91.63, NOT met. PENDING, window INCOMPLETE: 12-04 F-16 loss and Fujairah/Dibba tanker hits (and the 12-04-public drone boat): P 12-03 92.94 / S1 12-04 91.63 (-1.31) / S2 12-07 not closed; 12-05 DESH VIRAAT and Fujairah anchorage hit, and 12-06 Fogas disabling, Khor Fakkan tanker hit and Al Faisaliah drone: P 12-04 91.63, S1 12-07 not closed. These are grade-neutral (structure already open, no re-based elevation to restart, and the re-base already fails on Ras Tanura). Other channels: Russia/Ukraine refinery strikes, Section 301 tariff proposals (11-25, not in effect), and AUD/NZD/EUR moves over 2% (attributed to Fed pricing, AI equity moves and a hung NZ election) show no dated qualifying event with a measured, attributed category-4 leg, so no other structure is open. MOST RECENT QUALIFYING EVENT: 2026-11-24 (alt 11-25), Ras Tanura (previously 2026-10-22). QUALIFYING RESOLUTION EVENT: none. TRIPLET (stored curated BZUSD): baseline 87.20 (60-session median ending 09-08, N=60, standing record, no re-base has fired) / peak 116.72 (10-23, max since 09-09) / current 91.63 (12-04, latest completed session, February contract). Elevation 29.52, midpoint 101.96; current is 10.33 BELOW the midpoint, so the price leg is NOT ELEVATED. PLATEAU RE-BASE NOT FIRED: window 11-20..12-04 (11-26 holiday, no stored row), N=10, median 92.10, band 87.50-96.71. Half (a) PASSES (min 89.37, max 95.33; read on the stored series as recorded, January 11-20..11-25 then February 11-27..12-04, roll gap unadjusted). Half (b) FAILS: the Ras Tanura qualifying event (11-24 or 11-25) lies inside the window under either date. Recorded alternative: had only the 11-25-dated window been admitted, half (b) would pass and the re-base would fire at 92.10; this is grade-neutral, since the price leg reads NOT ELEVATED either way (re-based elevation 0; standing 91.63 < 101.96). SOVEREIGN-SPREAD leg NOT ACTIVE: not measured for the scoring date (latest Markaz reading 11-30; no December reading found) and not attributed. Markaz 5y CDS 11-30 vs 11-16 (bp): KSA 75.59 vs 67.24, Qatar 48.85 vs 45.03, Abu Dhabi 38.83 vs 35.73, Dubai 67.57 vs 64.30, Bahrain 308.72 vs 289.10, Oman 86.43 vs 75.27; against: the widening peaked 11-26 alongside the Jazan and Ras Tanura strikes; for: no source attributes it to the channel and part of it was global. FX leg NOT ACTIVE: reference close 09-08 (EURUSD 1.1623, USDJPY 153.973, standing record) to current close 12-04 (FMP EOD EURUSD 1.0827, EUR -6.85%; USDJPY 160.658, JPY -4.16%). Both exceed 2%, but attribution fails: wires name Fed hike pricing, strong US data, 10-year yields near 5% and AI-led haven flows as the main drivers; oil is named only as a secondary factor on 12-01/12-02 (Reuters, OCBC), and the 11-30..12-02 EURUSD move it could account for is -0.42%, far under 2%, while Convera notes the dollar rose through November as Brent fell about 20%. The argument for activation is recorded for the next scorer. REVISABLE SERIES: stored closes used as recorded; no restatement of the 11-24 record's closes was observed. GRADE: structure open, no leg ELEVATED or ACTIVE -> latent. This is the rubric anchor, with no deviation and no hold. Next scoring: complete the 12-04/12-05/12-06 windows (S1 12-07 onward) and watch for any December Gulf CDS reading or a wire attributing the dollar move to the channel.
 
-**`risk_sentiment` = neutral.**
+### Integrative summary
 
-- VIX closed October at 19.42 (from 16.34; range 14.84–19.99), inside the NORMAL band.
-- HY OAS 3.26% (from 3.12%) and IG OAS 0.89% (from 0.84%): modest widening.
-- Mixed equity tone: S&P 500 −0.9% and Nasdaq Composite −5.3% on an **AI-capex selloff**, while the Russell 2000 gained 0.5% and nine of eleven sectors rose.
-- 200-day breadth recovered from the low 40s to about 58–65% (two disagreeing secondary providers, low weight).
-- The 10-year fell 35bp to 4.94%, and the forward P/E eased to 18.7.
-
-Neither risk-on nor stressed is supported.
-
-**`shock_overlay` = acute.** The Gulf / Hormuz / Saudi oil-supply structure opened on 2026-09-09 remains OPEN, and the sweep found no qualifying resolution event. The US blockade of Iranian ports is still in force, Iran rejected a Qatari plan on 10-28, and the 11-01 Hormuz reopening plan is a conditional proposal rather than a settlement in force. The most recent ruled qualifying event is 2026-10-22 (IRGC-claimed Hormuz strikes and Houthi-claimed attacks on Saudi oil sites, +7.90 over two sessions to the 116.72 peak). October logged at least 35 UKMTO attacks, the worst month on record.
-
-| Leg | M1a reading |
-|-----|-------------|
-| Triplet | baseline 87.20 / peak 116.72 / current 111.57 (10-29) |
-| Price leg | **ELEVATED**, also on the FMP 10-30 January-contract basis |
-| Plateau re-base | did NOT fire: half (b) fails, because the 10-22 qualifying event sits inside the window |
-| Sovereign-spread leg | NOT ACTIVE (unmeasured) |
-| FX leg | NOT ACTIVE: EUR/USD −3.99%, but not attributed to the named channel |
-
-Grade: structure open AND price leg ELEVATED → `acute`, the rubric anchor with no deviation. Pending re-measurement is carried forward on the 10-29/30 candidates.
-
-**Integrative summary (M1a):** "October 2026: stable growth + reaccelerating inflation + hawkish policy + neutral risk sentiment + acute shock overlay. One axis moved: inflation stepped from stable to reaccelerating as the oil shock passed into September CPI, PPI and PCE with core measures also firming, while a strong Q3 output print and record earnings growth sat against weak hiring and flat real consumption, the Fed paused with two hike dissents and a December hike largely priced, and the Gulf supply structure stayed open with Brent near 112-113 against a 101.96 midpoint."
-
-**De-escalation distance (M1b's arithmetic on M1a's numbers).** Last cycle the override sat on a knife-edge, with the stored series 0.055 above the midpoint. This cycle it does not. Brent is 9.61 above the midpoint after a new peak, the structure re-escalated, and the plateau re-base is blocked by an in-window qualifying event. The `acute` grade is materially more robust than it was a month ago.
+**stable growth + reaccelerating inflation + hawkish policy + neutral risk + latent shock.** Snapshot as of 2026-12-06 (covered month November 2026, plus December-published ISM, payrolls and market data through 12-04): stable growth + reaccelerating inflation + hawkish policy + neutral risk sentiment + latent shock overlay; one axis moved, risk sentiment from stressed to neutral as VIX returned to its 15-25 band and high-yield spreads retraced most of the mid-November widening. Firm output and surveys sit against a stalling labor market, pipeline inflation (PPI 6.5%, PCE 3.8% / core 3.3%) keeps a December hike near fully priced, and the Gulf supply structure stays open with no settlement while Brent at 91.63 sits below the 101.96 midpoint and the spread and FX legs are not attributed to the channel. fallback_suppression = FALSE: all five primary categories retrieved; the official October CPI 12-month change does not exist (BLS gap), and the compensatory cross-cycle analogue panel (input 6) is recorded absent.
 
 ---
 
@@ -96,99 +57,77 @@ Grade: structure open AND price leg ELEVATED → `acute`, the rubric anchor with
 
 ### Technical signal states used for divergence flagging
 
-These come from `events.regime_events` scope `TECHNICAL_SIGNAL`, `as_of_date = 2026-10-29`, the latest written rows. The last trading day was 2026-10-30 (Friday). Its rows are written by the Sunday daily-tier fires, so 2026-10-29 is correctly the operative reading at compile time: three calendar days and one session old. All four vocabulary keys are present and were computed mechanically.
+From `events.regime_events` scope `TECHNICAL_SIGNAL`, `as_of_date = 2026-12-04`, the latest written rows (the last completed session; 12-05/12-06 are a weekend). All four vocabulary keys are present and were computed mechanically; they were read here, not re-measured.
 
 | Indicator | State | Measurement | As of |
 |-----------|-------|-------------|-------|
-| SPY Trend State | **UP** | close 769.36 > 50d SMA 767.632 > 200d SMA 728.527 (both windows full). **Knife-edge:** the close is only 1.73 (0.23%) above the 50d. | 2026-10-29 |
-| VIX Regime | **NORMAL** | `^VIX` 17.20 | 2026-10-29 |
-| Yield Curve Sustained Inversion Flag | **NOT-SUSTAINED** | 10Y 4.98 > 2Y 4.61, curve NORMAL (+0.37pp) | 2026-10-29 |
-| Equity Breadth State | **HEALTHY** | 63.81% of S&P 500 above own 200d ≥ 50% (D1 `TECHNICAL_INPUT` `EQUITY_BREADTH_PCT`, Barchart `$S5TH`). It was WEAK at 41.15% on 2026-10-01 and has been HEALTHY since 2026-10-15. | 2026-10-29 |
+| SPY Trend State | **NEUTRAL** | close 728.08 < 50d SMA 753.89; 50d > 200d SMA 734.65 (both windows full) | 2026-12-04 |
+| VIX Regime | **NORMAL** | `^VIX` 21.67 | 2026-12-04 |
+| Yield Curve Sustained Inversion Flag | **NOT-SUSTAINED** | 10Y 5.01 > 2Y 4.79, curve NORMAL (+0.22pp) | 2026-12-04 |
+| Equity Breadth State | **HEALTHY** | 60.27% of S&P 500 above own 200d (D1 `TECHNICAL_INPUT`, Barchart `$S5TH`) | 2026-12-04 |
 
-**Breadth is the change on the technical plane since the last cycle.** WEAK → HEALTHY turns A's and E's technical lines to ACTIVATE. That already produced the daily technical-flip reviews `div-A-202610-1` and `div-E-202610-1`, both resolved DNA on 2026-10-22. **All five technical lines now read ACTIVATE.**
-
-**Robustness to the SPY knife-edge.** Only **A** depends on SPY being UP rather than NEUTRAL: its rule is `SPY Trend = UP AND Breadth = HEALTHY`. A close below about 767.6 would turn A's technical line to DO-NOT-ACTIVATE and dissolve A's divergence below. B, C and E test `≠ DOWN`, and D accepts `UP OR NEUTRAL`, so a NEUTRAL print changes none of them. **M4 should re-read A's technical line at queue time.** A flip to DOWN would need the 50d to cross below the 200d, which is about 39 points away.
+**Change on the technical plane since the last M1b cycle:** SPY moved UP → NEUTRAL (NEUTRAL since 2026-10-30), which turns A's technical line to DO-NOT-ACTIVATE. VIX left HIGH (35.89 close on 11-20) and is NORMAL again. B, C, D and E read ACTIVATE. A DOWN print would need the 50d to cross below the 200d, about 19 points away.
 
 ### Prior-call baseline for the FLIP/UNCHANGED comparison
 
-Two lineages are tracked. The FLIP tag below is on the **fundamental, post-reconciliation** lineage, which is what M1b produces. The raw lineage is reported alongside it.
+- **(i) Prior M1b fundamental call:** the 2026-11-01 run (October regime, marker `2026-11`). FLIP tags below are on this post-reconciliation lineage.
+- **(ii) Prior final activation state:** latest `STRATEGY_ACTIVATION` row per strategy, shown for M4's context only.
 
-- **(i) Prior M1b fundamental call:** from the 2026-10-02 run (September regime, marker `2026-10`).
-- **(ii) Prior final activation state:** the latest `events.regime_events` scope `STRATEGY_ACTIVATION` row per strategy.
-
-| Strategy | Prior M1b fundamental (post-recon) | Prior M1b RAW call | Prior final activation state (latest `STRATEGY_ACTIVATION`) |
+| Strategy | Prior M1b fundamental (post-recon) | Prior M1b RAW call | Current final activation state (latest `STRATEGY_ACTIVATION`) |
 |----------|-----------------------------------|--------------------|--------------------------------------------------------|
-| A | DO-NOT-ACTIVATE | DO-NOT-ACTIVATE | DO-NOT-ACTIVATE: `div-A-202610-1` (daily technical flip), DIVERGENT, 2026-10-22, unchanged |
-| B | DO-NOT-ACTIVATE (override-manufactured) | ACTIVATE | DO-NOT-ACTIVATE: `div-B-202609-1`, MIXED, 2026-10-06, override upheld |
-| C | DO-NOT-ACTIVATE | DO-NOT-ACTIVATE | HYBRID ACTIVATE (FOMC-only): `div-C-202609-1`, MIXED, 2026-10-06, CONTINUE HYBRID |
-| D | DO-NOT-ACTIVATE (override-manufactured) | ACTIVATE | DO-NOT-ACTIVATE: `div-D-202609-1`, MIXED, 2026-10-06, unchanged, basis inverted to override-manufactured |
-| E | DO-NOT-ACTIVATE | DO-NOT-ACTIVATE | DO-NOT-ACTIVATE: `div-E-202610-1` (daily technical flip), MIXED, 2026-10-22, unchanged |
+| A | DO-NOT-ACTIVATE | DO-NOT-ACTIVATE | DO-NOT-ACTIVATE (`div-A-202611-1`, 2026-11-04) |
+| B | DO-NOT-ACTIVATE (override-manufactured, `acute`) | ACTIVATE | DO-NOT-ACTIVATE — PENDING `div-B-202612-1` (D2 2026-12-06 held state) |
+| C | DO-NOT-ACTIVATE | DO-NOT-ACTIVATE | HYBRID ACTIVATE (FOMC-only) (`div-C-202611-1`, 2026-11-04) |
+| D | DO-NOT-ACTIVATE | DO-NOT-ACTIVATE | DO-NOT-ACTIVATE (`div-D-202611-1`, 2026-11-04) |
+| E | DO-NOT-ACTIVATE | DO-NOT-ACTIVATE | DO-NOT-ACTIVATE — PENDING `div-E-202612-1` (D2 2026-12-06 held state) |
 
-All prior reviews are RESOLVED. `state.open_queue` carries no open `divergence-review` and no open `regime-refresh` item.
+`state.open_queue` carries two open `divergence-review` items (`div-B-202612-1`, `div-E-202612-1`, both due 2026-12-07, D2's measured-trigger rail) and one open `regime-refresh` item (`regime-refresh-20261206`). This routine does not drain any of them.
 
 ### Strategy A:
   Activation call: DO-NOT-ACTIVATE
-  Reasoning: M1a's October scoring is `stable growth + reaccelerating inflation + hawkish policy + neutral risk + acute shock`. A's question asks whether individual-stock catalysts are being rewarded, or whether macro factors overwhelm idiosyncratic narrative. The catalyst supply is the strongest it has been: M1a records blended Q3 EPS growth of 30.2% and Q4 negative guidance at 40% against a 60% norm. Participation also broadened, with nine of eleven sectors up and 200-day breadth recovering to about 58–65%. That is the case for ACTIVATE, and it is stronger than last month's. It does not carry, because M1a's own record of how the tape priced the earnings season is that it did not reward them. The S&P 500 fell 0.9% in a record-earnings month. The large move was a thematic factor, an AI-capex selloff that took the Nasdaq Composite down 5.3% against a +0.5% Russell 2000, so returns sorted on a theme rather than on company news. Three macro factors now sit on A's 1–12 month hold:
-  - inflation re-accelerating into core measures;
-  - a December hike priced at roughly 70–85%, with a futures path above the SEP;
-  - an oil shock re-escalated to a new 116.72 peak.
-  Raw call: DO-NOT-ACTIVATE. The broadening breadth is the evidence to re-test once the rate path and the shock settle.
-  Reconciliation override applied: no. `shock_overlay = acute` is precondition-satisfied, and the register has `override_applies = TRUE` for A (DIRECTIONAL-LONG), but there is no ACTIVATE to override. `growth_momentum = decelerating AND policy_stance = hawkish → A` fails because growth is `stable`. `risk_sentiment = stressed` fails because risk is `neutral`.
-  Technical signal for this strategy: ACTIVATE (rule: SPY Trend State = UP AND Equity Breadth State = HEALTHY → UP passes, knife-edge at +0.23% over the 50d; HEALTHY 63.81% passes)
-  Divergence: **YES** (Tech ACTIVATE / Fund DO-NOT-ACTIVATE)
-  Prior call comparison: **UNCHANGED** (prior M1b fundamental: DO-NOT-ACTIVATE; prior raw: DO-NOT-ACTIVATE). A's `Watchlist.md` queue stays queued, because its drain trigger is a router ACTIVATE.
+  Reasoning: M1a's scoring is `stable growth + reaccelerating inflation + hawkish policy + neutral risk + latent shock`. A's question asks whether individual-stock catalysts are being rewarded, or whether macro factors overwhelm idiosyncratic narrative. Catalyst supply stayed exceptional: M1a records Q3 blended EPS growth of 32.9% with 85% of reporters beating, and Q4 estimates rising to 29.5%. The tape did not reward it. M1a's month summary is an AI-capex, financing and leadership-driven selloff that took the S&P 500 down nearly 9% from 11-13 to 11-20 and closed it −3.1%, its worst November since 2008. Returns sorted on a theme and on the rate path, with a December hike near fully priced on reaccelerating pipeline inflation (PPI 6.5%, PCE 3.8%, core 3.3%). That is the macro-dominated regime A's question describes. The case for ACTIVATE — risk sentiment back to neutral, breadth about 57–60%, a 6.3% rebound off the low — is recovery from a macro drawdown, not evidence that idiosyncratic narratives are being paid. Raw call: DO-NOT-ACTIVATE.
+  Reconciliation override applied: no. No ACTIVATE to override. `shock_overlay = acute` fails (latent); `risk_sentiment = stressed` fails (neutral); `growth_momentum = decelerating AND policy_stance = hawkish` fails (growth stable).
+  Technical signal for this strategy: DO-NOT-ACTIVATE (rule: SPY Trend State = UP AND Equity Breadth State = HEALTHY → SPY NEUTRAL fails; HEALTHY 60.27% passes)
+  Divergence: NO (Tech DO-NOT-ACTIVATE / Fund DO-NOT-ACTIVATE)
+  Prior call comparison: **UNCHANGED** (prior M1b fundamental: DO-NOT-ACTIVATE; prior raw: DO-NOT-ACTIVATE). No drain trigger for A's queue.
 
 ### Strategy B:
-  Activation call: ACTIVATE  →  **post-reconciliation DO-NOT-ACTIVATE** (override fires; see below)
-  Reasoning: B's question asks whether event reactions show measurable mean reversion at 2–8 week horizons, or whether reactions are fully informative. M1a's October scoring argues for overshoot. The defining fact of the month is that a record earnings season (blended Q3 EPS +30.2%, below-norm negative guidance) met a falling index (S&P 500 −0.9%), with a −5.3% Nasdaq leg driven by a thematic AI-capex selloff. Single-name reactions in that tape were sorted by a theme factor and a re-accelerating-inflation rate path, not by each event's information content. That is the over- and under-reaction B fades. Vol rose (VIX 16.34 → 19.42) but stayed well inside NORMAL, far from B's HIGH exclusion, and credit widening was modest (HY +14bp, IG +5bp), so the dispersion is not a systemic cascade. The counter-case is that the hawkish path and the oil shock may keep trending, so overshoots extend rather than revert. That is a selection and sizing concern inside B's own rules, not a regime-level refutation. Raw call: ACTIVATE.
-  Reconciliation override applied: **yes**, rule `shock_overlay = acute → override ACTIVATE → DO-NOT-ACTIVATE`. `state.shock_transmission_status` returns B: `transmission_class = DIRECTIONAL-LONG-BIASED`, `override_applies = TRUE`, basis `binds: class DIRECTIONAL-LONG-BIASED` (no gate). The precondition is satisfied (`acute`, structure open, price leg ELEVATED 9.61 above the midpoint) AND the raw call is ACTIVATE, so the rule **FIRES**. Post-reconciliation call: DO-NOT-ACTIVATE. This is the fourth consecutive month the rule has fired on B. Unlike last cycle, the trigger is not near de-escalation.
-  Technical signal for this strategy: ACTIVATE (rule: SPY Trend State ≠ DOWN AND VIX Regime ≠ HIGH → UP passes; NORMAL 17.20 passes)
-  Divergence: **YES** (Tech ACTIVATE / Fund post-reconciliation DO-NOT-ACTIVATE)
-  Prior call comparison: **UNCHANGED** post-reconciliation (DO-NOT-ACTIVATE → DO-NOT-ACTIVATE). The raw call is also unchanged (ACTIVATE). No router flip for M4.
+  Activation call: ACTIVATE
+  Reasoning: B's question asks whether event reactions show measurable mean reversion at 2–8 week horizons, or whether reactions are fully informative. M1a's November record is close to a textbook overshoot-and-revert: a thematic AI-capex and financing selloff took the S&P 500 down nearly 9% in a week (11-13 to 11-20) and VIX to a 35.89 close, and within two weeks the index had recovered about 6.3% off its low while M1a scored risk sentiment back to neutral (VIX six straight closes in its normal band, high-yield spreads retracing toward October). Earnings fundamentals did not change across that round trip (Q3 +32.9% blended, Q4 estimates rising), so the move and its reversal were not information. The binding constraint last month — the `acute` shock override — no longer arms: M1a holds `shock_overlay = latent`, with Brent at 91.63 below the 101.96 midpoint and no spread or currency leg attributed to the channel. The counter-case, stated plainly: a hawkish rate path with reaccelerating pipeline inflation and a stalling labour market can make overshoots extend rather than revert, and high-yield spreads recovered far less than equities. That is a selection and sizing concern inside B's own rules, not a regime-level refutation of mean reversion. Raw call: ACTIVATE (unchanged raw call from last cycle).
+  Reconciliation override applied: no. The `shock_overlay = acute` rule's precondition FAILS (M1a: `latent`), so the register row (`override_applies = TRUE`, DIRECTIONAL-LONG-BIASED) is inert this cycle. `risk_sentiment = stressed` fails (neutral) and names only A and D. No other rule names B. Post-reconciliation call: ACTIVATE.
+  Technical signal for this strategy: ACTIVATE (rule: SPY Trend State ≠ DOWN AND VIX Regime ≠ HIGH → NEUTRAL passes; NORMAL 21.67 passes)
+  Divergence: NO (Tech ACTIVATE / Fund ACTIVATE)
+  Prior call comparison: **FLIP TO ACTIVATE** on the post-reconciliation lineage (DO-NOT-ACTIVATE → ACTIVATE). The raw call is UNCHANGED (ACTIVATE); the flip comes entirely from the `acute` override no longer arming. The current final state is a D2 held state pending `div-B-202612-1`; M4 reads this flip against that open review.
 
 ### Strategy C:
   Activation call: DO-NOT-ACTIVATE
-  Reasoning: C's question asks whether the event-trading environment is functional, or whether the regime is dominated by macro shocks that override individual-catalyst dynamics. M1a's October scoring answers it more firmly than September's did, on three fronts:
-  - **The shock.** `shock_overlay = acute` re-escalated rather than decaying. Brent made a new 116.72 peak on 10-23 after the 10-21/22 Hormuz and Saudi attacks. October logged at least 35 UKMTO attacks, the worst month on record. No resolution event is in force.
-  - **Inflation.** It re-accelerated into core measures (CPI 3.7%, core 2.6%, PPI 6.3% y/y).
-  - **The Fed.** It paused with two hike dissents and a December hike priced at roughly 70–85%.
-  All three re-price implied-vol surfaces through the energy path and the rate path rather than through per-name catalysts. The October tape also shows a thematic factor, the AI-capex selloff (Nasdaq −5.3%), moving names together. Per-name event dispersion therefore compresses toward common factors, which degrades the clean idiosyncratic option pricing C's directional theses need. Record earnings raise catalyst supply but not the share of vol that single-name events explain. Per the immutable format the call is binary: DO-NOT-ACTIVATE. The FOMC-only carve-out is a review-resolved scope decomposition, not an M1b output. It remains in force, and it has live work: `thesis-FOMC-C-20261130` (PENDING_ANALYSIS, due 2026-11-30) for the 2026-12-09 FOMC.
-  Reconciliation override applied: no. The `acute` rule is precondition-satisfied, and the register has `override_applies = TRUE` for C (DEFINED-RISK), but there is no ACTIVATE to override. No C-specific rule exists.
-  Technical signal for this strategy: ACTIVATE (rule: SPY Trend State ≠ DOWN → UP passes)
+  Reasoning: C's question asks whether the event-trading environment is functional, or whether the regime is dominated by macro shocks that override individual-catalyst dynamics. The oil shock has eased to `latent` — the structure is open but no market leg is pricing it — which removes last month's dominant shock channel. Two macro channels remain that re-price option surfaces through common factors rather than per-name catalysts: a hawkish rate path with a December hike near fully priced on reaccelerating pipeline inflation, and the AI-capex and financing theme that drove November's near-9% drawdown and VIX spike to 35.89. Single-name event dispersion in that tape compressed toward those factors, which degrades the clean idiosyncratic implied-vol pricing C's directional theses need. The improvement is real (shock latent, risk neutral), but one month of recovery after a macro-driven drawdown is not yet a functional event-trading environment. Per the immutable format the call is binary: DO-NOT-ACTIVATE. The FOMC-only carve-out is a review-resolved scope decision, not an M1b output, and remains in force for the 2026-12-09 FOMC.
+  Reconciliation override applied: no. No ACTIVATE to override; the `acute` rule's precondition fails (latent). No C-specific rule exists.
+  Technical signal for this strategy: ACTIVATE (rule: SPY Trend State ≠ DOWN → NEUTRAL passes)
   Divergence: **YES** (Tech ACTIVATE / Fund DO-NOT-ACTIVATE)
-  Prior call comparison: **UNCHANGED** (prior M1b fundamental: DO-NOT-ACTIVATE; prior raw: DO-NOT-ACTIVATE). The HYBRID ACTIVATE (FOMC-only) final state is not re-issued here, because widening is reserved to a separate scope-widening adjudication.
+  Prior call comparison: **UNCHANGED** (prior M1b fundamental: DO-NOT-ACTIVATE; prior raw: DO-NOT-ACTIVATE). The HYBRID ACTIVATE (FOMC-only) final state is not re-issued here.
 
 ### Strategy D:
   Activation call: DO-NOT-ACTIVATE
-  Reasoning: D's question asks whether multi-year equity theses can plausibly play out, or whether structural headwinds (recessionary signals, regulatory regime shifts, secular theme disruption) argue against new long-horizon positions. Last month's raw ACTIVATE rested on one finding: the growth reversal meant the Fed was not tightening into decelerating demand. **M1a's October scoring weakens that ground on the demand side and adds an inflation regime on top.**
-  - **Demand.** Output is strong (Q3 GDP 3.4%), but the household and labour legs softened: payrolls +29k with −60k of revisions, U-3 up to 4.2%, real PCE flat, and real disposable income −0.3%.
-  - **Inflation.** It flipped to `reaccelerating`, and the move is broadening into core (core CPI 2.6%, core PCE 3.1%, ISM services prices 74.0).
-  - **Policy.** The Fed paused only to signal more: two hike dissents, a December hike priced at roughly 70–85%, and a futures path to about 4.4% by mid-2027, above the SEP.
-  A tightening path being extended into re-accelerating inflation while real incomes fall is the persistent hawkish-inflation configuration that compresses multi-year theses.
-  The counter-case, stated plainly: the 10-year fell 35bp to 4.94% and the forward P/E eased to 18.7, which relieves D's discount-rate headwind at exactly its horizon, and earnings growth is at a record. The October AI-capex selloff touches D's thematic participation mechanism, but one month's drawdown does not establish secular theme disruption, and it is not weighed as such.
-  Raw call: DO-NOT-ACTIVATE, marginal. It flips from last month's marginal ACTIVATE on the inflation and real-income evidence, not on a re-reading of the same evidence.
-  Reconciliation override applied: no. There is no ACTIVATE to override. **For the first time, D's own rule is precondition-SATISFIED:** `inflation_trend = reaccelerating AND policy_stance = hawkish`. `shock_overlay = acute` is also satisfied (register: `override_applies = TRUE`, DIRECTIONAL-LONG). Both are inert on a raw DNA. Had the raw call been ACTIVATE, either rule alone would override it, so **D's post-reconciliation DNA does not depend on the marginal raw judgement.** `risk_sentiment = stressed` fails because risk is `neutral`.
-  Technical signal for this strategy: ACTIVATE (rule: (SPY Trend State = UP OR NEUTRAL) AND Yield Curve Sustained Inversion Flag = NOT-SUSTAINED → UP passes; NOT-SUSTAINED passes, 10Y 4.98 > 2Y 4.61)
+  Reasoning: D's question asks whether multi-year equity theses can plausibly play out, or whether structural headwinds argue against initiating new long-horizon positions. M1a's November scoring keeps the configuration that compresses multi-year theses: inflation `reaccelerating` (PPI 6.5% y/y, PCE 3.8%, core PCE 3.3%) under a `hawkish` Fed that is about to hike again, with futures pricing a path above the September median through 2027. The demand side softened further — November payrolls −6k with −78k of revisions, real consumption flat — while output stayed firm (Q3 GDP revised to 4.3%). M1a also records that November's selloff was driven by AI-capex financing and leadership doubts, which bears directly on the thematic-participation mechanism several long-horizon theses use; one month does not establish secular theme disruption, but it is a headwind, not a tailwind. The counter-case: the shock eased to `latent`, risk sentiment returned to neutral, valuations compressed (forward P/E 17.5), and earnings growth is at a record. Raw call: DO-NOT-ACTIVATE.
+  Reconciliation override applied: no (no ACTIVATE to override). D's own rule `inflation_trend = reaccelerating AND policy_stance = hawkish` is precondition-SATISFIED for the second consecutive month and would override an ACTIVATE, so D's post-reconciliation DNA does not depend on the raw judgement. `shock_overlay = acute` fails (latent); `risk_sentiment = stressed` fails (neutral).
+  Technical signal for this strategy: ACTIVATE (rule: (SPY Trend State = UP OR NEUTRAL) AND Yield Curve Sustained Inversion Flag = NOT-SUSTAINED → NEUTRAL passes; NOT-SUSTAINED passes)
   Divergence: **YES** (Tech ACTIVATE / Fund DO-NOT-ACTIVATE)
-  Prior call comparison: **UNCHANGED** post-reconciliation (DO-NOT-ACTIVATE → DO-NOT-ACTIVATE), so there is no router flip for M4. But the **raw call FLIPPED ACTIVATE → DNA**, and the basis moved from override-manufactured to raw, now backed twice over by armed rules. Router deactivation does not force exits: open D positions run to their normal thesis-invalidation or exit conditions. The constraint applies to NEW D entries only.
+  Prior call comparison: **UNCHANGED** (prior M1b fundamental: DO-NOT-ACTIVATE; prior raw: DO-NOT-ACTIVATE). Router deactivation does not force exits: open D positions run to their normal thesis-invalidation or exit conditions; the constraint applies to new D entries only.
 
 ### Strategy E:
   Activation call: DO-NOT-ACTIVATE
-  Reasoning: E's question asks whether the sector-rotation environment is conducive to within-industry-group mean reversion, or whether macro forces dominate intra-sector dynamics. The case for ACTIVATE is stronger than last month's. Participation broadened (nine of eleven sectors up, 200-day breadth about 58–65%), and the September rate-duration factor partly reversed as the 10-year fell 35bp. The case against is that October's leading common factors cut **within** industry groups, which is where E's pairs live:
-  - **The AI-capex theme.** The selloff (Nasdaq Composite −5.3% against Russell 2000 +0.5%) separates capex-exposed names from their group peers for thematic reasons. E's spreads would read that as divergence to fade, while M1a gives no sign it is reverting.
-  - **The oil shock.** It re-escalated to a new 116.72 peak, with at least 35 UKMTO attacks and no resolution. It sorts names inside groups by energy and input-cost sensitivity, and its path is set by events, not by convergence.
-  - **Policy.** A re-accelerating-inflation hike path adds a rate-sensitivity factor that whipsawed this autumn (+54bp, then −35bp).
-  Factor whipsaw is not the narrative-led mean reversion E's mechanism harvests, and E's beta adjustment nets market beta but not these within-group factors. Raw call: DO-NOT-ACTIVATE, consistent with the 2026-10-22 `div-E-202610-1` resolution.
-  Reconciliation override applied: no. There is no ACTIVATE to override. The register has `override_applies = TRUE` for E (`SPREAD`, `binds: class SPREAD`; Rev 53 retired the exemption pending a compliant gate), so an ACTIVATE would have been overridden.
-  Technical signal for this strategy: ACTIVATE (rule: SPY Trend State ≠ DOWN AND VIX Regime ≠ HIGH AND Breadth State = HEALTHY → UP passes; NORMAL 17.20 passes; HEALTHY 63.81% passes)
+  Reasoning: E's question asks whether the sector-rotation environment is conducive to within-industry-group mean reversion, or whether macro forces dominate intra-sector dynamics. The regime moved in E's favour on two axes: the shock eased to `latent` and risk sentiment returned to neutral, so the oil-sensitivity factor that sorted names inside groups last month is no longer being priced and the volatility extremes that break pair mechanics have passed. The case against still rests on within-group common factors that M1a records as live and unresolved. November's drawdown was an AI-capex, financing and leadership-driven theme that separates capex-exposed names from their group peers for thematic reasons, and M1a gives no sign it has resolved — it scores the selloff as partly repaired, with credit recovering far less than equities. A hawkish path into a near-certain December hike adds a rate-sensitivity factor on top. Divergence produced by a live theme factor is not the narrative-led mean reversion E's mechanism harvests, and E's beta adjustment nets market beta, not these within-group factors. Raw call: DO-NOT-ACTIVATE, marginal; the latent shock and neutral risk are the evidence to re-test once the theme factor settles.
+  Reconciliation override applied: no. No ACTIVATE to override. The `acute` rule's precondition fails (latent), so the Rev 53 register row (`override_applies = TRUE`, `binds: class SPREAD`) is inert this cycle; an ACTIVATE would NOT have been overridden.
+  Technical signal for this strategy: ACTIVATE (rule: SPY Trend State ≠ DOWN AND VIX Regime ≠ HIGH AND Breadth State = HEALTHY → NEUTRAL passes; NORMAL 21.67 passes; HEALTHY 60.27% passes)
   Divergence: **YES** (Tech ACTIVATE / Fund DO-NOT-ACTIVATE)
-  Prior call comparison: **UNCHANGED** (prior M1b fundamental: DO-NOT-ACTIVATE; prior raw: DO-NOT-ACTIVATE). No router flip for M4.
+  Prior call comparison: **UNCHANGED** (prior M1b fundamental: DO-NOT-ACTIVATE; prior raw: DO-NOT-ACTIVATE).
 
 ---
 
 ## Reconciliation overrides applied
 
-These were checked mechanically AFTER step 1, per the M1a/M1b reconciliation rules (slice `02_regime_router.md`) and the Shock Transmission Register. `state.shock_transmission_status` was read once, after step 1. A rule fires only when the regime precondition holds AND M1b's raw call is ACTIVATE. Overrides are one-directional: ACTIVATE → DO-NOT-ACTIVATE only.
+Checked mechanically AFTER step 1, per the M1a/M1b reconciliation rules (slice `02_regime_router.md`) and the Shock Transmission Register. `state.shock_transmission_status` was read once, after step 1. A rule fires only when its regime precondition holds AND M1b's raw call is ACTIVATE. Overrides are one-directional: ACTIVATE → DO-NOT-ACTIVATE only.
 
 **Register read (`state.shock_transmission_status`).**
 
@@ -198,22 +137,20 @@ These were checked mechanically AFTER step 1, per the M1a/M1b reconciliation rul
 | B | DIRECTIONAL-LONG-BIASED | TRUE | binds: class DIRECTIONAL-LONG-BIASED | — (no gate) |
 | C | DEFINED-RISK | TRUE | binds: class DEFINED-RISK | — (no gate) |
 | D | DIRECTIONAL-LONG | TRUE | binds: class DIRECTIONAL-LONG | — (no gate) |
-| E | SPREAD (Rev 53) | TRUE | binds: class SPREAD | — (no gate; `e_corr_median_60d`, `e_corr_share_60d_ge_080` and `measurement_as_of` are NULL) |
+| E | SPREAD (Rev 53) | TRUE | binds: class SPREAD | no gate; the view reports `e_corr_median_60d` 0.6937, `e_corr_share_60d_ge_080` 0.254, `measurement_as_of` 2026-10-30 (M2's 2026-11 row; this cycle's M2 is in progress) |
 
-Every roster strategy returned a row, so no fail-closed substitution was needed. **No EXEMPTION lines this cycle:** the rule binds on all five.
+Every roster strategy returned a row, so no fail-closed substitution was needed. **No EXEMPTION lines this cycle** — and none is needed, because the `acute` rule's precondition fails for every strategy.
 
-| Rule | M1a October axis values | Strategy targeted | M1b raw call | Override applied? |
+| Rule | M1a axis values (`as_of_date = 2026-12-06`) | Strategy targeted | M1b raw call | Override applied? |
 |------|---------------------------|-------------------|--------------|-------------------|
-| `shock_overlay = acute` → override ACTIVATE → DNA where `override_applies` | shock_overlay = **`acute`** ✔ | A, B, C, D, E (all `override_applies = TRUE`) | A DNA / **B ACTIVATE** / C DNA / D DNA / E DNA | **YES — FIRES on B.** This is the fourth consecutive firing on B. The rule is inert on A, C, D and E, which are already DNA. |
+| `shock_overlay = acute` → override ACTIVATE → DNA where `override_applies` | shock_overlay = `latent` ✘ | A, B, C, D, E | A DNA / **B ACTIVATE** / C DNA / D DNA / E DNA | NO: the precondition fails. It fired on B last cycle; it does not arm this cycle. |
 | `risk_sentiment = stressed` → override A or D ACTIVATE → DNA | risk_sentiment = `neutral` ✘ | A, D | A DNA / D DNA | NO: the precondition fails. |
-| `growth_momentum = decelerating AND policy_stance = hawkish` → override A ACTIVATE → DNA | growth `stable` ✘, policy `hawkish` ✔ | A | A DNA | NO: the precondition fails for the second consecutive month. |
-| `inflation_trend = reaccelerating AND policy_stance = hawkish` → override D ACTIVATE → DNA | inflation **`reaccelerating`** ✔, policy **`hawkish`** ✔ | D | D DNA | NO: the precondition is **SATISFIED for the first time**, but the rule is inert because D's raw call is DNA. |
+| `growth_momentum = decelerating AND policy_stance = hawkish` → override A ACTIVATE → DNA | growth `stable` ✘, policy `hawkish` ✔ | A | A DNA | NO: the precondition fails (third consecutive month). |
+| `inflation_trend = reaccelerating AND policy_stance = hawkish` → override D ACTIVATE → DNA | inflation **`reaccelerating`** ✔, policy **`hawkish`** ✔ | D | D DNA | NO: precondition SATISFIED (second consecutive month) but inert, because D's raw call is DNA. |
 
-**One override fired: on B, from the `acute` rule.** It is a genuine reconciliation contradiction (raw ACTIVATE against rule DNA) and is logged here for the monthly review. Last cycle the rule fired on B and D. This cycle D's raw call returned to DNA on the inflation and real-income evidence.
+**No override fired this cycle.** The one change in the precondition picture is that the `acute` trigger disarmed (M1a: `latent`), which is what turns B's raw ACTIVATE into a post-reconciliation ACTIVATE.
 
-**The precondition picture moved toward binding.** D's own inflation/policy rule armed for the first time, and the `acute` trigger moved from a knife-edge (0.055 above the midpoint last cycle) to a re-escalated 9.61 above it. Only A's growth/policy rule and the `stressed` rule remain unarmed.
-
-**Net effect: every roster strategy is fundamentally DO-NOT-ACTIVATE for the fourth consecutive month.** Four are DNA on raw reasoning (A, C, D, E) and one by override (B). D's DNA is overdetermined.
+**Net effect: one roster strategy is fundamentally ACTIVATE (B) for the first time in five months; A, C, D and E are DO-NOT-ACTIVATE on raw reasoning.** D's DNA is also backed by its own armed rule.
 
 ---
 
@@ -221,34 +158,24 @@ Every roster strategy returned a row, so no fail-closed substitution was needed.
 
 | Strategy | Technical | Fundamental (post-reconciliation) | Divergence | Downstream action (M4) |
 |----------|-----------|-----------------------------------|------------|------------------------|
-| A | ACTIVATE | DO-NOT-ACTIVATE | **YES** | Queue `divergence-review` (A). The prior final state DNA stays operative. **Re-read A's technical line first:** SPY is only 0.23% above its 50d, and a NEUTRAL print turns A's line DNA and dissolves this divergence. Tell the attacker that the planes have disagreed since breadth turned HEALTHY on 2026-10-15, and that `div-A-202610-1` resolved DNA on 2026-10-22. The new fundamental evidence this cycle is that a record earnings season was not rewarded at the index level. |
-| B | ACTIVATE | DO-NOT-ACTIVATE (post-override) | **YES** | Queue `divergence-review` (B). The prior final state DNA stays operative. The raw call is ACTIVATE, and the DNA is produced entirely by the `acute` override for the fourth month running. The override's design was adjudicated HOLD on 2026-09-09 (`otr-router-shock-override-2026`), and the register binds B by class (Rev 50), so the review is about whether the rule was validly applied this month. Unlike last cycle, the trigger is far from de-escalation (re-escalated, new peak, 9.61 above the midpoint). |
-| C | ACTIVATE | DO-NOT-ACTIVATE | **YES** | Queue `divergence-review` (C). The prior cycle resolved CONTINUE HYBRID ACTIVATE (FOMC-only, MIXED), and that HYBRID state stays operative. Live carve-out work: `thesis-FOMC-C-20261130` (PENDING_ANALYSIS, due 2026-11-30) for the 2026-12-09 FOMC, for which a December hike is priced at roughly 70–85%. |
-| D | ACTIVATE | DO-NOT-ACTIVATE | **YES** | Queue `divergence-review` (D). The prior final state DNA stays operative, and open D positions run to normal exits either way. The basis changed: last cycle's DNA was override-manufactured over a raw ACTIVATE (`div-D-202609-1`, MIXED). This cycle the raw call itself is DNA (marginal), and two independent reconciliation rules (D's own `reaccelerating + hawkish`, armed for the first time, and `acute`) would each override an ACTIVATE. A review that overturned the raw reasoning would still face both rules. |
-| E | ACTIVATE | DO-NOT-ACTIVATE | **YES** | Queue `divergence-review` (E). The prior final state DNA (`div-E-202610-1`, 2026-10-22, MIXED) stays operative. The raw DNA is on within-group factor evidence (the AI-capex theme and the oil shock), and the register binds E by class after Rev 53, so an ACTIVATE would also be overridden. |
+| A | DO-NOT-ACTIVATE | DO-NOT-ACTIVATE | NO | None. Planes agree (SPY NEUTRAL fails A's technical rule). |
+| B | ACTIVATE | ACTIVATE | NO | **FLIP TO ACTIVATE** on the fundamental lineage, with the planes agreeing. B's current final state is the D2 held state `DO-NOT-ACTIVATE — PENDING div-B-202612-1` (due 2026-12-07); M4 reads this flip against that open review rather than duplicating it. The flip rests on the `acute` override no longer arming, not on a changed raw judgement. |
+| C | ACTIVATE | DO-NOT-ACTIVATE | **YES** | Queue `divergence-review` (C). The HYBRID ACTIVATE (FOMC-only) state stays operative; the 2026-12-09 FOMC is its live carve-out event. |
+| D | ACTIVATE | DO-NOT-ACTIVATE | **YES** | Queue `divergence-review` (D). The prior final state DNA stays operative; open D positions run to normal exits either way. D's own `reaccelerating + hawkish` rule is armed for the second month, so a review that overturned the raw reasoning would still face it. |
+| E | ACTIVATE | DO-NOT-ACTIVATE | **YES** | Queue the standing monthly `divergence-review` (E), or fold it into the open `div-E-202612-1` (due 2026-12-07) if M4's de-duplication rule says so. The current final state is a D2 held state. Unlike last cycle, the register would NOT override an ACTIVATE (the `acute` precondition fails), so the review turns on E's raw reasoning alone. |
 
-**FIVE divergences for M4 to queue as `divergence-review` entries (`events.queue_events`, queue `PENDING_REVIEW`): A, B, C, D and E.** All five run in the same direction (Tech ACTIVATE / Fund DO-NOT-ACTIVATE). This is up from three last cycle. The increase comes entirely from the technical plane: breadth recovered to HEALTHY, which turned A's and E's technical lines to ACTIVATE. A and E were already reviewed once on that daily flip (2026-10-22, both DNA), and this cycle queues their standing monthly reviews against the new fundamental calls.
+**THREE divergences for M4 to queue as `divergence-review` entries (`events.queue_events`, queue `PENDING_REVIEW`): C, D and E**, all in the same direction (Tech ACTIVATE / Fund DO-NOT-ACTIVATE). Down from five last cycle: A's dissolved on the technical plane (SPY NEUTRAL), and B's dissolved on the fundamental plane (the `acute` override disarmed).
 
-**Common-cause warning for M4 and for the reviews.** These five divergences are not independent:
-
-- **B** is produced entirely by the `acute` override.
-- **D** is backed by the `acute` override and by D's own inflation rule.
-- **A, C, D and E** all rest their raw DNA on overlapping macro facts: the re-escalated oil shock, re-accelerating inflation with a priced December hike, and the AI-capex thematic selloff.
-
-M4 must NOT read concurrent same-direction verdicts as independent confirmations. Per-review theater checks will not catch the correlation, because each orchestrator sees only its own strategy. Carry this note into every queue entry.
-
-**What is at stake this cycle.** No operative state is a live unqualified ACTIVATE: A, B, D and E are DNA, and C is HYBRID FOMC-only. So no review this round can deactivate anything. The live question is whether any strategy should be activated against a fundamental DNA. For **B** that runs straight into a binding override. For **D** it runs into two armed rules. For **A, C and E** it means overturning raw reasoning that M1a's October scoring supports more firmly than September's did.
+**Common-cause warning for M4 and for the reviews.** These divergences are not independent. C, D and E all rest their raw DNA on overlapping macro facts from M1a: the unresolved AI-capex and financing theme behind November's drawdown, and a hawkish rate path into a near-certain December hike on reaccelerating pipeline inflation. Do NOT read concurrent same-direction verdicts as independent confirmations; carry this note into every queue entry.
 
 ---
 
 ## Routine-end notes
 
-- **Output format.** Per the Strategy.md immutable output format, Activation call / Reasoning / Reconciliation override applied / Technical signal / Divergence are populated for all five roster strategies. A–E were enumerated from `state.strategy_roster`: all five are `ADOPTED` and `is_active`. F, G, H and I are `REJECTED` and receive no call, and there are no SHADOW or PAPER members. Each reasoning block is within the 300-word cap and references only M1a's regime scoring.
-- **No router state changes are applied by this routine.** M1b writes no `events.regime_events` `STRATEGY_ACTIVATION` rows. M4 reads this PART 2 verbatim and does three things:
-  - (a) queues divergence reviews for A, B, C, D and E to `events.queue_events` (`PENDING_REVIEW`), after re-reading A's technical line;
-  - (b) processes Strategy-A queue-drain triggers (A's fundamental call remains DNA, so there is no drain);
-  - (c) carries the existing final states as operative until each review completes: A DNA / B DNA / C HYBRID ACTIVATE FOMC-only / D DNA / E DNA.
-- **Marker:** the first line is `2026-11`, the CURRENT month, per `Claude_Task_Plan.md` §"File-write conventions". `scripts/check_cadence_marker.py` enforces it.
-- **Technical-plane freshness verified** before the flags were computed: all four keys carry `as_of_date = 2026-10-29`, the latest written session. The 2026-10-30 session's rows are written by the Sunday daily-tier fires.
-- **Read-scope discipline confirmed.** No macro, policy, earnings or geopolitical source for October 2026 was consulted. The technical-plane values were read, not re-measured, and no market-data call was made.
-- **Metered spend: ZERO.** Neither the orchestrator nor any sub-agent made a Tavily, `web_search`, `web_fetch`, FMP or HF call. Every fact came from BigQuery, repo files or the strategy slices, so no `ops.web_calls` rows are owed.
+- **Hosting.** This cycle was executed inline by OPS2 on 2026-12-06 (catch-up of `M1b|2026-12-01`; the 12-01 cron produced no run), under M1b's own slice and gates: the same-day guard read 0, and `ops.sp_assert_deps('M1b', ['M1a'], 2026-12-06)` passed on M1a's 2026-12-06 completion.
+- **Output format.** Activation call / Reasoning / Reconciliation override applied / Technical signal / Divergence are populated for all five roster strategies. A–E were enumerated from `state.strategy_roster`: all five `ADOPTED` and `is_active`; F, G, H and I are `REJECTED` and receive no call; there are no SHADOW or PAPER members. Each reasoning block is within the 300-word cap and references only M1a's regime scoring.
+- **No router state changes are applied by this routine.** M1b writes no `STRATEGY_ACTIVATION` rows. M4 reads this PART 2 verbatim: (a) the B FLIP TO ACTIVATE, read against the open `div-B-202612-1`; (b) divergence reviews for C, D and E; (c) carry the existing final states as operative until each review completes.
+- **Marker:** the first line is `2026-12`, the CURRENT month.
+- **Technical-plane freshness verified:** all four keys carry `as_of_date = 2026-12-04`, the latest completed session.
+- **Read-scope discipline confirmed.** M1b's regime view is exactly M1a's `FUNDAMENTAL_AXIS` rows for `as_of_date = 2026-12-06`; no macro, policy, earnings or geopolitical source was consulted for this mapping, and no market-data call was made.
+- **Metered spend: ZERO.** No Parallel, FMP or HF call was made for M1b; no `ops.web_calls` rows are owed.
