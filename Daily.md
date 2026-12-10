@@ -1,31 +1,35 @@
-2026-12-09
-<!-- d1_scan_through_utc: 2026-12-10T05:00:00Z -->
+2026-12-10
+<!-- d1_scan_through_utc: 2026-12-10T22:35:00Z -->
 
-# Daily Market Development Scan — session 2026-12-09 (Wed)
+# Daily Market Development Scan — session 2026-12-10 (Thu)
 
-Scan window: 2026-12-08 15:30 MT → 2026-12-09 22:00 MT. The start is the prior `Daily.md` marker `2026-12-08T22:30:00Z`; git agrees (last Daily.md commit 2026-12-08T22:33:32Z). One session (Wed 12-09) is in the window; no gap.
+Scan window: 2026-12-09 22:00 MT → 2026-12-10 15:35 MT. The start is the prior `Daily.md` marker `2026-12-10T05:00:00Z`. Git agrees: the last Daily.md commit is 2026-12-10T05:11:35Z (the OPS2-hosted 12-09 scan). One session (Thu 12-10) is in the window, so there is no gap.
 
-**Hosted late.** D1's own 12-09 fire halted at pre-flight on an IBKR 503 (22:18Z). OPS2 ran this scan inline on 2026-12-10 (~04:20–06:00Z), so every source below was read after the 12-09 close. Downstream, D2 and D3 for 12-09 halted on the missing D1; they are left for OPS0's email, because D3 crafts orders.
+SCAN MODE: **FULL for B**, which reads `ACTIVATE` (M4 2026-12-08, read live from `state.current_regime`). The last single-name row was already FULL, so the gated-name re-check does not run. A (DO-NOT-ACTIVATE), D (DO-NOT-ACTIVATE) and E (DO-NOT-ACTIVATE — PENDING div-E-202612-1) are GATED, and nothing was evaluated for them. C is `HYBRID ACTIVATE (FOMC-only)`, so only its carve-out class is evaluated; no FOMC is in the window.
 
-SCAN MODE: **FULL for B**, which reads `ACTIVATE` (M4 2026-12-08 flip, read live from `state.current_regime`). The gated-name re-check already ran on 12-08, so it does not run again. A (DO-NOT-ACTIVATE), D (DO-NOT-ACTIVATE) and E (DO-NOT-ACTIVATE — PENDING div-E-202612-1) are GATED, and nothing was evaluated for them. C is `HYBRID ACTIVATE (FOMC-only)`, so only its carve-out class is evaluated.
-
-- **Indices (closes).** SPY 724.36 → **724.75 (+0.05%)** (house series). S&P 500 7,258.07 (+0.01%), Nasdaq 24,063.38 (+0.16%), Dow 50,735.17 (−0.01%), Russell 2000 2,734.85 (+0.68%) (AP/CNBC). The flat close hides an intraday swing: stocks fell up to 1.4% on the hawkish dots, then recovered in the last hour.
-- **Volatility.** VIX 21.83 → **20.73** (house series). Inside NORMAL.
-- **What drove it.** A hawkish FOMC hike. Underneath, three themes moved:
-  - Crypto rallied (bitcoin about +6%): MARA +16.5%, CIFR +14.7%, MSTR +8.9%, COIN +8.8%.
-  - Memory and AI hardware rose: MU +11.1%, after its CHIPS Act buyback restriction expired, plus WDC and SNPS.
-  - Software and cyber sold off: NET −7.0%, OKTA −6.7%, RBRK −8.5%, FROG −9.2%, MSFT −3.5%.
-- **Rates, FX, gold.** 10-year 4.937% (−6.7 bp). 2-year about 4.765% (−6 bp). DXY 104.58 (−0.15%; intraday high 105.24). USD/JPY 161.03. Gold futures $3,858.8 (+1.5%).
-- **Oil.** Brent (BZUSD, provisional same-evening read) **90.01 on 2026-12-09**, against 90.84 on 2026-12-08 in the same FMP series (−0.83). Reuters/CNBC attribute the fall to a large US crude and product stock build.
-- **Breadth.** **56.88** for 12-09 (Barchart `$S5TH`, stamped 21:50 ET, settled), down from 57.28. See EQUITY-BREADTH OBSERVATION.
+- **Indices (closes).**
+  - SPY 724.75 → **703.50 (−2.93%)** and SPX 7,258.07 → **7,045.79 (−2.92%)**, both IBKR daily bars.
+  - Dow 49,140.21 (−3.14%, its worst day since 11-05), Nasdaq Composite 23,333.80 (−3.03%) and Russell 2000 about −3.0% (Invezz, Yahoo; one source each).
+  - Stocks fell all session and closed near the lows. S&P 500 breadth was 29 advancers against 470 decliners (ChartRow).
+- **Volatility.** VIX 20.73 → **about 26.2** (IBKR CBOE bar 26.23; that feed is delayed, so the settled close is D2a's to record). That is above the 25 line into **HIGH**, a measured router trigger that D2 detects from D2a's 12-10 row (see REGIME CHECK).
+- **What drove it.** Three things hit at once:
+  - **AI-infrastructure financing.** Nvidia-backed Nscale paused construction of its Anthropic-linked West Virginia campus pending financing. Barclays tied part of Caterpillar's backlog to it, and CAT fell 7.8%.
+  - **Nvidia.** Its delayed 10-Q (12-09) flagged material weaknesses and partners' financing delays. NVDA fell 5.5%.
+  - **Fed path.** After the 12-09 hike, Morgan Stanley and Barclays now see two or more 2027 hikes, and January hike odds are about 80% (CME FedWatch).
+- **Rates, FX, metals.** These are late-session levels from Leg A; no settled close table was found.
+  - 10-year about 4.92% and 2-year about 4.77%, both a few bp lower.
+  - USD/JPY about 161.1. DXY firmer, around 104.7.
+  - Gold about 3,745–3,780 (−1.5 to −2%), silver −3.4%, bitcoin about 47.5k (−5 to −7%).
+- **Oil.** Brent (BZUSD, provisional same-evening read) **89.59 on 2026-12-10**, against 89.70 on 2026-12-09 in the same FMP series. The house series stored 90.01 for 12-09 last night; that is an expected vendor restatement. Brent was flat while equities fell.
+- **Breadth.** **50.89** for 12-10 (Barchart `$S5TH`, stamped 16:47 ET, settled), down from 56.88. That is −5.99 points in one session and 0.89 above D2a's 50 line. See EQUITY-BREADTH OBSERVATION.
 
 ## TL;DR
 
-- **Exits triggered: 1 — NRIX (B), invalidation_1.** Sanofi terminated the STAT6 collaboration target (12-08 after the close). No convergence target or time exit was hit. Kill flags are all FALSE.
-- **New entry candidates: 15 (Strategy B thesis handoffs).** MBX, AVAV, CHWY, DNTH, NAVN, VAC, SNPS, NTRS, CNR, ORA, RIVN, NU, ATEN, PRGO and CMG. MOD is deal-pinned and excluded.
-- **Add candidates: none.** 0 of 27 tranches flagged. NRIX was declined at the hard gate, and ARQT was already flagged on 12-08.
-- **Watchlist changes: 1 — demote the 12-08 MOD B handoff.** Samsung's definitive all-cash offer at $267.35 now pins MOD.
-- **Regime review: no D1 flag.** Gulf attacks continue inside the open structure, with no new qualifying shock and no resolution. Brent fell over the window.
+- **Exits triggered: 1 — NRIX (B), invalidation_1, carried forward.** The 12-09 D1 flagged it, D2 for 12-09 halted on the late D1, and the position is still open. No convergence target or time exit was hit, and all kill flags are FALSE.
+- **New entry candidates: 4 (Strategy B thesis handoffs).** BIRK (−23.05%), CIEN (−11.61%), UEC (−15.83%) and SYM (−10.17%).
+- **Add candidates: none.** 0 of 27 tranches flagged.
+- **Watchlist changes: none.**
+- **Regime review: no D1 flag.** The Gulf attacks continue inside the open structure, with no new qualifying shock and no resolution. VIX into HIGH is a measured trigger for D2.
 
 Park: VOO-only pin verified
 
@@ -35,197 +39,206 @@ Paper book (J): 120 calls, 588/30 realized, net_mu -0.52%, ready=FALSE
 
 ### 1. Market-wide breaking events
 
-- **FOMC, 12-09, 14:00 ET: +25 bp to 4.00–4.25%, a 12-0 vote.**
-  - It is the second hike of 2026. The statement now says the action "will help support a timely return of inflation to the Committee's 2 percent goal."
-  - Dots: the 2027 median rose to 4.6% from 4.1% (two more hikes); longer run 3.4% (was 3.2%). SEP: 2026 GDP 2.9%, 2027 core PCE 2.7%.
-  - Warsh: inflation "has remained too high", but "I don't believe that the inflation situation is deteriorating"; no forward guidance.
-  - Reaction: S&P fell up to 1.4% and then recovered to flat. The 2-year closed about 6 bp lower. DXY spiked to 105.2, then faded. Gold first fell about $68, then closed +1.5%.
-  - Sources: Fed statement and Implementation Note (federalreserve.gov, monetary20261209a1), SEP table, presser transcript; MarketWatch/Morningstar; CNBC.
-  - Bank of Canada also hiked, to 2.75%, and RBNZ to 3.00%.
-- **Iran / Hormuz / Gulf (channel: US blockade of Iranian ports plus Iran's restriction of Hormuz). No ceasefire, settlement, blockade lift or reopening is in force.**
-  - Attacks: the IRGC says a tanker hit a mine east of Hormuz on 12-08, after three on 12-07. The Qatari LNG carrier Umm Slal was struck on 12-07, and Qatar condemned it on 12-08. JMIC raised the Gulf of Oman threat level to "substantial".
-  - Houthis: a drone hit a gas facility at Khamis Mushait (12-08), and a strike on Riyadh's Kingdom Tower injured 13 (about 21:00 ET, 12-08).
-  - US: Bessent said the blockade and sanctions "will intensify", and Treasury added new sanctions on an Iranian oil-shipping network. Senate Democrats say they are near a deal to cut funding for offensive Iran operations; nothing is enacted.
-  - Sources: Reuters via Euronext, Insurance Journal/Bloomberg, Xinhua, ABC, JINSA update 12-09, UANI.
-  - Brent rose 1.0% on 12-08 and fell 1.16% on 12-09.
-- **Nvidia.** The delayed 10-Q was accepted 12-09 at 16:41 ET (accession 0001045810-26-000101). Figures match the 11-17 release.
-  - Disclosure controls were "not effective". A December 2025 grand-jury subpoena (Megaspeed) is newly disclosed, and SEC, DOJ and Commerce are all investigating.
-  - A same-day 8-K cuts Huang's salary to $1 through FY2028. NVDA +2.3%.
-- **US funding (the CR expires 23:59 ET Fri 12-11).** The House passed a stopgap to 2027-03-19 (344-74). A Senate procedural vote on the broader package failed 45-50. Nothing is enacted yet (Politico, NYT, The Hill).
-- **Deals and regulation.**
-  - Samsung agreed to buy Modexus (MOD) for $267.35 a share in cash, about $14.5B (12-08, 17:56 ET).
-  - The SEC proposed broker-dealer crypto custody (12-08), and the Labor Department finalized its 401(k) alternatives rule (12-08).
+- **AI-infrastructure financing scare (reported overnight into 12-10).**
+  - Nscale (Nvidia-backed) paused construction of its Monarch campus in West Virginia, which is linked to Anthropic, pending financing.
+  - Barclays tied CAT's backlog to the project, and CAT fell 7.8%. CoreWeave fell 6.4% and Nebius 10.1%. Blue Owl shelved the sale of its Stack APAC data-center platform (Bloomberg).
+  - A JPMorgan report says an unnamed AI cloud provider cut its 2027 capex.
+  - Sources: Reuters via Mecklenburg Times, CNBC via Markets Brief, Yahoo Finance, Invezz.
+- **Nvidia.** The 12-09 10-Q (no restatement, but material weaknesses and export-control fine risk) weighed all day. Huang testified behind closed doors to the House Intelligence Committee on 12-10. NVDA fell 5.5%.
+- **Iran / Hormuz / Gulf (channel: the US blockade of Iranian ports plus Iran's restriction of Hormuz).** No ceasefire, settlement, blockade lift or reopening is in force.
+  - Attacks: early 12-10, Iran's navy said another tanker caught fire after hitting a mine in the eastern strait (an Iranian claim, unverified). Six tankers are idling away from the Fujairah and Sohar transfer hubs (Bloomberg via Iran International, 09:12 UTC). JMIC rates the Gulf of Oman threat "substantial".
+  - Diplomacy is statements only. France and China called for an unconditional reopening, and the UK offered mine-clearing. US officials pressed shipowners to resume transits but offered no extra escorts.
+  - Sources: Xinhua, UANI update 12-10, HNGN, Iran International.
+- **US funding (the CR expires 23:59 ET Fri 12-11).** The House passed a stopgap to 2027-03-19 on 12-09 (344-74). Thune filed cloture on it, with the vote expected Friday, and said the Senate will pass a short-term bill before the deadline. Nothing is enacted yet (Roll Call, CNN, AA).
+- **Trade.** Trump said the US-China truce, which expires 01-10, will be extended, and that he will meet Xi next week (ET live blog; not primary-verified).
 
-No material bankruptcies, disasters or unscheduled enforcement actions found beyond the above.
+No material bankruptcies, disasters or unscheduled enforcement actions found. No in-window deal above $10B was found.
 
 ### 2. Scheduled events that resolved in the window
 
-- **Earnings (Nasdaq key-less calendar, ≥$2B).** Each is verified against the issuer's own release. EDGAR could not be reached this run (see the screen's `degraded_legs`).
-  - **After the close 12-08, reacting 12-09:**
-    - **SNPS** (16:05 ET, FQ4 FY26): revenue $2.612B vs about $2.56B; non-GAAP EPS $4.42 vs about $4.12. Backlog about $14B. FY27 revenue guide $11.10–11.20B. **+8.94%**.
-    - **AVAV** (16:10 ET, FQ2 FY27): revenue $549.5M (+16%); adjusted EPS $0.89 vs about $0.42. Funded backlog $2.0B; FY27 guide raised. **+33.84%**.
-    - **NAVN** (16:05 ET, FQ3 FY27): revenue +40%; first GAAP operating profit. FY27 guide $963–965M. **+17.70%**.
-    - **LULU** (FQ3 FY26): revenue −9%, comps −13%; exiting footwear in 1H27. About −7.9%.
-    - **GME** (FQ3): net sales $746.0M (−9.1%). About −6% pre-market.
-    - **BRZE** (16:05 ET, FQ3 FY27): revenue $236.7M (+24%); non-GAAP EPS $0.17.
-    - **CASY** (FQ2 FY27): EPS $5.95; FY27 EBITDA growth raised to +10–12%.
-  - **Day-two reactions on 12-08 pre-open prints:** **WLY** −8.61%, **BRC** −6.90%, **SAIL** −8.59%.
-  - **Pre-open 12-09:**
-    - **CHWY** (07:05 ET, FQ3 FY26): net sales $3.375B vs $3.34B; adjusted EPS $0.39. FY guide raised; buyback +$1.25B. **+28.25%**.
-    - **CPB** (FQ1 FY27): net sales $2.643B; adjusted EPS $0.45 vs $0.42; guidance reaffirmed. The close is not established (sources conflict).
-  - **After the close 12-09 (these react 12-10, not this session):**
-    - AVGO: revenue $35.44B vs $34.88B; Q1 guide $38.7B vs $37.2B; FY27 AI semiconductor outlook $125B. About +3% after hours.
-    - ADBE: revenue $6.87B; FY27 revenue guide $27.90–28.10B vs about $29.0B. −3.7% to −8% after hours. It had already fallen 5.7% in the session on pre-print de-risking and the software selloff.
-    - MTN: FY27 guide reaffirmed; pass units −12%.
-    - KEN: PENDING, no release found.
-- **FDA.** No novel approval dated 12-08 or 12-09 on FDA's own Novel Drug Approvals 2026 page (latest entry: 12-03). Non-novel approvals and CRLs were not checked.
-- **Data events.**
-  - **MBX** (07:00 ET 12-09): Phase 1 MBX 4291, once-monthly GLP-1/GIP, up to 10.6% weight loss at 12 weeks. **+64.07%**. A $400M offering followed after the close.
-  - **DNTH** (07:00 ET 12-09): positive Phase 2 MoMeNtum (MMN). **+20.96%**. A $300M offering followed after the close.
-  - **IONS**: positive Phase 3 ulefnersen (FUS-ALS).
+- **US November CPI (BLS, 08:30 ET).** Headline −0.1% m/m and 3.7% y/y. Core +0.2% m/m and 2.9% y/y. Both were in line with consensus.
+  - Energy fell 4.6% m/m (gasoline −8.6%), food rose 0.5%, shelter 0.4%.
+  - Jobless claims were 193k (consensus about 191k).
+  - The print did not move January hike pricing much (about 76% → about 80%).
+- **SNB (09:30 CET):** held at 0%.
+- **Earnings (Nasdaq key-less calendar, ≥$2B).** Each is verified against the issuer's own release.
+  - **BIRK** — Q4 and FY26 (6-K, release 11:00 CET = 05:00 ET).
+    - Q4: revenue EUR 610M (+16%), adj EBITDA margin 29.6%, adj EPS EUR 0.52.
+    - FY27 guide: constant-currency revenue +5–6%, with the Americas flat.
+    - Stock −23.05%.
+  - **CIEN** — FQ4 FY26 (07:00 ET).
+    - Revenue $1.80B (+33%), adj EPS $1.89.
+    - Gross margin was hit about 3.4 points by an E&O inventory charge.
+    - FY27 revenue guide raised to $8.60B ±$200M, plus a new $5.0B buyback.
+    - Stock −11.61%.
+  - **UEC** — FQ1 FY27 operating update (05:30 ET, 8-K 2.02): production 80,399 lb (+17%), cash cost $30.91/lb, FQ2 guide 110–125k lb, $686M liquid assets. Stock −15.83%.
+  - **FIZZ** — FQ2 (wire reprint only): net sales $311M (+8%), EPS $0.36 against about $0.45 consensus (MarketBeat). Stock about −2%.
+  - **12-09 after-close reporters reacting 12-10 (all below the 5% floor):**
+    - ADBE: FY27 revenue midpoint below the Street, about −2.2%.
+    - AVGO: FY27 AI semiconductor forecast raised to $125B, about +1.9%.
+    - MTN: FQ1, −3.8%.
+  - **12-10 after-close reporters (they react 12-11 and belong to the next screen):**
+    - COST: Q1 FY27 comps +11.0% (+7.7% ex gas and FX), EPS $5.66 including tax and tariff-refund benefits.
+    - PL: FQ3 revenue $107.1M (+32%) against its own $101–105M guide. FY27 guide narrowed to $430–435M. EUR 450M contract expansion.
+    - Also MRVL, HPQ, AGX, VOYA, PRGO (8-Ks after 16:00 ET).
+  - **ORCL** reports 12-14, outside the window.
+- **FDA:** no PDUFA decision dated 12-10 was found for a ≥$2B sponsor (third-party calendars, not checked against FDA pages); recorded as none found.
 
-### 3. Large single-name moves (FULL-mode screen, research-screen `6f1bc18e-0877-4355-a653-2149fddc28ae`)
+### 3. Large single-name moves (FULL-mode screen, research-screen `7564f9c9-d2de-41dd-beb1-f661996ffcc4`)
 
 **Population.** 2,093 US-listed names ≥ $2B from the key-less Nasdaq screener.
-- 2,081 had dated 12-08 and 12-09 closes on the Nasdaq historical endpoint. The chart endpoint had no 4:00 PM ET point at this late fetch, so the dated historical bars served as discovery.
-- 652 moved ≥2%. All 151 at or above 4.75% were checked; 8 preferred, CVR, warrant or duplicate-class listings were excluded.
-- The remaining **143 were measured on IBKR daily bars**, with no unresolved names. The ~500 names moving 2–4.75% were not event-checked.
+- 2,086 had a dated 12-10 4:00 PM ET point on the chart endpoint (HQY after one retry). BRK A and BRK B had no Nasdaq print, so they were measured on IBKR (both under 2%).
+- On a −2.9% tape, 1,345 moved ≥2% and 458 moved ≥4.75%.
+- Event identification for the 458:
+  - an EDGAR submissions batch (form type and acceptance time since 12-09 16:00 ET);
+  - the 12-09 and 12-10 earnings calendars;
+  - per-name searches for every up-mover and every name down 8% or more;
+  - two mover-list searches.
+- **24 names were measured on IBKR daily bars**, with no unresolved names. The other 436 are theme moves, listed in the row on the Nasdaq discovery basis and not IBKR-confirmed. The ~887 names moving 2–4.75% were not event-checked.
 
-**Layer-2 passes at or above B's 5% floor: 15.** Each is listed with its IBKR closes, anchor and conviction.
+**Layer-2 passes at or above B's 5% floor: 4.**
 
 | Name | Move | IBKR closes | Anchor (release) | Event | Conv. |
 |---|---|---|---|---|---|
-| MBX | +64.07% | 48.99 → 80.38 | 12-09 pre-open 07:00 ET | Ph1 obesity data | 75 |
-| AVAV | +33.84% | 104.64 → 140.05 | 12-08 after close 16:10 ET | FQ2 beat, guide up | 75 |
-| CHWY | +28.25% | 20.57 → 26.38 | 12-09 pre-open 07:05 ET | FQ3 beat, guide up | 75 |
-| DNTH | +20.96% | 81.09 → 98.09 | 12-09 pre-open 07:00 ET | Ph2 MMN data | 75 |
-| NAVN | +17.70% | 28.75 → 33.84 | 12-08 after close 16:05 ET | FQ3 beat, guide up | 60 |
-| VAC | +10.50% | 109.19 → 120.66 | 12-09 pre-open 07:30 ET | Guidance raised, 2027 targets | 60 |
-| SNPS | +8.94% | 419.81 → 457.33 | 12-08 after close 16:05 ET | FQ4 beat, FY27 guide | 60 |
-| NTRS | −6.49% | 169.27 → 158.29 | 12-09 conference 08:00 ET | Q4 revenue-growth outlook cut | 60 |
-| CNR | +10.01% | 70.70 → 77.78 | 12-09 morning (~08:20 ET, approx.) | UBS upgrade to Buy | 45 |
-| ORA | −9.67% | 90.61 → 81.85 | 12-08 after close 16:40 ET | ~$600M offering at $84.30 | 45 |
-| RIVN | −8.70% | 11.84 → 10.81 | 12-09 intraday 13:15 ET | Autonomy & AI Day | 45 |
-| NU | +8.49% | 12.01 → 13.03 | 12-08 after close 17:41 ET | $2.0B buyback, Investor Day | 45 |
-| ATEN | −6.49% | 40.22 → 37.61 | 12-09 pre-open 06:38 ET | $100M direct offering | 45 |
-| PRGO | −5.89% | 16.64 → 15.66 | 12-09 pre-open 08:30 ET | New CEO | 45 |
-| CMG | +6.95% | 38.15 → 40.80 | 12-09, by the open | Bernstein note, JPM PT raise | 30 |
+| BIRK | −23.05% | 32.50 → 25.01 | 12-10 pre-open (05:00 ET) | FY26 results, FY27 guide +5–6% cc | 60 |
+| CIEN | −11.61% | 264.25 → 233.57 | 12-10 pre-open (07:00 ET) | FQ4 with E&O charge; FY27 guide raised | 60 |
+| UEC | −15.83% | 6.00 → 5.05 | 12-10 pre-open (05:30 ET) | FQ1 operating update | 45 |
+| SYM | −10.17% | 35.59 → 31.97 | 12-09 after close (evening; exact time not found) | SoftBank-affiliate block, 8.5M sh at $33.45 | 45 |
 
 Prior ≥5% sessions inside the window:
-- MBX: 4 (11-25, 12-02, 12-03, 12-08).
-- DNTH: 2 (11-24, 12-02).
-- AVAV: 1 (12-08).
-- ORA: 1 (12-03).
-- ATEN: 1 (12-08).
+- BIRK: 1 (11-30).
+- CIEN: 4 (11-27, 11-30, 12-01, 12-04).
+- UEC: 2 (11-27, 12-04).
+- SYM: 1 (12-07).
 
-**Rejected or excluded.**
-- **MOD +22.70% (204.57 → 251.00): deal-pinned.** Samsung's $267.35 all-cash definitive agreement leaves a 6.51% spread. The 12-08 row passed MOD on the earlier 12-04 anchor; see Watchlist below.
-- **SMCI +6.85%:** its DOJ-statement event does not explain an up move (low significance).
-- **Continuations:** WLY, SAIL, BRC (12-08 pre-open prints), FRO (mechanical $2.38 ex-dividend) and MAAS. SAIL and WLY chain to the 12-08 row on the same anchor, so the 12-08 disposition stands.
-- **Held:** RVMD +5.24%, a held B name with no own catalyst.
-- **Theme-only, 91 names:** crypto (MARA, CIFR, RIOT, HUT, COIN, MSTR, GLXY, IREN, WULF), memory and AI hardware (MU, CBRS, FN, CLS, WDC, ARM, MRVL, ALAB), software and cyber (FROG, RBRK, NET, OKTA, GTLB, NTSK, ZM, DOCU), gold miners, airlines and others.
-- **Dropped on IBKR:** 18 names fell below 5%.
-- **Agreement:** both 15, ai_only 0, rule_only 110.
+CIEN, UEC and SYM also carried the day's AI-infrastructure and risk-off beta, which their convictions reflect. UEC's earlier B handoff (`thesis-UEC-B-20261105`, complete) is a different event, so this is not a duplicate.
 
-### 4. Sector-level moves (research-screen `32912187-56c8-4264-9338-076eb3967019`)
+**Rejected (18, all IBKR-measured).**
+- **COTY −16.82%, ANCHOR_UNRESOLVED.** A Goldman downgrade to Sell (PT $2.80), but no publication time was found. No watchlist action.
+- **Own event too small for the move:** CORT −7.05% (CFO change, 12-09 16:05 ET), PFG −8.71% (lawsuit headline on its 12-02 cyber outage), VKTX +15.57% (AbbVie takeover rumor only; no deal or price), XPEV +7.15%, CRH, BWXT, TGLS, KKR, SKYD, FRHC and SUNB (governance, dividend, buyback or insider items).
+- **Event in an earlier session:** BHF −11.85% (deal ended 12-07), MWH −6.41% (offering priced 12-08), CRWV −6.41% (financing priced 12-07).
+- **Theme, no own event:** CAT −7.77% (Barclays–Nscale link, a third-party catalyst), NIO +7.36%, CRBG −8.36%.
+- **IBKR overrides Nasdaq discovery:** BHF −11.85% vs −14.01%, CRWV −6.41% vs −7.20%.
+- **Cross-row chain hits:** CORT and VKTX chain to the 12-09 row. CORT's after-close anchor chains forward legitimately, VKTX has no anchor on either item, and no disposition changes.
+- **No signed deal target** appeared, so the deal-pinned rail did not fire.
+- **Theme only, 431 names:** AI hardware and semis (NBIS, APLD, CRDO, LRCX, AMD, INTC, ENTG, SNDK), AI power and construction (POWL, URI, WSC, FIX, EME, GEV), precious-metals miners (SBSW, HMY, AU, AEM, CDE, HL), life insurers and alternative managers (EQH, FG, JXN, LNC, APO, BX), crypto (MSTR, MARA, WULF, GLXY) and more. Five held names are coded HELD_POSITION.
+- **Agreement:** both 4, ai_only 0, rule_only 18.
 
-All 11 SPDR sector ETFs were measured on IBKR bars from the registry ids. The XLC 12-08 close of 111.77 matches the 12-08 row.
-- **XLB +1.27%** (51.13 → 51.78; conviction 45): gold +1.5%, a critical-minerals bid (MP, USAR, ALM) and the miners.
-- **XLI +1.09%** (166.77 → 168.58; 45): defense and aerospace sympathy with AVAV (KTOS, KRMN, FTAI, TDG), airlines (UAL, AAL, SKYW) and AI power names (STRL, MTZ, POWL).
-- **XLK +0.83%** (159.55 → 160.87; 60, a dispersion write-up): memory and AI hardware up, software and cyber down.
-- **The rest:** XLF −0.30, XLV −0.70, XLY −0.41, XLP −0.64, XLE +0.26, XLU 0.00, XLRE +0.30, XLC −0.38.
+### 4. Sector-level moves (research-screen `9ad46be3-acff-4ef5-ac23-023e30f9f349`)
 
-No sector moved 2% or more.
+All 11 SPDR sector ETFs were measured on IBKR bars from the registry ids. Every 12-09 close matched the 12-09 row.
+- **XLK −4.15%** (160.87 → 154.20; conviction 60): the Nscale pause and Nvidia's 10-Q hit AI hardware and semis. Broadcom held up on its raised AI outlook.
+- **XLB −3.92%** (51.78 → 49.75; 45): metals and the miners, chemicals, construction materials.
+- **XLI −3.63%** (168.58 → 162.46; 45): CAT, AI power and construction (POWL, URI, WSC, GEV), electrical equipment.
+- **XLF −2.72%** (56.20 → 54.67; 45): banks near bear-market territory, life insurers and alternative managers.
+- **Index beta (rejected):** XLV −2.27, XLY −2.01, XLE −1.64, XLC −1.63, XLP −1.62, XLU −1.92, XLRE −1.88.
+
+All 11 sectors fell at least 1.6%. Six moved 2% or more.
 
 ### 5. Notable commentary
 
-- **Micron.** One broker cut its PT to $1,000 from $1,500 and kept Outperform; sources name either RBC or Stifel. It sees FY27 DRAM contract prices +10–15% q/q and HBM +80–100%. Bernstein had downgraded the stock earlier (server DDR5 spot −20.6% m/m in November).
-- **JPMorgan:** the big five hyperscalers will spend $2.4T in capex across 2027–28 (+44% in 2027).
-- **Apollo's Slok:** "The Fed Is Fighting the Wrong Battle". Banks were split on a January hike before the meeting.
-- **Oil.** Goldman's December Brent forecast is $105, with a $140 2027 scenario. ANZ sees Brent above $100. Chevron's Wirth says Gulf attacks are "not sustainable".
+- **Fed path.** Morgan Stanley and Barclays raised their 2027 hike calls to at least two. Goldman Sachs AM (Rosner) says a January hike is "firmly on the table" and likely if the next CPI runs hot. TD Securities says the CPI slowdown changes little.
+- **Oil and Iran.** Bessent said Iran will lose "all oil income" by month-end. Crude fell anyway.
+- **Barclays on CAT** tied part of its backlog to Nscale, the day's single most market-moving note.
+- **JPMorgan** (12-07, carried into the window) says an unnamed AI cloud provider cut its 2027 capex. GEV was downgraded to Neutral on peaking power orders.
+- **Broadcom** raised its FY27 AI semiconductor revenue forecast to $125B from $115B (CNBC/Reuters, from the 12-09 call).
+- **Time** named Anthropic CEO Dario Amodei Person of the Year.
 
 ## ANALYSIS — RISK TO EXISTING POSITIONS
 
-**Mechanical exit-trigger sweep.** All 27 tranches (15 B, 12 D) were checked against the union of `state.current_positions` and live `get_account_positions`. Shares match on every ticker. No position is in IBKR without a book row, so there is no reconciliation lag. IBKR closes are dated 12-09.
-- **Convergence targets:** none hit. The nearest are ARQT 31.31 vs 32.00, IRTC 107.61 vs 111.00 and RVMD 185.34 vs 188.00.
-- **Time exits:** none due. The earliest is 2027-01-15.
+**Mechanical exit-trigger sweep.** All 27 tranches (15 B, 12 D) were checked against the union of `state.current_positions` and live `get_account_positions`.
+- Every ticker in IBKR has a book row, so there is no reconciliation lag. VOO is the park.
+- **No convergence target was hit.** Closest: IRTC 108.84 against 111, RVMD 181.04 against 188, AZO 3,162.05 against 3,237.06.
+- **No time exit is due.** The earliest is 2027-01-15.
+- Prices are IBKR regular-session 12-10 closes.
 
-**Kill-trigger sweep.** `perf.kill_flags` (as of 2026-12-09) has every flag FALSE: drawdown, runaway, m2m, evidence and interim warning.
-- B: current_drawdown −0.31%, excess vs SGOV +21.2%.
-- D: −9.57% from peak, excess −2.2%.
-- **B pairwise correlation:** `analytics.b_pairwise_correlation` returns NULL avg / overlap (n=15, no qualifying ≥40-day pairs), so it does not fire.
+**Kill-trigger sweep.** `perf.kill_flags` (as of 12-09) shows every flag FALSE for B and D.
+- Refreshed to today's marks, D's drawdown is roughly −11 to −12%, against a 50% kill. B's is about −3%. B's deployed unit value is about 1.23, far from the 2.0 runaway line.
+- The interim underperformance warning is FALSE for both strategies, so there is no alert and no heal.
+- The B pairwise-correlation view returns no qualifying pairs (NULL average), so there is no alert.
 
-**Thesis-invalidation check, per position.**
-- **NRIX (B) — YES, invalidation_1.** The criterion reads "…or Sanofi terminates additional Nurix-licensed programs."
-  - On 12-08 after the close, Nurix announced that Sanofi gave written notice terminating the STAT6 collaboration target. Global rights, including the clinical-stage NX-3911, revert within 90 days (Nurix IR release).
-  - The market read it as a positive reversion (+14.0% to 16.26). The release gives no link to the earlier nonclinical findings.
-  - The criterion was frozen at entry and is met as written. **EXIT TRIGGERED.** At about +5.8% over cost, the exit realizes a gain.
-- **ANDE (B) — fundamental criteria NO; the invalidation_5 review trigger stays in force.** It closed 42.94, under the raw $52 level (no dividend drift recorded). The close has been under $52 since 12-01, on ordinary volume. This is a standing review trigger, not a new exit.
-- **MCY (B) — NO.** It closed 79.07, above the $79 trigger but below the 81.78 low. The pre-window closes under $79 were on ordinary volume.
-- **SM (B) — NO.** The 12-07 $2B South Texas sale pays down debt and lifts the buyback to $1B. It is not dilutive. Watch the 2027 guide against the 435 MBoe/d base in invalidation_2.
-- **ROK, EXPE, UBER, GEV, GOOGL (before the window).** These had downgrades or initiations dated before the window. None matches a criterion.
-- **All other B names — NO.** ALB, ARQT (positive data), AZO, CYTK, DDOG, ECG, IRTC, MTRN and RVMD show no new criterion-relevant development.
-- **D book — NO.** No print fell in the window; every D criterion is quarterly or structural. The EU named AWS a DMA cloud gatekeeper (12-09) and Amazon will appeal; no AMZN criterion covers it.
-- **Dividend netting:** no price-level criterion is near a breach. EXPE, MTRN and ROK convergence levels drift by under 0.4% after netting.
+**Thesis-invalidation check (Developments × open positions).** Nothing in the window meets a criterion, apart from NRIX's already-met criterion 1.
+- **NRIX (B): invalidation_1 met, carried forward.** Sanofi terminated the STAT6 collaboration target (12-08 after close). The exit was flagged on 12-09, but D2 for 12-09 halted on the late D1. The position is still open (11.6904 sh), so it is flagged again. Close 15.80.
+- **ECG (B), criterion 3: NO.**
+  - Nscale is a neocloud developer, not a hyperscaler, and no hyperscaler or Nvidia announced a 2027 capex pull-back. Broadcom raised its AI forecast.
+  - The JPMorgan "unnamed AI cloud provider" capex cut is a watch item, not a named hyperscaler.
+  - Close 79.94, above the 70.44 review line.
+- **DDOG (B), criterion 2: NO.** The Nscale pause is a data-center developer's financing gap. It is not an AI-lab financing failure, and no AI-native customer usage cut was reported.
+- **MTRN (B): NO.** −8.73% with no Materion news. Semiconductor capex cuts and moratoria were not announced.
+- **ROK (B): NO.** −3.74%. No peer guidance cut (CAT's fall is backlog sentiment, not a guide), and the close of 384.37 is above $360.
+- **MCY (B): criterion 5 review line crossed.**
+  - It closed 76.48, below the $79 review line, on a −3.3% market-beta day with no Mercury news.
+  - That criterion is a review trigger, not a stop, so it is not an exit.
+  - It feeds any MCY review; the 10-year (about 4.92%) is far from the 5.5% criterion.
+- **ANDE (B): criterion 5 review line crossed.** It closed 41.90, below $52; the line has been crossed since mid-November. Same treatment as MCY: a review trigger, not an exit, with no deal or 45Z news.
+- **SM (B), criterion 2: watch.** The 12-07 $2B South Texas sale removes about 46 MBoe/d from 1Q27. The 2027 guide is not issued yet, so the criterion cannot be tested.
+- **ALB (B): NO.** The charge is still the 12-07 $2.3–2.6B estimate.
+- **AZO (B): NO.** It rose 2.65%. The LIFO-driven margin is a quality note, not a guidance cut.
+- **EXPE (B): NO.** The Gulf escalation is ongoing, but Brent is about 89.6, with no airspace closures or advisories reported in the window.
+- **ARQT, CYTK, IRTC, RVMD (B): no in-window news.**
+- **D book: no criterion touched.**
+  - TSM: November revenue NT$561.91B, +63.5% y/y (12-10, TSMC), reinforces criterion 1.
+  - AMZN: no Anthropic–AWS commitment change.
+  - GEV: orders criterion is quarterly; JPM and Redburn downgrades are pre-window.
+  - GOOGL: no structural remedy.
+  - ISRG: reported 2027 instrument price cuts touch recurring revenue per procedure, not a decoupling.
+  - RTX: new F135 awards.
+  - UBER: downgrades are pre-window.
+  - DIS: nothing in the window.
+- **Price-level dividend netting** (`state.price_level_criterion_drift`): no price-level criterion is in breach territory except MCY's and ANDE's review lines, which carry no dividend drift.
 
-**Watchlist candidacy.** MOD's 12-08 B handoff (anchor 12-04) is overtaken by the 12-08 definitive all-cash deal and is now deal-pinned. No other watchlist names changed.
+**Watchlist candidates.** No development changes an existing candidate's status. The 12-09 B handoffs are D2's to process; none is deal-pinned by anything in this window.
 
 ## ANALYSIS — OPPORTUNITY CHECK
 
-**B is ACTIVE.** Each of the 15 Layer-2 passes is an own-event ≥5% reaction that meets B's frozen entry criterion 1 on its reaction session, with no deal pin. Each needs full thesis construction in a separate session.
-- No duplicate four-part identity exists in queue or decision history. Earlier keys for AVAV, CHWY, CNR and RIVN carry different, older anchors.
-- Prior qualifying sessions are listed above. MBX's four other ≥5% sessions in the window make its 12-09 reaction the least clean.
-
-A, D and E are gated, so nothing was evaluated for them.
-
-**C (FOMC-only carve-out).** The FOMC resolved on 12-09, and the next meeting is 2027-01-26/27, outside a 45-day catalyst window from today. No C candidate.
+Reactive set: A, B, C, E. A and E are gated. C is limited to its FOMC-only carve-out, and no FOMC is in the window.
+- **B: four candidates (BIRK, CIEN, UEC, SYM).** Each clears B's frozen ≥5% close-to-close test on its reaction session (IBKR), has an identified own event with a release time, and was judged significant at Layer 2. Next step: full thesis construction in a separate session, per Strategy.md.
+- **Considered and not routed:**
+  - COTY: anchor unresolved.
+  - VKTX: rumor only.
+  - CAT: third-party catalyst.
+  - The 431 theme-only names. On a day like this, beta is not an event.
+- **Same-name exclusions:** none of the four is held in any strategy.
 
 ## ANALYSIS — ADD-CANDIDATE CHECK
 
-27 A/B/D tranches were evaluated and **0 were flagged** (decision log `e3d0fe5c-229f-43e5-925c-40a09bf614ad`).
-- **NRIX — declined at the hard gate.** invalidation_1 is met, so it routes to RISK as an exit.
-- **ARQT — not re-flagged.** It was flagged on 12-08, and nothing in this window is new.
-- **ANDE and MCY — no add.** Both sit at their price-level review triggers.
-- **SM — no add before the February guide.** The asset sale lowers its production base.
-- **D dips — no add.** GEV, GOOGL, TSM and UBER (−13% to −24% vs cost) predate the window and D reads DO-NOT-ACTIVATE.
-- **`invalidation_criteria_evaluable` is TRUE for all 27.** None is NULL, none carries the NOT_DISCRETELY_RECORDED marker, and none carries NOT_ASSESSED_BY_THIS_BACKFILL.
+**0 of 27 tranches flagged** (decision-log `add-candidate-review` `39ec03c0-3559-47e3-b6cd-1521dcf03128`). All 27 have an evaluable `invalidation_status`.
+- **NRIX: declined at the hard gate.** The exit is routed.
+- **MCY and ANDE: no add.** Both sit below their review lines.
+- **ARQT: not re-flagged.** It was flagged on 12-08, with nothing new since.
+- **DDOG, ECG and MTRN: declined.** The AI-financing scare bears on their thesis premise, so the dip is not cleanly against an intact thesis.
+- **EXPE and ROK: declined.** Their dips are market beta on a VIX regime break.
+- **D tranches: declined.** D reads DO-NOT-ACTIVATE. TSMC's November revenue is recorded as thesis-reinforcing context for TSM.
 
 ## ANALYSIS — REGIME CHECK
 
-**No router review recommended.**
-- **Measured triggers (left to D2 / D2a).** The FOMC hike confirms the standing hawkish `policy_stance`, so the axis is unchanged. VIX stays NORMAL (20.73), SPY_TREND is NEUTRAL, and breadth is 56.88 (HEALTHY, −0.40).
-- **Geopolitical producer: no qualifying shock event.** The 12-07/12-08 Hormuz mine and tanker strikes, the Umm Slal LNG carrier hit and the Houthi Saudi strikes continue a campaign inside the Gulf structure that has been open since 2026-09-09. `shock_overlay` is `latent`. Brent's two-session window (P 12-07 89.53, S1 12-08 90.84, S2 12-09 90.01) shows +0.48 over the window, nowhere near an elevation, so nothing qualifies even as PENDING.
-- **No qualifying resolution event.** No ceasefire, settlement, blockade lift or sanctions settlement is in force. The Senate funding-cutoff talks are not enacted, and Bessent says the campaign will intensify.
+- **Measured triggers (left to D2 / D2a).**
+  - VIX closed at about 26, up from 20.73: **VIX_REGIME into HIGH**, one of Strategy.md's measured scenario-1 triggers. D2 item 4 detects it from D2a's 12-10 `TECHNICAL_SIGNAL` row, so it is not computed here.
+  - SPY 703.50 is below both its SMA50 (~751) and SMA200 (~735). Whether `SPY_TREND` turns DOWN depends on the ordering of the two averages, which is D2a's mechanical call.
+  - Breadth fell to 50.89, still HEALTHY by 0.89.
+- **Geopolitical (this check's own producer role): no flag.**
+  - The 12-09 and 12-10 tanker and mine incidents and the Houthi strike on Riyadh continue inside the Gulf structure that has been open since 2026-09-09. `shock_overlay` reads `latent`.
+  - No new channel opened. The window does not move toward a qualifying-event price leg: Brent 89.70 → 89.59, well below the 101.96 midpoint.
+  - There is no qualifying resolution event either. No ceasefire, settlement, blockade lift or reopening is in force. France and China's call, the UK's mine-clearing offer and Trump's truce remarks are statements only.
+- **The AI-financing scare** is a market event, not one of the router's defined triggers. It is described above for D2's review context.
 
 ## EQUITY-BREADTH OBSERVATION
 
-- **Value of record:** **56.88** for session 2026-12-09, from Barchart `$S5TH` ("Quote Overview for Wed, Dec 9th, 2026", stamped 21:50 ET, after the close, so settled).
-  - Previous Close 57.28 equals the stored 12-08 value.
-  - It is not a vendor carry and not an exact repeat.
-  - The page's Open/High/Low block (59.08/59.08/54.89) is identical to the 12-08 page, so those fields look stale. The close and change fields are consistent.
-- **Sources:** ONE usable settled source. ChartRow is dated the same session: 283 of 496 eligible = 57.06%. With no ChartRow 12-08 count on record, the check spans 12-07 → 12-09: ChartRow −1.00 vs `$S5TH` −1.20, `chartrow_dod_gap=0.20`.
-- **Write:** one row to `events.regime_events` (`TECHNICAL_INPUT`/`EQUITY_BREADTH_PCT`, as_of 2026-12-09). It is a Wednesday run, so no MacroMicro re-probe.
-- **Note for D2a:** D2a's 12-09 STEP 1e carried 57.28 forward because D1 had halted. This row lands after that.
+**Written: 50.89 for 2026-12-10** (`events.regime_events`, `TECHNICAL_INPUT` / `EQUITY_BREADTH_PCT`).
+- **Source.** Barchart `$S5TH` read "50.89 −5.99 (−10.53%) 16:47 ET" and "Quote Overview for Thu, Dec 10th, 2026". That time is after the close, so the value is settled.
+- **Previous close.** 56.88, which equals the stored 12-09 value.
+- **Not a carry or an exact repeat.** Low equals Close (50.89) on a day that closed near its low. That is EODData's unsettled-bar tell, and the page time here is after the close.
+- **Single usable source.**
+- **ChartRow.** Its 200-day count still states Dec 9 (283 of 496, 57.06%), one session behind. It was re-read at the end of the run (see the run note). There is no ChartRow 12-08 count on record, so the lagged reading neither confirms nor refutes.
+- **No MacroMicro probe.** This is a Thursday run, and the probe runs only on Sunday.
 
 ## RECOMMENDED ACTIONS
 
-- **Exit (B) NRIX** — invalidation_1 met: Sanofi terminated the STAT6 collaboration target (Nurix release, 12-08 after the close). The criterion includes "Sanofi terminates additional Nurix-licensed programs".
-- **New entry (B) MBX** — Phase 1 obesity data, anchor 2026-12-09, +64.07%. Full thesis construction required in a separate session.
-- **New entry (B) AVAV** — FQ2 beat and raised guide, anchor 2026-12-08 (after close), +33.84%. Full thesis construction required.
-- **New entry (B) CHWY** — FQ3 beat and raised guide, anchor 2026-12-09, +28.25%. Full thesis construction required.
-- **New entry (B) DNTH** — Phase 2 MMN data, anchor 2026-12-09, +20.96%. Full thesis construction required.
-- **New entry (B) NAVN** — FQ3 beat and raised guide, anchor 2026-12-08 (after close), +17.70%. Full thesis construction required.
-- **New entry (B) VAC** — guidance raised plus 2027 targets, anchor 2026-12-09, +10.50%. Full thesis construction required.
-- **New entry (B) SNPS** — FQ4 beat and FY27 guide, anchor 2026-12-08 (after close), +8.94%. Full thesis construction required.
-- **New entry (B) NTRS** — Q4 revenue-growth outlook cut, anchor 2026-12-09, −6.49%. Full thesis construction required.
-- **New entry (B) CNR** — UBS upgrade, anchor 2026-12-09, +10.01%. Full thesis construction required.
-- **New entry (B) ORA** — ~$600M offering, anchor 2026-12-08 (after close), −9.67%. Full thesis construction required.
-- **New entry (B) RIVN** — Autonomy & AI Day, anchor 2026-12-09, −8.70%. Full thesis construction required.
-- **New entry (B) NU** — $2.0B buyback and Investor Day targets, anchor 2026-12-08 (after close), +8.49%. Full thesis construction required.
-- **New entry (B) ATEN** — $100M direct offering, anchor 2026-12-09, −6.49%. Full thesis construction required.
-- **New entry (B) PRGO** — new CEO, anchor 2026-12-09, −5.89%. Full thesis construction required.
-- **New entry (B) CMG** — Bernstein note and JPM PT raise, anchor 2026-12-09, +6.95%. Full thesis construction required.
-- **Watchlist: demote MOD (B)** — the 12-08 handoff (anchor 2026-12-04) is now pinned by Samsung's $267.35 all-cash definitive agreement (12-08). Do not build a B thesis on it.
+- **Exit (B) NRIX** — invalidation_1 met: Sanofi terminated the STAT6 collaboration target (Nurix release, 12-08 after the close). The criterion includes "Sanofi terminates additional Nurix-licensed programs". This is carried from the 12-09 scan because D2 for 12-09 halted and the position is still open.
+- **New entry (B) BIRK** — FY26 results and FY27 guide (+5–6% cc, Americas flat), anchor 2026-12-10 (pre-open), −23.05%. Full thesis construction required in a separate session.
+- **New entry (B) CIEN** — FQ4 with an E&O gross-margin charge while FY27 guide was raised and a $5B buyback added, anchor 2026-12-10 (pre-open), −11.61%. Full thesis construction required.
+- **New entry (B) UEC** — FQ1 FY27 operating update, anchor 2026-12-10 (pre-open), −15.83%. Full thesis construction required.
+- **New entry (B) SYM** — SoftBank-affiliate block sale of 8.5M shares at $33.45, anchor 2026-12-09 (after close), −10.17% on reaction session 12-10. Full thesis construction required.
 
 ```yaml d1_actions
 - action: exit
@@ -233,101 +246,29 @@ A, D and E are gated, so nothing was evaluated for them.
   strategy: B
   qualifying_event_date: n/a
   source_research_screen_id: n/a
-  detail: "B:NRIX:2026-11-15 invalidation_1 met: Sanofi terminated the STAT6 collaboration target (Nurix release 2026-12-08 after close); criterion text includes 'Sanofi terminates additional Nurix-licensed programs'"
+  detail: "B:NRIX:2026-11-15 invalidation_1 met: Sanofi terminated the STAT6 collaboration target (Nurix release 2026-12-08 after close); carried from the 12-09 D1 because D2 for 12-09 halted and the position is still open"
 - action: thesis
-  ticker: MBX
+  ticker: BIRK
+  strategy: B
+  qualifying_event_date: 2026-12-10
+  source_research_screen_id: 7564f9c9-d2de-41dd-beb1-f661996ffcc4
+  detail: "FY26 results and FY27 guide (+5-6% cc revenue, Americas flat), released 12-10 05:00 ET; -23.05% (32.50 -> 25.01); 1 prior >=5% session (11-30)"
+- action: thesis
+  ticker: CIEN
+  strategy: B
+  qualifying_event_date: 2026-12-10
+  source_research_screen_id: 7564f9c9-d2de-41dd-beb1-f661996ffcc4
+  detail: "FQ4 FY26 with E&O inventory charge, FY27 revenue guide raised to $8.60B and $5.0B buyback, released 12-10 07:00 ET; -11.61% (264.25 -> 233.57); 4 prior >=5% sessions"
+- action: thesis
+  ticker: UEC
+  strategy: B
+  qualifying_event_date: 2026-12-10
+  source_research_screen_id: 7564f9c9-d2de-41dd-beb1-f661996ffcc4
+  detail: "FQ1 FY27 operating update (80,399 lb, $30.91/lb cash cost), released 12-10 05:30 ET; -15.83% (6.00 -> 5.05); 2 prior >=5% sessions"
+- action: thesis
+  ticker: SYM
   strategy: B
   qualifying_event_date: 2026-12-09
-  source_research_screen_id: 6f1bc18e-0877-4355-a653-2149fddc28ae
-  detail: "Ph1 MBX 4291 once-monthly GLP-1/GIP data 07:00 ET; +64.07% (48.99 -> 80.38); 4 prior >=5% sessions in window; $400M offering after close"
-- action: thesis
-  ticker: AVAV
-  strategy: B
-  qualifying_event_date: 2026-12-08
-  source_research_screen_id: 6f1bc18e-0877-4355-a653-2149fddc28ae
-  detail: "FQ2 FY27 beat and FY27 guide raise, released 12-08 16:10 ET; reaction 12-09 +33.84% (104.64 -> 140.05)"
-- action: thesis
-  ticker: CHWY
-  strategy: B
-  qualifying_event_date: 2026-12-09
-  source_research_screen_id: 6f1bc18e-0877-4355-a653-2149fddc28ae
-  detail: "FQ3 FY26 beat, FY guide raised, +$1.25B buyback, 07:05 ET; +28.25% (20.57 -> 26.38)"
-- action: thesis
-  ticker: DNTH
-  strategy: B
-  qualifying_event_date: 2026-12-09
-  source_research_screen_id: 6f1bc18e-0877-4355-a653-2149fddc28ae
-  detail: "Positive Ph2 MoMeNtum claseprubart MMN data 07:00 ET; +20.96% (81.09 -> 98.09); $300M offering after close"
-- action: thesis
-  ticker: NAVN
-  strategy: B
-  qualifying_event_date: 2026-12-08
-  source_research_screen_id: 6f1bc18e-0877-4355-a653-2149fddc28ae
-  detail: "FQ3 FY27 beat, first GAAP op profit, FY27 guide raised, 12-08 16:05 ET; reaction 12-09 +17.70% (28.75 -> 33.84)"
-- action: thesis
-  ticker: VAC
-  strategy: B
-  qualifying_event_date: 2026-12-09
-  source_research_screen_id: 6f1bc18e-0877-4355-a653-2149fddc28ae
-  detail: "FY26 guide raised, 2027 guide and 2029 targets above consensus, 07:30 ET; +10.50% (109.19 -> 120.66)"
-- action: thesis
-  ticker: SNPS
-  strategy: B
-  qualifying_event_date: 2026-12-08
-  source_research_screen_id: 6f1bc18e-0877-4355-a653-2149fddc28ae
-  detail: "FQ4 FY26 beat, ~$14B backlog, FY27 guide above consensus, 12-08 16:05 ET; reaction 12-09 +8.94% (419.81 -> 457.33)"
-- action: thesis
-  ticker: NTRS
-  strategy: B
-  qualifying_event_date: 2026-12-09
-  source_research_screen_id: 6f1bc18e-0877-4355-a653-2149fddc28ae
-  detail: "CFO cut Q4 revenue-growth outlook to 5-6% at the Goldman conference 08:00 ET; -6.49% (169.27 -> 158.29)"
-- action: thesis
-  ticker: CNR
-  strategy: B
-  qualifying_event_date: 2026-12-09
-  source_research_screen_id: 6f1bc18e-0877-4355-a653-2149fddc28ae
-  detail: "UBS upgrade to Buy, PT $102, 12-09 morning (time approximate); +10.01% (70.70 -> 77.78)"
-- action: thesis
-  ticker: ORA
-  strategy: B
-  qualifying_event_date: 2026-12-08
-  source_research_screen_id: 6f1bc18e-0877-4355-a653-2149fddc28ae
-  detail: "Upsized ~$600M common offering priced at $84.30, launched 12-08 16:40 ET; reaction 12-09 -9.67% (90.61 -> 81.85)"
-- action: thesis
-  ticker: RIVN
-  strategy: B
-  qualifying_event_date: 2026-12-09
-  source_research_screen_id: 6f1bc18e-0877-4355-a653-2149fddc28ae
-  detail: "Autonomy & AI Day 13:15 ET (intraday); -8.70% (11.84 -> 10.81)"
-- action: thesis
-  ticker: NU
-  strategy: B
-  qualifying_event_date: 2026-12-08
-  source_research_screen_id: 6f1bc18e-0877-4355-a653-2149fddc28ae
-  detail: "$2.0B buyback and Investor Day 2031 targets, 12-08 17:41 ET; reaction 12-09 +8.49% (12.01 -> 13.03)"
-- action: thesis
-  ticker: ATEN
-  strategy: B
-  qualifying_event_date: 2026-12-09
-  source_research_screen_id: 6f1bc18e-0877-4355-a653-2149fddc28ae
-  detail: "$100M registered direct offering at $35.00, 06:38 ET, second raise in a week; -6.49% (40.22 -> 37.61)"
-- action: thesis
-  ticker: PRGO
-  strategy: B
-  qualifying_event_date: 2026-12-09
-  source_research_screen_id: 6f1bc18e-0877-4355-a653-2149fddc28ae
-  detail: "Albert A. Manzone named President and CEO, 08:30 ET; -5.89% (16.64 -> 15.66)"
-- action: thesis
-  ticker: CMG
-  strategy: B
-  qualifying_event_date: 2026-12-09
-  source_research_screen_id: 6f1bc18e-0877-4355-a653-2149fddc28ae
-  detail: "Bernstein post-visit traffic note and JPMorgan PT raise to $42, by the open; +6.95% (38.15 -> 40.80); conviction 30"
-- action: watchlist
-  ticker: MOD
-  strategy: B
-  qualifying_event_date: n/a
-  source_research_screen_id: n/a
-  detail: "Demote the 12-08 MOD B handoff (anchor 2026-12-04): Samsung signed a definitive all-cash deal at $267.35 (12-08 17:56 ET), so MOD is deal-pinned"
+  source_research_screen_id: 7564f9c9-d2de-41dd-beb1-f661996ffcc4
+  detail: "SoftBank-affiliate block of 8.5M shares at $33.45 priced after the 12-09 close; reaction 12-10 -10.17% (35.59 -> 31.97); 1 prior >=5% session (12-07)"
 ```
