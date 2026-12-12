@@ -120,6 +120,9 @@ included that family get a new assessment.
 
 ## Decision: routine models (owner, 2026-11-14)
 
+**Partly superseded 2026-12-12:** OPS1 and W4 moved to Sonnet 5.5 after a
+replay test (see "Routine replay test (2026-12-12)"); the rest stand.
+
 Every trading routine stays on Opus 5.5 (`claude-opus-5-5`) with Sonnet 5.5
 subagents. Earlier the same day the owner allowed per-routine models; after a
 judgment review of each routine (no tests run) the owner chose to keep the
@@ -142,6 +145,50 @@ instruction text stay as they are.
   mechanical) and W4, W5 (weekly). The ones to keep on Opus regardless are
   D1, D2, D2a, AR_att, AR_orc, SL2, SL3 and OPS2.
 
+## Routine replay test (2026-12-12)
+
+The owner reopened the 2026-11-14 decision on 2026-12-12 (quota pressure, a
+re-test trigger) and asked for the test to be run in an interactive session.
+It tested the four routines the judgment notes named as mechanical, except
+SL5, which now runs inside SL2's session (RUNBOOK §58) and cannot switch on
+its own.
+
+**Method.** Each arm was a fresh subagent that ran the routine's own plan
+section against live data as a dry run: BigQuery read-only
+(`execute_sql_readonly` only), IBKR/Gmail/Calendar/FMP reads only, no git,
+no file edits, no trigger calls, no subagents of its own. Every CALL,
+INSERT, alert, file edit and commit was returned as a would-be write. Per
+routine: two Opus 5.5 arms (the reference and the noise floor) and one
+Sonnet 5.5 arm; a passing Sonnet arm got a second Sonnet run as the
+confirmation (policy step 3). The comparison unit was the set of would-be
+writes and findings, judged by the orchestrating session (not blind: a
+limitation). Inputs were the latest real state on a Saturday, with the day
+gate ignored; W4 and W5 also ignored the "already handed off this week"
+guard so they would evaluate a real week's inputs.
+
+| Routine | Opus vs Opus (noise) | Sonnet result | Decision |
+|---|---|---|---|
+| OPS1 | identical: 145 inventory rows, no drift, 1 FMP row, same decision to leave the open D1 IBKR alert alone | identical on both Sonnet runs | **Switch to Sonnet** |
+| W4 | same dispositions (A/B/C router-gated, MCY deferral deduped, no new queue rows); differed only on context notes | same dispositions on both Sonnet runs, including DDOG overlap and expired B windows | **Switch to Sonnet** |
+| OPS0 | both caught the open critical `missed_run` (OPS0/OPS2 never fired 2026-12-10) and completed STEP 4(f) for every run | missed that alert, reported "no misses", and skipped the per-run STEP 4(f) check | **Stay on Opus** |
+| W5 | disagreed on several judgment calls (wash-sale raise, fixing 0844c6f0 now), so the noise floor is wide | still missed three items both Opus arms got: SL3 arsenal-heartbeat gap (reported present), alert 96e2b0ae already fixed (left open), IBKR reference prices for 15 shadow rows (skipped) | **Stay on Opus** |
+
+**Not covered.** Haiku was not tested, though policy step 1 orders it first;
+the owner's standing rule is Sonnet for delegated work, and OPS0/W5 failing
+on Sonnet makes Haiku unlikely there. The judge was not blind. One input
+day per routine. So OPS1 and W4 are Partial, not Proven.
+
+**Where it is wired.** `ops/cadence.yaml` `routine_model_overrides`
+(`routine_model` stays the fleet model of record), the backup's per-routine
+`overrides.model` (checked by `scripts/routine_backup.py` check (8)), and Q4
+step E clause (d), which compares each live trigger with its expected
+model. Revert a routine by deleting its `routine_model_overrides` line and
+its backup override, then switching the live trigger back.
+
+**Watch.** OPS1's first Sonnet fires: probe results, inventory row count and
+drift calls should match the Opus history. W4's first Sunday: compare its
+`action-conversion` decision row with W1-W3's outputs.
+
 ## AI call inventory and status
 
 Status legend:
@@ -155,7 +202,7 @@ Status legend:
   with no comparison against a stronger setting.
 
 Today NO call is Proven. Every row below is "Needs test" unless stated
-otherwise.
+otherwise. Four routine rows are Partial (2026-12-12 replay test above).
 
 ### Table A: BigQuery calls
 
@@ -185,8 +232,10 @@ Notes on Table A:
 
 ### Table B: Remote routines (claude.ai)
 
-All 33 trading routines currently run on `claude-opus-5-5` with Sonnet 5.5
-subagents. All are "Needs test".
+31 trading routines run on `claude-opus-5-5` and OPS1 and W4 run on
+`claude-sonnet-5-5` (since 2026-12-12), all with Sonnet 5.5 subagents. See
+"Routine replay test (2026-12-12)" for the four tested rows; the rest are
+"Needs test".
 
 | Routine | Cron (UTC) | Main model | Subagents | Status |
 |---|---|---|---|---|
@@ -206,8 +255,8 @@ subagents. All are "Needs test".
 | M3 | `0 14 1 * *` | claude-opus-5-5 | Sonnet 5.5 | Needs test |
 | M4 | `0 15 1 * *` | claude-opus-5-5 | Sonnet 5.5 | Needs test |
 | M5 | `0 16 1 * *` | claude-opus-5-5 | Sonnet 5.5 | Needs test |
-| OPS0 | `30 4 * * 1-5` | claude-opus-5-5 | Sonnet 5.5 | Needs test |
-| OPS1 | `30 12 * * 0-4` | claude-opus-5-5 | Sonnet 5.5 | Needs test |
+| OPS0 | `30 4 * * 1-5` | claude-opus-5-5 | Sonnet 5.5 | Partial: Sonnet failed 2026-12-12, stays Opus |
+| OPS1 | `30 12 * * 0-4` | claude-sonnet-5-5 (since 2026-12-12) | Sonnet 5.5 | Partial: Sonnet passed 2026-12-12, Haiku untested |
 | OPS2 | `15 4 * * 1-5` | claude-opus-5-5 | Sonnet 5.5 | Needs test |
 | Q1 | `0 17 2 1,4,7,10 *` | claude-opus-5-5 | Sonnet 5.5 | Needs test |
 | Q2 | `0 18 2 1,4,7,10 *` | claude-opus-5-5 | Sonnet 5.5 | Needs test |
@@ -221,8 +270,8 @@ subagents. All are "Needs test".
 | W1 | `30 7 * * 0` | claude-opus-5-5 | Sonnet 5.5 | Needs test |
 | W2 | `0 8 * * 0` | claude-opus-5-5 | Sonnet 5.5 | Needs test |
 | W3 | `0 9 * * 0` | claude-opus-5-5 | Sonnet 5.5 | Needs test |
-| W4 | `30 9 * * 0` | claude-opus-5-5 | Sonnet 5.5 | Needs test |
-| W5 | `0 5 * * 1` | claude-opus-5-5 | Sonnet 5.5 | Needs test |
+| W4 | `30 9 * * 0` | claude-sonnet-5-5 (since 2026-12-12) | Sonnet 5.5 | Partial: Sonnet passed 2026-12-12, Haiku untested |
+| W5 | `0 5 * * 1` | claude-opus-5-5 | Sonnet 5.5 | Partial: Sonnet failed 2026-12-12, stays Opus |
 
 Notes on Table B:
 

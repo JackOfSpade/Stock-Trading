@@ -101,7 +101,7 @@ TEST_PROFILES = {
 _UNSET = object()
 
 
-def _wire(tmp_path, monkeypatch, *, backup_doc=_UNSET, routine_model=_UNSET):
+def _wire(tmp_path, monkeypatch, *, backup_doc=_UNSET, routine_model=_UNSET, model_overrides_yaml=""):
     """Point every rb path constant at tmp_path fixtures. cadence.yaml/triggers.json/trigger_ids.json
     describe two routines (D1 -- normal, carries ADDENDUM; OPS2 -- the documented no-addendum
     exception). backup_doc controls the starting ops/routine_backup.json: omitted (_UNSET) writes a
@@ -115,6 +115,7 @@ def _wire(tmp_path, monkeypatch, *, backup_doc=_UNSET, routine_model=_UNSET):
     cadence = tmp_path / "cadence.yaml"
     cadence.write_text(
         (f"routine_model: {routine_model}\n" if routine_model is not None else "") +
+        model_overrides_yaml +
         "routines:\n"
         "  - id: D1\n"
         "    monitor_class: daily_trading\n"
@@ -2060,6 +2061,51 @@ def test_check_fails_when_a_fleet_override_model_differs_from_routine_model(tmp_
     assert ("D1: model of record: " in out and f"overrides.model='{_MOR_STALE}' != "
             f"ops/cadence.yaml routine_model='{_MOR_LIVE}'" in out)
     assert "OPS2: model of record" not in out  # only the pinned routine is named
+
+
+_SONNET = "claude-sonnet-5-5"  # model-id-exempt (test fixture)
+_EXC_YAML = f"routine_model_overrides:\n  D1: {_SONNET}\n"
+
+
+def test_check_allows_a_listed_per_routine_model_exception(tmp_path, monkeypatch, capsys):
+    """2026-12-12: a routine listed in cadence.yaml routine_model_overrides may (must) carry that model."""
+    _mor_defaults(monkeypatch, _MOR_LIVE)
+    doc = _mor_doc(_MOR_LIVE)
+    doc["routines"]["D1"]["overrides"] = {"model": _SONNET}
+    _wire(tmp_path, monkeypatch, backup_doc=doc, routine_model=_MOR_LIVE, model_overrides_yaml=_EXC_YAML)
+    assert rb.check() == 0
+    assert "ROUTINE BACKUP CHECK: OK" in capsys.readouterr().out
+
+
+def test_check_fails_when_a_listed_exception_is_missing_from_the_backup(tmp_path, monkeypatch, capsys):
+    _mor_defaults(monkeypatch, _MOR_LIVE)
+    _wire(tmp_path, monkeypatch, backup_doc=_mor_doc(_MOR_LIVE), routine_model=_MOR_LIVE,
+          model_overrides_yaml=_EXC_YAML)
+    assert rb.check() == 1
+    out = capsys.readouterr().out
+    assert (f"D1: model of record: " in out and f"model='{_MOR_LIVE}' != ops/cadence.yaml "
+            f"routine_model_overrides[D1]='{_SONNET}'" in out)
+    assert "OPS2: model of record" not in out
+
+
+def test_check_fails_when_an_unlisted_routine_is_pinned_to_the_exception_model(tmp_path, monkeypatch, capsys):
+    _mor_defaults(monkeypatch, _MOR_LIVE)
+    doc = _mor_doc(_MOR_LIVE)
+    doc["routines"]["D1"]["overrides"] = {"model": _SONNET}
+    doc["routines"]["OPS2"]["overrides"] = {"model": _SONNET}
+    _wire(tmp_path, monkeypatch, backup_doc=doc, routine_model=_MOR_LIVE, model_overrides_yaml=_EXC_YAML)
+    assert rb.check() == 1
+    out = capsys.readouterr().out
+    assert f"OPS2: model of record: " in out and "routine_model_overrides only with a recorded" in out
+    assert "D1: model of record" not in out
+
+
+def test_check_fails_when_an_exception_names_an_unknown_routine(tmp_path, monkeypatch, capsys):
+    _mor_defaults(monkeypatch, _MOR_LIVE)
+    _wire(tmp_path, monkeypatch, backup_doc=_mor_doc(_MOR_LIVE), routine_model=_MOR_LIVE,
+          model_overrides_yaml=f"routine_model_overrides:\n  ZZ9: {_SONNET}\n")
+    assert rb.check() == 1
+    assert "ZZ9: model of record: ops/cadence.yaml routine_model_overrides names a routine" in capsys.readouterr().out
 
 
 def test_check_model_of_record_ignores_the_personal_profile_model(tmp_path, monkeypatch, capsys):

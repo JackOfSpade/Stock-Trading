@@ -82,6 +82,16 @@ timezone: America/Denver
 # The prior value, claude-opus-5 (model-id-exempt — historical), had been the record since 2026-07-26.
 routine_model: claude-opus-5-5
 
+# Per-routine model exceptions (owner directive 2026-12-12, ops/AI_MODEL_SELECTION.md "Routine replay
+# test 2026-12-12"). routine_model above stays the fleet model of record (A1/Q3, check N, Tier M); a
+# routine listed here runs on the named model instead, only because a read-only A/B replay showed it
+# within noise of Opus. Q4 step E clause (d) / OPS0 STEP 3 compare each live trigger against its entry
+# here when present, else routine_model. scripts/routine_backup.py check (8) requires the backup's
+# overrides.model to equal it. Add a routine ONLY with a recorded replay result; remove it to revert.
+routine_model_overrides:
+  OPS1: claude-sonnet-5-5  # model-id-exempt (per-routine exception, replay-tested 2026-12-12)
+  W4: claude-sonnet-5-5  # model-id-exempt (per-routine exception, replay-tested 2026-12-12)
+
 # Cadence-watch deadline guard (added 2026-06-25, RUNBOOK §1 step 3). state.cadence_watch.needs_attention
 # only alarms a missed DAILY routine (D1/D2/D3) AFTER this America/Denver wall-clock time — past the
 # routines' real after-close completion (D2 ~17:47, D3 ~18:36) yet before the 05:15 UTC / 23:15 MT
