@@ -4448,3 +4448,17 @@ A routine never edits a refused call. It stops after its bounded retries and rai
 The digest is the proof. A wrong repair is refused and writes nothing, so a guess costs one query. A `written` outcome with the original `expected` digest means the row is byte-exact, and its tag `sha256:<digest>` records that. Row `0b27dc01` (2026-11-01) landed this way. Its `event_ts` is the repair time. Most consumers key on `entry_date`, but `event_ts` is a tie-break in places such as `state.shock_transmission_status`, so check for same-date siblings before repairing.
 
 **Split calls.** The steps above cover an unsplit `call.sql`. In a split call, `fields` and possibly `body_md` are NULL in `call.sql`, and the filter also matches `sp_stage_decision_part`'s refusals. Repair a refused part's `in_payload` the same way, recompute its digest with `TO_HEX(SHA256(payload))`, and re-`CALL ops.sp_stage_decision_part` with the job's other arguments. Then re-issue the stored `call.sql` text; `ops.sp_log_decision_staged` assembles the parts and applies the same whole-call digest.
+
+## 58. SL5 and SL3 run inside SL2's session — quota consolidation *(owner directive 2026-12-12)*
+
+**What changed.** SL2 (19:05 MT Sun-Thu) now hosts SL5 and then SL3 inline after its own terminal run-logging call, under OPS2 STEP 2 items 3, 5 and 7 (`Claude_Task_Plan.md`, SL2 HOSTED ROUTINES). The SL3 and SL5 triggers are disabled; their run-log rows are still written under their own ids, so `ops/cadence.yaml` keeps their `monitor_class`, `catchup_safe` and `depends_on`.
+
+**Why.** Every fire pays a fixed context cost before it can decide it has nothing to do, and the fleet shares its weekly quota with the owner's own Claude Code use. Over the last 60 days SL5 was quiet on 32 of 32 fires and SL3 on 31 of 31 (zero incubating members). RemoteTrigger is not callable headless (§15b), so the only way to run a routine without its own trigger is inline in another routine's session.
+
+**Why not more.** AR_att, AR_orc and SL2 were not merged. The attacker is blinded and the orchestrator must judge independently, and SL2 must stay independent of the AR reviewers.
+
+**Cost of a missed SL2 fire.** SL2, SL5 and SL3 all miss. OPS2 catches SL3 up inline at 22:15 MT (catchup_safe true). SL5 is catchup_safe false and waits a day for the next SL2 fire, as a missed SL5 fire did before.
+
+**Keep the backup disabled.** OPS0 STEP 3 audits the live triggers against `ops/routine_backup.json`, so `routines.SL3.enabled` and `routines.SL5.enabled` must stay `false` there (and `expected_trigger.enabled: false` in `ops/cadence.yaml`). Re-enabling a live trigger means flipping all three together; otherwise the audit flags drift or the routine runs twice.
+
+**Manual re-run.** Run SL5 or SL3 from an interactive session, reading its own section of the plan; their disabled triggers are not the path. Log under the routine's own id and today's date, and respect its own guards.
