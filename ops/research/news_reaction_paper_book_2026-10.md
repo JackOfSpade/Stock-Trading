@@ -179,3 +179,11 @@ The stop: D1 stops the book when gated long calls have realized on at least 20 c
 It uses call-dates rather than calls because the calls on one date share one market move. At the 2026-11-02 fire, 189 realized calls fell on 7 call-dates, with a mean excess of -0.19% per date (sd 0.73%).
 
 Nothing in section 1 changes. The readiness rule, gate, cost, horizon and universe stand, so this does not re-open the book. The stop can only end the book. It can never produce a ready flag. A mean above zero at 20 call-dates is not a pass, and unless the lead is `CLOSED` the book keeps running under the original readiness rule.
+
+## 9. Cost stop (added 2026-12-12, owner directive, interactive session)
+
+The excess stop of section 8 has not tripped, because it tests excess versus SPY, which is +0.12% clustered over 23 call-dates. Measured live on 2026-12-12 from `state.news_reaction_paper_book_readiness`: `n_realized` 588 gated long calls (readiness needs 30), `net_mu` -0.52% per call, hit rate 47%, never ready.
+
+The rule: D1 also stops the book when `n_realized >= 300` (ten times the pre-registered `n_min` of 30) and `net_mu <= 0`, both read from `state.news_reaction_paper_book_readiness`. An open `PENDING_QUALIFICATION` item defers it exactly as it defers the section 8 stop.
+
+Like section 8 it can only end the book and can never produce a ready flag. It changes no section 1 constant, so it does not re-open the book. The book's 1-trading-day open-to-open horizon means five Sonnet readers per headline on every D1 fire, which makes it the fleet's most expensive daily step.

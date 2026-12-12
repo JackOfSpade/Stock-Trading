@@ -583,7 +583,10 @@ routines:
       recurrence: custom_cron
       cron_utc: "0 2 * * 1,2,3,4,5"
       time_local: "20:00"
-      enabled: true
+      # Owner directive 2026-12-12: own trigger disabled; hosted inline by SL2's session
+      # (Claude_Task_Plan.md SL2 HOSTED ROUTINES). run_log rows are still written under SL3's own
+      # id, so monitor_class/catchup_safe/depends_on are unchanged.
+      enabled: false
     notes: >
       SISA strategy-arsenal lifecycle (ops/RUNBOOK.md §39; ops/autonomy_levels.yaml loop strategy_arsenal).
       Daily forward-test monitor for SHADOW/PAPER strategies: updates analytics.strategy_incubation_perf,
@@ -721,7 +724,10 @@ routines:
       recurrence: custom_cron
       cron_utc: "25 1 * * 1,2,3,4,5"
       time_local: "19:25"
-      enabled: true
+      # Owner directive 2026-12-12: own trigger disabled; hosted inline by SL2's session
+      # (Claude_Task_Plan.md SL2 HOSTED ROUTINES). run_log rows are still written under SL5's own
+      # id, so monitor_class/catchup_safe/depends_on are unchanged.
+      enabled: false
     notes: >
       SISA arsenal loop (ops/RUNBOOK.md §39). The D2a self-executing transition + fanout engine and the ONLY
       writer of roster MEMBERSHIP: SHADOW register (roster.yaml entry + lifecycle row, spec-locks the
