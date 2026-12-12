@@ -1290,14 +1290,30 @@ def _model_of_record_errors(rel, cadence_doc, backup_profiles, routines):
         errs.append(f"model of record: scripts/routine_backup.py DEFAULT_PROFILES['fleet']['model']="
                     f"{default_have!r} != ops/cadence.yaml routine_model={model!r} (the profile a "
                     f"fresh backup is seeded with)")
+    exceptions = cadence_doc.get("routine_model_overrides") or {}
+    if not isinstance(exceptions, dict):
+        errs.append(f"model of record: ops/cadence.yaml routine_model_overrides must be a mapping of "
+                    f"routine id -> model, got {type(exceptions).__name__}")
+        exceptions = {}
+    for rid in sorted(set(exceptions) - set(routines)):
+        errs.append(f"{rid}: model of record: ops/cadence.yaml routine_model_overrides names a routine "
+                    f"that is not in {rel}")
     for rid, entry in sorted(routines.items()):
         if entry.get("profile") != "fleet":
             continue
         ov = entry.get("overrides")
-        if isinstance(ov, dict) and "model" in ov and ov["model"] != model:
-            errs.append(f"{rid}: model of record: {rel} overrides.model={ov['model']!r} != "
-                        f"ops/cadence.yaml routine_model={model!r} (a fleet routine pinned off the "
-                        f"fleet model)")
+        have_model = ov.get("model") if isinstance(ov, dict) and "model" in ov else model
+        want = exceptions.get(rid, model)
+        if have_model != want:
+            if rid in exceptions:
+                errs.append(f"{rid}: model of record: {rel} model={have_model!r} != ops/cadence.yaml "
+                            f"routine_model_overrides[{rid}]={want!r} (a per-routine exception the "
+                            f"backup does not reflect)")
+            else:
+                errs.append(f"{rid}: model of record: {rel} overrides.model={have_model!r} != "
+                            f"ops/cadence.yaml routine_model={model!r} (a fleet routine pinned off the "
+                            f"fleet model; list it in routine_model_overrides only with a recorded "
+                            f"replay result)")
     if errs:
         errs.append("model of record -- WHICH SIDE TO FIX: the backup is an ingested snapshot of LIVE "
                     "truth, so a mismatch means EITHER the live fleet model changed and ops/cadence.yaml "
