@@ -4462,3 +4462,21 @@ The digest is the proof. A wrong repair is refused and writes nothing, so a gues
 **Keep the backup disabled.** OPS0 STEP 3 audits the live triggers against `ops/routine_backup.json`, so `routines.SL3.enabled` and `routines.SL5.enabled` must stay `false` there (and `expected_trigger.enabled: false` in `ops/cadence.yaml`). Re-enabling a live trigger means flipping all three together; otherwise the audit flags drift or the routine runs twice.
 
 **Manual re-run.** Run SL5 or SL3 from an interactive session, reading its own section of the plan; their disabled triggers are not the path. Log under the routine's own id and today's date, and respect its own guards.
+
+## 59. AR_att and AR_orc end quiet fires after one CALL — the queue gate *(owner directive 2026-12-12)*
+
+**What.** The AR_att and AR_orc trigger instructions carry a QUEUE GATE paragraph (`ops/cadence.yaml` `instruction_note`, generated into `ops/triggers.json`). Before reading any file, the session calls `ops.sp_queue_gate('<ID>', <session_id>, <branch>, <instruction>)` (`bigquery/282_queue_gate.sql`). The procedure evaluates the routine's own QUIET-RUN FAST PATH conjuncts in SQL. On `SKIP` it writes the fire's paired `sp_routine_start` / `sp_routine_end` rows (`completed`, rows 0, note beginning `QUEUE-GATE SKIP`) and the session ends. On `RUN`, or on any error, it writes nothing and the session runs the routine in full, as before.
+
+**Why.** Both routines fire every Sun–Thu, and most fires are quiet (60 days to 2026-12-12: AR_att 23 of 33, AR_orc 22 of 32). A quiet fire still loaded its plan slice (262 KB and 349 KB) before its fast path could tell it was quiet. The gate removes that read on quiet days.
+
+**What still holds on a skipped fire.** Every queue_driven monitor sees a completed run with a paired start and a real note (`queue_driven_missed_fire`, `queue_driven_silent`, `stalled_runs`, `run_log_unpaired_terminal`, `run_log_note_missing`). The start row carries the verbatim instruction, so `state.instruction_drift` keeps its daily sample. AR_orc's `sp_assert_deps` reads AR_att's gate row like any other completed row. The gate also calls `sp_auto_resolve_alerts`. Not done on a skipped fire: AR_orc's Calendar probe (OPS1 probes every connector each Sun–Thu morning) and the CATCH-UP EVIDENCE WINDOW read (no CATCHUP token is owed by an on-schedule, catchup_safe=false routine).
+
+**Safety rails.** `RUN` whenever: any conjunct finds work; AR_orc's dependency (AR_att completed today) is not yet met, so the full path's DEPENDENCY GATE behaves exactly as before; the routine has had no full (non-gate) completed run in six Denver days (the weekly backstop); or the procedure errors (fail-open).
+
+**The one real risk: drift.** The gate re-implements the fast-path conjuncts. If a later plan edit adds a lane or a heal to either fast path without changing `ops.sp_queue_gate`, the gate skips that work until the weekly backstop runs. Both plan sections carry a LOCKSTEP paragraph saying so. Change the procedure through a new `bigquery/NNN` file that carries it forward.
+
+**SL2 is not gated, deliberately.** SL2's session also hosts SL3 (§58), and SL3 must run every day: it writes the `arsenal-heartbeat` W5 checks and a judgment-bearing re-resolve row, and as a `daily_sun_thu` routine its absence raises a `missed_run` CRITICAL. Gating only SL2's own short section would save little.
+
+**Turn it off.** Remove the `instruction_note` from the routine in `ops/cadence.yaml`, regenerate `ops/triggers.json` (`python scripts/print_routines.py --write`), update `ops/routine_backup.json` and the live trigger text (declare intent first). Or, with no repo change, `CREATE OR REPLACE` the procedure so it always returns `RUN`; the triggers then behave exactly as before, at the cost of one extra CALL.
+
+**Check it is working.** `SELECT routine, run_date, SUBSTR(note, 1, 90) FROM ops.run_log WHERE STARTS_WITH(note, 'QUEUE-GATE SKIP') ORDER BY log_ts DESC`.

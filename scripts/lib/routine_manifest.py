@@ -119,7 +119,8 @@ def build_triggers_manifest(headings, cad):
     with a note is OPS2 -- its live trigger deliberately omits the standing Sonnet-delegation addendum
     (ops/cadence.yaml's OPS2 block), and since claude.ai's routine-review UI cannot see this repo's
     comments, the justification is now carried INLINE in the instruction itself so a manual review does
-    not keep re-flagging the omission as a defect."""
+    not keep re-flagging the omission as a defect. Since 2026-12-12 AR_att and AR_orc carry one too: the
+    QUEUE GATE paragraph that runs ops.sp_queue_gate before the plan is read (bigquery/282, RUNBOOK §59)."""
     manifest = {}
     for h in headings:
         rid = heading_to_id(h)

@@ -12,11 +12,11 @@
     "monitor_class": "annual_ftd"
   },
   "AR_att": {
-    "instruction": "Read Claude_Task_Plan.md. Perform Adversarial Review Attacker — regular routine.",
+    "instruction": "Read Claude_Task_Plan.md. Perform Adversarial Review Attacker — regular routine.\n\nQUEUE GATE. Do this FIRST, before reading Claude_Task_Plan.md or any other file. Make exactly one BigQuery call: CALL `stock-trading-498512.ops.sp_queue_gate`('AR_att', <session_id>, <branch>, <instruction>), where session_id and branch are the values the plan's Run logging template uses (NULL if unknown) and instruction is this entire trigger instruction, verbatim, as a BigQuery triple-quoted string literal. If its last result row says decision = 'SKIP', it has already written this run's started and completed ops.run_log rows: give its reason as your one-line final message and stop. Read no file, spawn no sub-agent and run nothing else. If it says 'RUN', errors, or returns no row, it has written nothing: ignore this paragraph and perform the routine in full as the plan says.",
     "monitor_class": "queue_driven"
   },
   "AR_orc": {
-    "instruction": "Read Claude_Task_Plan.md. Perform Adversarial Review Orchestrator — regular routine.",
+    "instruction": "Read Claude_Task_Plan.md. Perform Adversarial Review Orchestrator — regular routine.\n\nQUEUE GATE. Do this FIRST, before reading Claude_Task_Plan.md or any other file. Make exactly one BigQuery call: CALL `stock-trading-498512.ops.sp_queue_gate`('AR_orc', <session_id>, <branch>, <instruction>), where session_id and branch are the values the plan's Run logging template uses (NULL if unknown) and instruction is this entire trigger instruction, verbatim, as a BigQuery triple-quoted string literal. If its last result row says decision = 'SKIP', it has already written this run's started and completed ops.run_log rows: give its reason as your one-line final message and stop. Read no file, spawn no sub-agent and run nothing else. If it says 'RUN', errors, or returns no row, it has written nothing: ignore this paragraph and perform the routine in full as the plan says.",
     "monitor_class": "queue_driven"
   },
   "D1": {
