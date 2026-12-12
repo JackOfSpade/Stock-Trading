@@ -258,6 +258,11 @@ WHERE t.routine IS NULL
 -- -> 249 -> 255). 255 carries Rules 1-6 byte-identical to bigquery/249 and appends Rule 7 (trading_halted
 -- resolves when the trading gate is green again; owner directive 2026-10-13). DO NOT re-apply this CREATE
 -- OR REPLACE PROCEDURE statement live in isolation -- that would silently remove Rule 7.
+-- SUPERSEDED FURTHER (2026-12-12) by bigquery/281_connector_preflight_auto_resolve.sql, which is now the
+-- CURRENT single source of truth for ops.sp_auto_resolve_alerts (chain: ... -> 249 -> 255 -> 281). 281
+-- carries Rules 1-7 byte-identical to bigquery/255 and appends Rule 8 (an IBKR pre-flight connector critical
+-- resolves once its source routine has passed pre-flight again). DO NOT re-apply this CREATE OR REPLACE
+-- PROCEDURE statement live in isolation -- that would silently remove Rule 8.
 CREATE OR REPLACE PROCEDURE `stock-trading-498512.ops.sp_auto_resolve_alerts`()
 BEGIN
   DECLARE eligible_dep, eligible_run, eligible_stalled, eligible_stale, eligible_refire_blocked ARRAY<STRING>;

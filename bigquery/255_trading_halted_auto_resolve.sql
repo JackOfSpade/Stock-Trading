@@ -102,6 +102,12 @@ WHEN NOT MATCHED THEN
 -- 148, 134, 130, 107, 97, 94, 78 or 34's CREATE of this procedure live in isolation -- that would
 -- silently remove Rule 7 (and, for the pre-249 files, Rule 6).
 -- ============================================================================
+-- SUPERSEDED FURTHER (2026-12-12) by bigquery/281_connector_preflight_auto_resolve.sql, which is now the
+-- CURRENT single source of truth for ops.sp_auto_resolve_alerts (chain: ... -> 249 -> 255 -> 281). 281
+-- carries Rules 1-7 byte-identical to this file and appends Rule 8 (an IBKR pre-flight connector critical
+-- resolves once its source routine has passed pre-flight again; owner directive 2026-12-12). Kept here,
+-- unmodified, for DR-rebuild apply-in-order reference only. DO NOT re-apply this CREATE OR REPLACE
+-- PROCEDURE statement live in isolation -- that would silently remove Rule 8.
 CREATE OR REPLACE PROCEDURE `stock-trading-498512.ops.sp_auto_resolve_alerts`()
 BEGIN
   DECLARE eligible_dep, eligible_run, eligible_stalled, eligible_stale, eligible_refire_blocked ARRAY<STRING>;
