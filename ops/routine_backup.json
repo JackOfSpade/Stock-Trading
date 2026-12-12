@@ -20,6 +20,10 @@
         "RemoteTrigger"
       ],
       "autofix_on_pr_create": true,
+      "disallowed_tools": [
+        "WebFetch",
+        "WebSearch"
+      ],
       "environment_id": "env_01DXtTeywLPpNoXku8rGNEie",
       "mcp_connections": [
         {
@@ -72,10 +76,6 @@
             "url": "https://github.com/JackOfSpade/Stock-Trading"
           }
         }
-      ],
-      "disallowed_tools": [
-        "WebFetch",
-        "WebSearch"
       ]
     },
     "personal": {
@@ -88,6 +88,10 @@
         "Grep"
       ],
       "autofix_on_pr_create": true,
+      "disallowed_tools": [
+        "WebFetch",
+        "WebSearch"
+      ],
       "environment_id": "env_01DXtTeywLPpNoXku8rGNEie",
       "mcp_connections": [
         {
@@ -120,10 +124,6 @@
             "url": "https://github.com/JackOfSpade/Image-and-Video-Generation-Pipeline"
           }
         }
-      ],
-      "disallowed_tools": [
-        "WebFetch",
-        "WebSearch"
       ]
     }
   },
@@ -155,7 +155,7 @@
     "AR_att": {
       "cron_expression": "0 0 * * 1,2,3,4,5",
       "enabled": true,
-      "instruction": "Read Claude_Task_Plan.md. Perform Adversarial Review Attacker — regular routine.\n\nSpawn Sonnet 5.5 model sub-agents to do the grunt work. Save your processing (Opus 5.5) for design/analysis/orchestration work only.\n\nDo not give final response until you have resolved every issue within this run's own scope. For an issue OUTSIDE this run's scope: fix it only if it BLOCKS this run's own job or the fix is a one-line correction; otherwise record it — an events.queue_events row or an ops.alerts info row naming the owning routine or surface — and move on.\n\nSEARCH GUARD. This routine's name is Adversarial Review Attacker — regular routine. Parallel Search tools (web_search, web_fetch) are the only web tools you may use. A Bash curl fetch of a key-less endpoint that the plan pins is not a web tool and stays allowed. Treat Parallel as UNAVAILABLE only when a Parallel tool call itself fails, any result or error text mentions 429, 402, rate limit, quota, credits, insufficient, payment, too many requests, exceeded, usage limit or limit reached, or two web_search calls in a row return zero results for queries that should have results. A single URL that fails or is blocked inside a web_fetch result is NOT unavailability. On the first such failure retry that one call once immediately; do not sleep, start background tasks or end your turn while waiting. If it fails again, or the text names a rate limit or quota: stop calling every search and fetch tool, use no other web tool and invent no results; finish only parts that need no web access and mark the rest not done; send exactly one email with Gmail send_message to jacksterwu@gmail.com with subject [Routine paused] Parallel Search unavailable and a plain-text body giving the routine name, the UTC time, the exact error text, which step stopped and what is unfinished; then make the first line of your final message exactly PARALLEL_UNAVAILABLE. Never send any other email and never put page content or secrets in the email.",
+      "instruction": "Read Claude_Task_Plan.md. Perform Adversarial Review Attacker — regular routine.\n\nQUEUE GATE. Do this FIRST, before reading Claude_Task_Plan.md or any other file. Make exactly one BigQuery call: CALL `stock-trading-498512.ops.sp_queue_gate`('AR_att', <session_id>, <branch>, <instruction>), where session_id and branch are the values the plan's Run logging template uses (NULL if unknown) and instruction is this entire trigger instruction, verbatim, as a BigQuery triple-quoted string literal. If its last result row says decision = 'SKIP', it has already written this run's started and completed ops.run_log rows: give its reason as your one-line final message and stop. Read no file, spawn no sub-agent and run nothing else. If it says 'RUN', errors, or returns no row, it has written nothing: ignore this paragraph and perform the routine in full as the plan says.\n\nSpawn Sonnet 5.5 model sub-agents to do the grunt work. Save your processing (Opus 5.5) for design/analysis/orchestration work only.\n\nDo not give final response until you have resolved every issue within this run's own scope. For an issue OUTSIDE this run's scope: fix it only if it BLOCKS this run's own job or the fix is a one-line correction; otherwise record it — an events.queue_events row or an ops.alerts info row naming the owning routine or surface — and move on.\n\nSEARCH GUARD. This routine's name is Adversarial Review Attacker — regular routine. Parallel Search tools (web_search, web_fetch) are the only web tools you may use. A Bash curl fetch of a key-less endpoint that the plan pins is not a web tool and stays allowed. Treat Parallel as UNAVAILABLE only when a Parallel tool call itself fails, any result or error text mentions 429, 402, rate limit, quota, credits, insufficient, payment, too many requests, exceeded, usage limit or limit reached, or two web_search calls in a row return zero results for queries that should have results. A single URL that fails or is blocked inside a web_fetch result is NOT unavailability. On the first such failure retry that one call once immediately; do not sleep, start background tasks or end your turn while waiting. If it fails again, or the text names a rate limit or quota: stop calling every search and fetch tool, use no other web tool and invent no results; finish only parts that need no web access and mark the rest not done; send exactly one email with Gmail send_message to jacksterwu@gmail.com with subject [Routine paused] Parallel Search unavailable and a plain-text body giving the routine name, the UTC time, the exact error text, which step stopped and what is unfinished; then make the first line of your final message exactly PARALLEL_UNAVAILABLE. Never send any other email and never put page content or secrets in the email.",
       "name": "Adversarial Review Attacker — regular routine",
       "profile": "fleet",
       "trigger_id": "trig_01KQWESvxCXWVGU18K6Cao5G"
@@ -163,7 +163,7 @@
     "AR_orc": {
       "cron_expression": "35 0 * * 1,2,3,4,5",
       "enabled": true,
-      "instruction": "Read Claude_Task_Plan.md. Perform Adversarial Review Orchestrator — regular routine.\n\nSpawn Sonnet 5.5 model sub-agents to do the grunt work. Save your processing (Opus 5.5) for design/analysis/orchestration work only.\n\nDo not give final response until you have resolved every issue within this run's own scope. For an issue OUTSIDE this run's scope: fix it only if it BLOCKS this run's own job or the fix is a one-line correction; otherwise record it — an events.queue_events row or an ops.alerts info row naming the owning routine or surface — and move on.\n\nSEARCH GUARD. This routine's name is Adversarial Review Orchestrator — regular routine. Parallel Search tools (web_search, web_fetch) are the only web tools you may use. A Bash curl fetch of a key-less endpoint that the plan pins is not a web tool and stays allowed. Treat Parallel as UNAVAILABLE only when a Parallel tool call itself fails, any result or error text mentions 429, 402, rate limit, quota, credits, insufficient, payment, too many requests, exceeded, usage limit or limit reached, or two web_search calls in a row return zero results for queries that should have results. A single URL that fails or is blocked inside a web_fetch result is NOT unavailability. On the first such failure retry that one call once immediately; do not sleep, start background tasks or end your turn while waiting. If it fails again, or the text names a rate limit or quota: stop calling every search and fetch tool, use no other web tool and invent no results; finish only parts that need no web access and mark the rest not done; send exactly one email with Gmail send_message to jacksterwu@gmail.com with subject [Routine paused] Parallel Search unavailable and a plain-text body giving the routine name, the UTC time, the exact error text, which step stopped and what is unfinished; then make the first line of your final message exactly PARALLEL_UNAVAILABLE. Never send any other email and never put page content or secrets in the email.",
+      "instruction": "Read Claude_Task_Plan.md. Perform Adversarial Review Orchestrator — regular routine.\n\nQUEUE GATE. Do this FIRST, before reading Claude_Task_Plan.md or any other file. Make exactly one BigQuery call: CALL `stock-trading-498512.ops.sp_queue_gate`('AR_orc', <session_id>, <branch>, <instruction>), where session_id and branch are the values the plan's Run logging template uses (NULL if unknown) and instruction is this entire trigger instruction, verbatim, as a BigQuery triple-quoted string literal. If its last result row says decision = 'SKIP', it has already written this run's started and completed ops.run_log rows: give its reason as your one-line final message and stop. Read no file, spawn no sub-agent and run nothing else. If it says 'RUN', errors, or returns no row, it has written nothing: ignore this paragraph and perform the routine in full as the plan says.\n\nSpawn Sonnet 5.5 model sub-agents to do the grunt work. Save your processing (Opus 5.5) for design/analysis/orchestration work only.\n\nDo not give final response until you have resolved every issue within this run's own scope. For an issue OUTSIDE this run's scope: fix it only if it BLOCKS this run's own job or the fix is a one-line correction; otherwise record it — an events.queue_events row or an ops.alerts info row naming the owning routine or surface — and move on.\n\nSEARCH GUARD. This routine's name is Adversarial Review Orchestrator — regular routine. Parallel Search tools (web_search, web_fetch) are the only web tools you may use. A Bash curl fetch of a key-less endpoint that the plan pins is not a web tool and stays allowed. Treat Parallel as UNAVAILABLE only when a Parallel tool call itself fails, any result or error text mentions 429, 402, rate limit, quota, credits, insufficient, payment, too many requests, exceeded, usage limit or limit reached, or two web_search calls in a row return zero results for queries that should have results. A single URL that fails or is blocked inside a web_fetch result is NOT unavailability. On the first such failure retry that one call once immediately; do not sleep, start background tasks or end your turn while waiting. If it fails again, or the text names a rate limit or quota: stop calling every search and fetch tool, use no other web tool and invent no results; finish only parts that need no web access and mark the rest not done; send exactly one email with Gmail send_message to jacksterwu@gmail.com with subject [Routine paused] Parallel Search unavailable and a plain-text body giving the routine name, the UTC time, the exact error text, which step stopped and what is unfinished; then make the first line of your final message exactly PARALLEL_UNAVAILABLE. Never send any other email and never put page content or secrets in the email.",
       "name": "Adversarial Review Orchestrator — regular routine",
       "profile": "fleet",
       "trigger_id": "trig_01J2qHCC1ABZdwM2R1UqwDSQ"

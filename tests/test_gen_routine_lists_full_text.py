@@ -225,9 +225,27 @@ def test_build_targets_skips_280_when_only_the_catalog_is_redirected(tmp_path, m
 # ---- adversarial-review additions (2026-11-23) ---------------------------------------------------
 def test_real_repo_280_superseded_seed_is_pre_6c01e91_text():
     # Every fleet routine's superseded text is its current text minus 6c01e91's one sentence.
+    # Holds only for routines still on the 2026-11-23 seed: a later instruction change rolls the
+    # superseded text forward by design (test_gen_280_region_keeps_superseded_while_unchanged_and_
+    # rolls_it_on_change), so those are checked by the test below instead.
     sentence = " A Bash curl fetch of a key-less endpoint that the plan pins is not a web tool and stays allowed."
-    for rid, (instr, _since, sup) in gr.parse_full_since(SQL_280).items():
+    seeded = {rid: v for rid, v in gr.parse_full_since(SQL_280).items() if v[1] == "2026-11-23"}
+    assert len(seeded) >= 25
+    for rid, (instr, _since, sup) in seeded.items():
         assert sup == instr.replace(sentence, ""), rid
+
+
+def test_real_repo_280_queue_gate_rollover_supersedes_the_pre_gate_text():
+    # 2026-12-12 (bigquery/282, RUNBOOK §59): AR_att and AR_orc gained the QUEUE GATE paragraph, so
+    # their superseded text is exactly the current text without that one paragraph.
+    full = gr.parse_full_since(SQL_280)
+    for rid in ("AR_att", "AR_orc"):
+        instr, since, sup = full[rid]
+        assert since == "2026-12-12", rid
+        paras = instr.split("\n\n")
+        gate = [p for p in paras if p.startswith("QUEUE GATE. ")]
+        assert len(gate) == 1 and f"ops.sp_queue_gate`('{rid}'" in gate[0], rid
+        assert sup == "\n\n".join(p for p in paras if p is not gate[0]), rid
 
 
 def test_gen_280_region_keeps_superseded_while_unchanged_and_rolls_it_on_change():

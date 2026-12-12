@@ -552,7 +552,7 @@ routines:
                                     # instruction_drift nor state.routine_last_instruction's
                                     # LIKE 'Read Claude_Task_Plan.md. Perform %' filter is affected.
     # The verbatim paragraph appended to the generated instruction (see build_triggers_manifest() /
-    # the SINGLE SOURCE OF TRUTH note above) -- this is the ONLY routine with an instruction_note today.
+    # the SINGLE SOURCE OF TRUTH note above). AR_att and AR_orc also carry one since 2026-12-12 (QUEUE GATE).
     instruction_note: >-
       NOTE — OPS2 deliberately does NOT carry the standing Sonnet-delegation paragraph that every other
       routine has ("Spawn Sonnet 5.5 model sub-agents to do the grunt work..."). That omission is
@@ -613,6 +613,20 @@ routines:
     catchup_safe: false
     depends_on: []
     writes: [events.adversarial_reviews]
+    # QUEUE GATE (2026-12-12, owner directive; RUNBOOK §59, bigquery/282_queue_gate.sql). Appended to the
+    # live trigger instruction by build_triggers_manifest() exactly like OPS2's note. It runs
+    # ops.sp_queue_gate before the plan is read, so a quiet fire ends after one CALL. The procedure mirrors
+    # this routine's QUIET-RUN FAST PATH conjuncts: change both in the same commit.
+    instruction_note: >-
+      QUEUE GATE. Do this FIRST, before reading Claude_Task_Plan.md or any other file. Make exactly one
+      BigQuery call: CALL `stock-trading-498512.ops.sp_queue_gate`('AR_att', <session_id>, <branch>,
+      <instruction>), where session_id and branch are the values the plan's Run logging template uses
+      (NULL if unknown) and instruction is this entire trigger instruction, verbatim, as a BigQuery
+      triple-quoted string literal. If its last result row says decision = 'SKIP', it has already written
+      this run's started and completed ops.run_log rows: give its reason as your one-line final message
+      and stop. Read no file, spawn no sub-agent and run nothing else. If it says 'RUN', errors, or returns
+      no row, it has written nothing: ignore this paragraph and perform the routine in full as the plan
+      says.
     expected_trigger:
       recurrence: custom_cron
       cron_utc: "0 0 * * 1,2,3,4,5"
@@ -632,6 +646,20 @@ routines:
              # its B and A-queue drains enqueue, or a class-changing bind's or MOOT close's DO-NOT-ACTIVATE halt supersedes, INSERT there. Documentation only, like D2's dataset.table entries.
              # Watchlist.md (those drains) stays undeclared: it is fleet-shared, and OPS0 STEP 4f excludes a
              # routine whose writes: list names no repo-file path.
+    # QUEUE GATE (2026-12-12, owner directive; RUNBOOK §59, bigquery/282_queue_gate.sql). Appended to the
+    # live trigger instruction by build_triggers_manifest() exactly like OPS2's note. It runs
+    # ops.sp_queue_gate before the plan is read, so a quiet fire ends after one CALL. The procedure mirrors
+    # this routine's QUIET-RUN FAST PATH conjuncts: change both in the same commit.
+    instruction_note: >-
+      QUEUE GATE. Do this FIRST, before reading Claude_Task_Plan.md or any other file. Make exactly one
+      BigQuery call: CALL `stock-trading-498512.ops.sp_queue_gate`('AR_orc', <session_id>, <branch>,
+      <instruction>), where session_id and branch are the values the plan's Run logging template uses
+      (NULL if unknown) and instruction is this entire trigger instruction, verbatim, as a BigQuery
+      triple-quoted string literal. If its last result row says decision = 'SKIP', it has already written
+      this run's started and completed ops.run_log rows: give its reason as your one-line final message
+      and stop. Read no file, spawn no sub-agent and run nothing else. If it says 'RUN', errors, or returns
+      no row, it has written nothing: ignore this paragraph and perform the routine in full as the plan
+      says.
     expected_trigger:
       recurrence: custom_cron
       cron_utc: "35 0 * * 1,2,3,4,5"
