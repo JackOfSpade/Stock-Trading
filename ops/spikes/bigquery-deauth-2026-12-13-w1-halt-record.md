@@ -47,6 +47,15 @@ Re-authorize the Google-Cloud-BigQuery connector in claude.ai connector settings
 - **Calendar:** one line, `UPDATE 01:03 MST W2 halted`, added to event `ipc6qa1m373t0q8shmhs2ktlno`. The description was well under the cap.
 - **Never read this as a quiet week:** B's intake, router state and trajectory series are UNKNOWN for 2026-W50. The catch-up path replays W2 after re-auth, and W2's own double-run guard keeps that replay to a single run.
 
+## W3 slot, 2026-12-13: HALTED
+
+- **Clock at pre-flight:** UTC `2026-12-13 09:04`, Denver `02:04 MST` (Sunday), ISO week **2026-W50**. W3 (Open-Position Deep-Dive, Strategies A, B, C, E), fired on schedule.
+- **Signature:** the same one. Reconnecting the Google-Cloud-BigQuery connector with its existing sign-in was refused, so the SAME-DAY DOUBLE-RUN GUARD read of `ops.run_log` could not be issued. As a diagnostic only, `bq query` with the session's ambient CLI returned `Cannot start a job without a project id` (no usable ambient credential either). Auth class, non-waitable, so no retry ladder.
+- **Disposition: HALTED**, per the disposition table's `catchup_safe` HALT row. W3's inputs are BigQuery: `state.current_positions` (the position set), `events.decision_log` entry records and D1 development/action records since W3's last completion (the watermark is in `ops.run_log`), `state.signal_marks_curated`, `events.regime_events`, and `state.shock_price_leg_status`. So are its owed writes: `ops.web_calls`, run logging, and any `immediate_action_flagged` alert.
+- **Not done:** no sub-agents spawned, and no Parallel, FMP, IBKR or HF call was made, so **METERED SPEND: ZERO**, no `ops.web_calls` row is owed, and the SEARCH GUARD was never reached (no `[Routine paused]` email). `Weekly_Position_Deep_Dive.md` was NOT rewritten. Its first line is still `2026-W49`, so W4's freshness gate sees W3 as not fresh for 2026-W50.
+- **Calendar:** one line, `UPDATE 02:05 MST W3 halted`, added to event `ipc6qa1m373t0q8shmhs2ktlno`.
+- **Never read this as a quiet week:** thesis status for every open A/B/C/E position (including W49's further-research name MCY) is UNKNOWN for 2026-W50. The catch-up path replays W3 after re-auth, and W3's own double-run guard keeps that replay to a single run.
+
 ## Unfiled findings
 
 - None new. `ops.alerts` is unreachable, so nothing was filed.
