@@ -65,6 +65,15 @@ Re-authorize the Google-Cloud-BigQuery connector in claude.ai connector settings
 - **Calendar:** one line, `UPDATE 06:07 MST M1R halted`, added to event `ipc6qa1m373t0q8shmhs2ktlno` (description well under the cap).
 - **Recovery:** the catch-up path replays M1R after re-auth; its gate predicate is `due_date <= today`, so any item due today is still found, and a drained item makes a second fire a no-op. `ops/cadence.yaml` declares no `depends_on` consumer of M1R, so no dependent replay is owed. No `ops.run_log` backfill.
 
+## D1 slot, 2026-12-13: DEGRADED (not halted)
+
+- **Clock at pre-flight:** UTC `2026-12-13 22:02`, Denver `15:02 MST` (Sunday). D1 (Market Development Scan) fired on schedule.
+- **Signature:** the same one. Reconnecting the Google-Cloud-BigQuery connector with its existing sign-in was refused. Diagnostic only: `gcloud auth list` showed no credentialed accounts. Auth class, non-waitable.
+- **Disposition: DEGRADED MODE**, per the disposition table's D1 row. The research ran in full on IBKR, Parallel, FMP, HF and the key-less Nasdaq and EDGAR endpoints, and `Daily.md` was written with the degraded banner. Every BigQuery side-write is carried as generated, digest-checked SQL in D1's own record, `ops/spikes/bigquery-deauth-2026-12-13-d1-deferred-writes.md`. Land it per its §2.
+- **Calendar:** one line, `UPDATE 15:03 MST D1 degraded (...)`, added to event `ipc6qa1m373t0q8shmhs2ktlno`.
+- **Owed by downstream slots tonight:** D2a, D2 and D3 HALT per their limbs. D2 must not act on `d1_actions` until re-auth. That covers two B exits (IRTC convergence, NRIX carried) and three B thesis handoffs (GME, FIZZ, CORT). No `ops.run_log` backfill.
+- **Unfiled findings:** see D1's record, §6.
+
 ## Unfiled findings
 
 - None new. `ops.alerts` is unreachable, so nothing was filed.
