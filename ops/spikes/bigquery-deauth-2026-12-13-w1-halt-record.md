@@ -91,7 +91,47 @@ Re-authorize the Google-Cloud-BigQuery connector in claude.ai connector settings
 - **Calendar:** one line, `UPDATE 15:41 MST D2a halted. ESCALATION: first order-staging routine blocked ...`, added to event `ipc6qa1m373t0q8shmhs2ktlno`. This is the sanctioned material addition: the first order-staging routine blocked today.
 - **Metered spend:** IBKR reads only. No Parallel, FMP or HF call was made, so no `ops.web_calls` row is owed and the SEARCH GUARD was never reached.
 
+## D2 slot, 2026-12-13: HALTED
+
+- **Clock at pre-flight:** UTC `2026-12-13 23:15`, Denver `16:15 MST` (Sunday, a non-trading day; next session Mon 2026-12-14). D2 (Daily Action Conversion) fired on its own cron. D2a's chain-call did not fire because D2a halted.
+- **Signature:** the same one. Reconnecting the Google-Cloud-BigQuery connector with its existing sign-in was refused. Diagnostic only: `bq query` without a project returned `Cannot start a job without a project id`, and with `--project_id` it returned `Invalid Credentials`. Auth class, non-waitable. The SAME-DAY IDEMPOTENCY GUARD and the CATCH-UP CHECK's `state.routine_catchup_window` read could not be issued.
+- **Disposition: HALTED**, per D2's CONNECTOR-DOWN DISPOSITION. Two reasons apply, and they are separate findings:
+  - (a) the connector cannot be read;
+  - (b) the FATAL DEPENDENCY GATE would also RAISE against a live connector, because D2a halted with no `ops.run_log` row and D1 degraded with its terminal row deferred.
+- **Not done:**
+  - No `ops.run_log` row (not even `started`).
+  - No `sp_auto_resolve_alerts` call.
+  - No ROUTER EVERY-RUN DUTIES (measured triggers, scored axes, daily divergence clause).
+  - No STEP 1 drain.
+  - No `events.*` write and no alert.
+  - No order or instruction was created or deleted.
+  - **`Watchlist.md` was NOT edited.** The B four-part identity dedupe for GME/FIZZ/CORT is a BigQuery read, and D1 deferred it to D2. The CLOSED-WINDOW COHORT annotation was also not run. Its unannotated-window census needs no BigQuery, but it belongs to the same Watchlist pass and is left for the replay.
+- **Connector-free checks run (per the limb):**
+  - *Prose vs `d1_actions` cross-check, today's `Daily.md` (commit `b1d78e83`): MATCH, 5 vs 5.*
+    - Exits: 2 vs 2. B:IRTC, convergence target $111 hit (12-11 close 113.18). B:NRIX, invalidation_1 met (Sanofi STAT6 termination, carried since 12-09).
+    - New B thesis handoffs: 3 vs 3. GME (event 2026-12-10), FIZZ (2026-12-10), CORT (2026-12-11).
+    - Add, watchlist, router and park: 0 vs 0.
+    - The block parses as YAML. The file carries D1's degraded banner, and its thesis entries' `source_research_screen_id` reads "DEFERRED (BigQuery down)". The replay must take that id from D1's deferred-writes landing, not from this record.
+  - *HISTORY-DEPTH PRECHECK (git half):* the clone is not shallow. `origin/main` has 2170 commits back to 2026-05-08, so the window is fully visible.
+    - D2's last completion could not be read. Git's last D2 landing is `7f1a6b3b` (2026-12-10 23:26Z, D2 2026-12-10).
+    - `Daily.md` commits since then: only `b1d78e83` (today).
+    - So the backfill set on replay is today's snapshot alone, unless D2's `ops.run_log` watermark proves older than 12-10.
+- **Measured cost of the halt:**
+  - *Broker state at 23:16Z:* `get_account_orders(show_completed=true)` = `[]` and `get_order_instructions` = `[]`. No re-craft was due, and nothing live was stranded. The events-side registry (`state.open_orders`) could not be read, so a pending registry row with no live instruction is possible. D2a owns that reconciliation.
+  - *Two B exits (IRTC, NRIX) were NOT staged for Monday 2026-12-14's session.* This is the real cost of tonight's halt. Each exit's first possible session slips from Mon 12-14 to the session after the first D2 run with BigQuery back (Tue 12-15 if re-auth lands before Monday evening's D2). Both are mechanical criteria (convergence target, thesis invalidation), so the delay is market exposure on two positions, not lost analysis.
+  - *Three B thesis handoffs:* the entry windows (10 trading days from the event) close no earlier than ~2026-12-24. A one- or two-day slip does not perishably cost them. Also, the B router read DO-NOT-ACTIVATE as of D2 2026-12-10 (`7f1a6b3b`). That is unverified tonight, but if it still holds, the replay router-declines them.
+  - *Park conversion (item 6):* retired 2026-10-15, so there is no park cost. The -$401.94 settled-cash cover belongs to D2a §13.E (see D2a's section above), not to D2.
+- **Recoverable vs not:**
+  - *Recoverable, replay re-derives it:* all five `d1_actions` bullets. `b1d78e83:Daily.md` is durable in git, and D2's CATCH-UP CHECK unions it via `git show` even after Monday's D1 overwrites `Daily.md`, because D2's watermark cannot have advanced past 12-10. Re-verify every exit criterion and handoff move on live data at replay; do not act from the figures quoted here. No share counts or reference prices are frozen into this record on purpose.
+  - *UNKNOWN, never empty:* `state.open_queue` (the STEP 1 drain set), the measured-trigger set, unanswered `FUNDAMENTAL_AXIS` dates and the daily divergence outcomes.
+  - *Not recoverable:* the Monday-session timing of the two exits. Nothing else.
+- **Owed by the replay (D2, on re-auth, after D2a's catch-up lands):** the ARQT and MTRN convergence-target verification against their 12-11 closes. D1's deferred-writes §6 assigns it to D2, and it can add exits. Then the GME/FIZZ/CORT four-part dedupe and the normal run.
+- **Not to be backfilled `completed`** (RUNBOOK §48). The slot stays missed, and the catch-up replay produces D2's genuine row.
+- **Calendar:** one line, `UPDATE 16:20 MST D2 halted ...`, added to event `ipc6qa1m373t0q8shmhs2ktlno`.
+- **Metered spend:** IBKR reads only (two). No Parallel, FMP or HF call was made, so no `ops.web_calls` row is owed and the SEARCH GUARD was never reached.
+
 ## Unfiled findings
 
 - None new. `ops.alerts` is unreachable, so nothing was filed.
 - **D2a slot (for the next D2a run, which owns it):** the broker shows settled cash of -$401.94 on 2026-12-13 with no live orders. If the bridge-adjusted figure confirms it at or below -$5, the §13.E park cover is owed at the first session with BigQuery back. It is in scope for that run's ordinary Step 0, so no separate queue row is needed.
+- **D2 slot:** none new. The ARQT/MTRN convergence check and the two unstaged B exits are owned by D2's own replay (see D2's section), so no queue row is needed.
