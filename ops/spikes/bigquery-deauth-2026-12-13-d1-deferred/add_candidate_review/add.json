@@ -1,0 +1,252 @@
+{
+ "entry_date": "2026-12-13",
+ "entry_type": "add-candidate-review",
+ "title": "D1 2026-12-13 add-candidate sweep (degraded): 23 tickers evaluated, 0 flagged, 23 declined at hard gate",
+ "body_md": "Degraded run (BigQuery de-authed): invalidation_status unreadable for every open A/B/D position, so the HARD GATE fails closed for all 23 tickers (27 tranches). No dip-with-intact-thesis or strengthened-conviction read was made. Marks are IBKR 2026-12-11 closes against blended account cost. Landed late from ops/spikes/bigquery-deauth-2026-12-13-d1-deferred-writes.md.",
+ "fields": {
+  "positions": [
+   {
+    "ticker": "ALB",
+    "position_key": null,
+    "strategy": "B",
+    "mark_vs_cost_pct": -3.15,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed."
+   },
+   {
+    "ticker": "ANDE",
+    "position_key": null,
+    "strategy": "B",
+    "mark_vs_cost_pct": -27.28,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed."
+   },
+   {
+    "ticker": "ARQT",
+    "position_key": null,
+    "strategy": "B",
+    "mark_vs_cost_pct": 14.0,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed. +8.98% on 12-11 with no news; a rise, not a dip."
+   },
+   {
+    "ticker": "AZO",
+    "position_key": null,
+    "strategy": "B",
+    "mark_vs_cost_pct": 4.04,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed."
+   },
+   {
+    "ticker": "CYTK",
+    "position_key": null,
+    "strategy": "B",
+    "mark_vs_cost_pct": -6.43,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed."
+   },
+   {
+    "ticker": "DDOG",
+    "position_key": null,
+    "strategy": "B",
+    "mark_vs_cost_pct": -9.47,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed."
+   },
+   {
+    "ticker": "ECG",
+    "position_key": null,
+    "strategy": "B",
+    "mark_vs_cost_pct": -1.56,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed."
+   },
+   {
+    "ticker": "EXPE",
+    "position_key": null,
+    "strategy": "B",
+    "mark_vs_cost_pct": -0.31,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed."
+   },
+   {
+    "ticker": "IRTC",
+    "position_key": null,
+    "strategy": "B",
+    "mark_vs_cost_pct": 23.84,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed. Convergence target hit (exit routed)."
+   },
+   {
+    "ticker": "MCY",
+    "position_key": null,
+    "strategy": "B",
+    "mark_vs_cost_pct": -14.58,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed."
+   },
+   {
+    "ticker": "MTRN",
+    "position_key": null,
+    "strategy": "B",
+    "mark_vs_cost_pct": 4.42,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed. +6.98% with no news; a rise, not a dip."
+   },
+   {
+    "ticker": "NRIX",
+    "position_key": null,
+    "strategy": "B",
+    "mark_vs_cost_pct": 1.76,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed. invalidation_1 met (exit routed)."
+   },
+   {
+    "ticker": "ROK",
+    "position_key": null,
+    "strategy": "B",
+    "mark_vs_cost_pct": -2.04,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed."
+   },
+   {
+    "ticker": "RVMD",
+    "position_key": null,
+    "strategy": "B",
+    "mark_vs_cost_pct": 3.83,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed."
+   },
+   {
+    "ticker": "SM",
+    "position_key": null,
+    "strategy": "B",
+    "mark_vs_cost_pct": -16.45,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed."
+   },
+   {
+    "ticker": "AMZN",
+    "position_key": null,
+    "strategy": "D",
+    "mark_vs_cost_pct": -0.92,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed. D is DO-NOT-ACTIVATE (carried)."
+   },
+   {
+    "ticker": "DIS",
+    "position_key": null,
+    "strategy": "D",
+    "mark_vs_cost_pct": 23.41,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed. D is DO-NOT-ACTIVATE (carried)."
+   },
+   {
+    "ticker": "GEV",
+    "position_key": null,
+    "strategy": "D",
+    "mark_vs_cost_pct": -29.38,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed. D is DO-NOT-ACTIVATE (carried)."
+   },
+   {
+    "ticker": "GOOGL",
+    "position_key": null,
+    "strategy": "D",
+    "mark_vs_cost_pct": -21.11,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed. D is DO-NOT-ACTIVATE (carried)."
+   },
+   {
+    "ticker": "ISRG",
+    "position_key": null,
+    "strategy": "D",
+    "mark_vs_cost_pct": 14.24,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed. D is DO-NOT-ACTIVATE (carried)."
+   },
+   {
+    "ticker": "RTX",
+    "position_key": null,
+    "strategy": "D",
+    "mark_vs_cost_pct": 16.47,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed. D is DO-NOT-ACTIVATE (carried)."
+   },
+   {
+    "ticker": "TSM",
+    "position_key": null,
+    "strategy": "D",
+    "mark_vs_cost_pct": -19.86,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed. D is DO-NOT-ACTIVATE (carried)."
+   },
+   {
+    "ticker": "UBER",
+    "position_key": null,
+    "strategy": "D",
+    "mark_vs_cost_pct": -17.54,
+    "trigger_type": "none",
+    "disposition": "declined_hard_gate",
+    "invalidation_criteria_evaluable": false,
+    "reason": "BigQuery unreadable this run (connector de-authed), so state.current_positions.invalidation_status cannot affirmatively confirm unbreached; the gate fails closed. D is DO-NOT-ACTIVATE (carried)."
+   }
+  ],
+  "n_evaluated": 23,
+  "n_flagged": 0,
+  "n_declined_hard_gate": 23,
+  "mark_basis": "Numerator: IBKR 2026-12-11 regular-session daily close. Denominator: the IBKR account-level blended average_price per ticker, NOT the per-tranche cost_basis/shares, because state.current_positions was unreadable; one entry per ticker (23 tickers covering 27 tranches), position_key null.",
+  "run_mode": "DEGRADED (BigQuery de-authed 2026-12-13)"
+ },
+ "tags": [
+  "D1",
+  "add-candidate-review",
+  "degraded-bigquery-down"
+ ],
+ "superseded_by": null,
+ "source_session": "D1 2026-12-13"
+}

@@ -1,0 +1,1488 @@
+{
+ "entry_date": "2026-12-13",
+ "entry_type": "research-screen",
+ "title": "D1 single-name move screen 2026-12-13 (session 2026-12-11, degraded): GME, FIZZ, CORT surfaced",
+ "body_md": "Single-name move screen for session 2026-12-11 (Fri), D1 run 2026-12-13 in DEGRADED MODE (BigQuery de-authed; row landed late from ops/spikes/bigquery-deauth-2026-12-13-d1-deferred-writes.md). The session was an oil-collapse tape: Brent -6.0% to 84.77 with no Iran ceasefire or reopening, energy -5% to -10%, airlines +7% to +11%, and semis rebounding after Thursday's AI-financing rout. Layer-2 passes (IBKR closes): GME -17.56% (ATM offering, after-close 12-10), FIZZ -11.16% (FQ2 10-Q after-close 12-10), CORT +7.97% (FDA review extension, 08:00 ET 12-11). 14 IBKR-measured rejections in rejected_notable; the rest are compact by code.",
+ "fields": {
+  "routine": "D1",
+  "screen": "single-name-move",
+  "screen_mode": "full",
+  "target_session": "2026-12-11",
+  "population_rail": "move>=2% close-to-close, mktcap>=$2B, identified public event; FULL mode (B ACTIVATE carried from the 2026-12-10 Daily.md because state.current_regime was unreadable)",
+  "legacy_rule": "move >= 5% close-to-close (record-only benchmark)",
+  "selection_rule": "Universe: 2,069 US-listed names >= $2B from the key-less Nasdaq screener symbol list. 2,056 had a dated 2026-12-11 4:00 PM ET chart point (CCZ, ENJ, GJS, NE.WS, OGN, OXLCN, SGRY, SIM, VCRE, WLYB had no 12-11 print; BRK/A, BRK/B and SKYD.WS returned no data and BRK was not measured on IBKR this run). 788 moved >=2% and 182 moved >=4.75%. Event identification covered only the 182: an EDGAR submissions batch (all 182), two mover-list searches and per-name Parallel searches for 105 non-oil, non-airline, non-held names; the ~606 names moving 2-4.75% were not event-checked. 17 names IBKR-measured.",
+  "rail_tally": 17,
+  "universe_measured": 2056,
+  "surfaced_count": 3,
+  "agreement": {
+   "both": 3,
+   "ai_only": 0,
+   "rule_only": 13
+  },
+  "passed": [
+   {
+    "name": "GME",
+    "metric_pct": -17.5585,
+    "prior_close": 25.23,
+    "event_close": 20.8,
+    "conviction_pct": 60,
+    "reason": "600M-share at-the-market offering (8-K 8.01 + 424B5 accepted 2026-12-10 16:21-16:25 ET, after the close), proceeds possibly for the cash part of a non-binding eBay bid; a dilution event of this size on its own account is a real information shock, and GME is the acquirer, not a target. Anchor 2026-12-10 (after close), reaction session 2026-12-11, 0 other >=5% sessions in the window.",
+    "below_spec_floor": false,
+    "legacy_rule_pass": true,
+    "market_cap_usd": 12733203306,
+    "qualifying_event_date": "2026-12-10",
+    "reaction_session": "2026-12-11",
+    "contract_id": 36285627,
+    "source": "SEC 8-K https://www.sec.gov/Archives/edgar/data/1326380/000119312526493260/d86160d8k.htm ; smart-goblin filed 16:25 ET; MLQ https://mlq.ai/news/gamestop-files-to-sell-up-to-600-million-shares-citing-its-ebay-bid",
+    "prior_qualifying_sessions": 0,
+    "prior_qualifying_dates": []
+   },
+   {
+    "name": "FIZZ",
+    "metric_pct": -11.1588,
+    "prior_close": 39.61,
+    "event_close": 35.19,
+    "conviction_pct": 60,
+    "reason": "FQ2 FY27 results first public via the 10-Q accepted 2026-12-10 17:10 ET (after the close): EPS 0.36 vs about 0.45 consensus, gross margin squeezed by aluminum costs; the 12-10 session (-2%) traded before the release, so 2026-12-11 is the first session able to price it. 0 other >=5% sessions in the window.",
+    "below_spec_floor": false,
+    "legacy_rule_pass": true,
+    "market_cap_usd": 3710910571,
+    "qualifying_event_date": "2026-12-10",
+    "reaction_session": "2026-12-11",
+    "contract_id": 2016423,
+    "source": "EarningsQuant https://earningsquant.com/news/national-beverage-lacroix-fiscal-q2-2027-results-aluminum-margin-squeeze/ ; MarketsDaily https://www.themarketsdaily.com/2026/12/11/national-beverage-nasdaqfizz-shares-gap-down-following-weak-earnings.html",
+    "prior_qualifying_sessions": 0,
+    "prior_qualifying_dates": []
+   },
+   {
+    "name": "CORT",
+    "metric_pct": 7.9652,
+    "prior_close": 69.05,
+    "event_close": 74.55,
+    "conviction_pct": 45,
+    "reason": "FDA extended the relacorilant hypercortisolism NDA review by 90 days to 2027-03-17 for label negotiations (Business Wire, 2026-12-11 08:00 ET, pre-open); the market read it as relief against a feared CRL. Chain hit: prior_close 69.05 equals the 2026-12-10 row's CORT event_close (CFO change, after-close 12-09 anchor); that is a different event, and this pre-open anchor is measured on its own session 12-11, so no re-take is needed. 3 other >=5% sessions in the window (12-02 +5.91, 12-09 +6.02, 12-10 -7.05), so the move is partly a rebound from 12-10.",
+    "below_spec_floor": false,
+    "legacy_rule_pass": true,
+    "market_cap_usd": 7555952245,
+    "qualifying_event_date": "2026-12-11",
+    "reaction_session": "2026-12-11",
+    "contract_id": 28565190,
+    "source": "Corcept IR https://ir.corcept.com/news-releases/news-release-details/corcept-receives-extension-fda-review-period-its-new-drug",
+    "prior_qualifying_sessions": 3,
+    "prior_qualifying_dates": [
+     "2026-12-02",
+     "2026-12-09",
+     "2026-12-10"
+    ]
+   }
+  ],
+  "rejected_notable": [
+   {
+    "name": "FLEX",
+    "metric_pct": 6.4235,
+    "prior_close": 66.63,
+    "event_close": 70.91,
+    "conviction_pct": 30,
+    "reason": "Board approval of the long-announced Axiom spin-off (8-K 2026-12-11 09:10 ET) is a procedural step, not new information; the +6.42% is mostly the AI-hardware rebound after -7.02% on 12-10, and FLEX had 5 other >=5% sessions in the window.",
+    "below_spec_floor": false,
+    "legacy_rule_pass": true,
+    "market_cap_usd": 24606089546,
+    "qualifying_event_date": "2026-12-11",
+    "reaction_session": "2026-12-11",
+    "contract_id": 4596077,
+    "source": "Flash Finance https://flashfinanceusa.com/stock/FLEX/8-k-filings/0000866374-26-000048/ ; GuruFocus https://www.gurufocus.com/news/9253047/flex-flex-stock-is-up-63-today-axiom-spinoff-approved",
+    "code": "OWN_EVENT_TOO_SMALL"
+   },
+   {
+    "name": "AGX",
+    "metric_pct": 5.4618,
+    "prior_close": 290.38,
+    "event_close": 306.24,
+    "conviction_pct": 30,
+    "reason": "Buyback raised to $300M plus a $0.70 dividend (8-K 2026-12-10 16:15 ET); the +5.46% retraces part of the -7.95% 12-10 drop on an AI-power tape rebound, so capital return does not explain the move.",
+    "below_spec_floor": false,
+    "legacy_rule_pass": true,
+    "market_cap_usd": 4013537217,
+    "qualifying_event_date": "2026-12-10",
+    "reaction_session": "2026-12-11",
+    "contract_id": 30207664,
+    "source": "GazeWire https://gazewire.com/economy/capital-markets/argan-shares-gain-on-expanded-buyback-and-dividend-declaration",
+    "code": "OWN_EVENT_TOO_SMALL"
+   },
+   {
+    "name": "AFRM",
+    "metric_pct": 7.3491,
+    "prior_close": 61.64,
+    "event_close": 66.17,
+    "conviction_pct": 30,
+    "reason": "RBC upgrade (pre-open per an aggregator, exact time unconfirmed) and FDIC approval of Affirm Bank (2026-12-10 13:08 ET, an earlier session); an analyst rating plus a prior-session item on a risk-on fintech tape.",
+    "below_spec_floor": false,
+    "legacy_rule_pass": true,
+    "market_cap_usd": 20893428999,
+    "qualifying_event_date": null,
+    "reaction_session": "2026-12-11",
+    "contract_id": 465119069,
+    "source": "Benzinga https://www.benzinga.com/analyst-stock-ratings/upgrades/26/12/64088040/why-is-affirm-stock-surging-friday ; Unusual Whales https://unusualwhales.com/news/affirm-stock-rises-fdic-approval-affirm-bank-2026-12-11",
+    "code": "ANCHOR_UNRESOLVED"
+   },
+   {
+    "name": "VKTX",
+    "metric_pct": -5.5459,
+    "prior_close": 40.39,
+    "event_close": 38.15,
+    "conviction_pct": 30,
+    "reason": "Unwind of an unconfirmed AbbVie-interest social-media rumour after a ~31% two-day run (Reuters pre-open note 12-11); no deal or price. Chain hit: prior_close 40.39 equals the 2026-12-10 row's VKTX event_close; same rumour, disposition carried forward (rejected).",
+    "below_spec_floor": false,
+    "legacy_rule_pass": true,
+    "market_cap_usd": 5154446879,
+    "qualifying_event_date": null,
+    "reaction_session": "2026-12-11",
+    "contract_id": 192379311,
+    "source": "Reuters via Boursorama https://www.boursorama.com/bourse/actualites/viking-therapeutics-recule-apres-deux-jours-de-forte-hausse-28513e9688ee78fbd0c3d4b0cd9d1d3e",
+    "code": "RUMOR_ONLY"
+   },
+   {
+    "name": "DNTH",
+    "metric_pct": 6.6278,
+    "prior_close": 94.45,
+    "event_close": 100.71,
+    "conviction_pct": 30,
+    "reason": "Upsized $350M offering priced at $90 after the 2026-12-10 close; the +6.63% rebound runs against the dilution and follows a Baird target raise, so the event does not explain the direction.",
+    "below_spec_floor": false,
+    "legacy_rule_pass": true,
+    "market_cap_usd": 5313667504,
+    "qualifying_event_date": "2026-12-10",
+    "reaction_session": "2026-12-11",
+    "contract_id": 653377335,
+    "source": "Finviz https://finviz.com/stock?t=DNTH ; GuruFocus https://www.gurufocus.com/news/9252123/dianthus-therapeutics-dnth-prices-350m-share-sale-at-9000-per-share",
+    "code": "OWN_EVENT_TOO_SMALL"
+   },
+   {
+    "name": "DELL",
+    "metric_pct": -8.8457,
+    "prior_close": 329.99,
+    "event_close": 300.8,
+    "conviction_pct": 45,
+    "reason": "Reports that Nvidia will rent hardware directly to overseas cloud customers plus AI-financing strain; first-public time not found, and DELL had 11 other >=5% sessions in the window.",
+    "below_spec_floor": false,
+    "legacy_rule_pass": true,
+    "market_cap_usd": 205665845016,
+    "qualifying_event_date": null,
+    "reaction_session": "2026-12-11",
+    "contract_id": 346218218,
+    "source": "Investrade https://investrade.com/mid-morning-look-december-11-2026/ ; WaveRider https://waverider.ai/market-analysis/market-summary-midday-2026-12-11/ ; WiseView https://wiseview.ai/news/stock-market-today-2026-12-11",
+    "code": "ANCHOR_UNRESOLVED"
+   },
+   {
+    "name": "PFG",
+    "metric_pct": -8.6332,
+    "prior_close": 98.11,
+    "event_close": 89.64,
+    "conviction_pct": 30,
+    "reason": "Cyber incident and 401(k) outage, publicly confirmed about 12-06, with Bloomberg blackout reports 12-10/11 and 8-Ks after the 12-11 close; no new dated release. Chain hit: prior_close 98.11 equals the 2026-12-10 row's PFG event_close; disposition carried forward (rejected).",
+    "below_spec_floor": false,
+    "legacy_rule_pass": true,
+    "market_cap_usd": 20836255177,
+    "qualifying_event_date": null,
+    "reaction_session": "2026-12-11",
+    "contract_id": 11032,
+    "source": "CNBC https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html ; SEC 8-K https://www.sec.gov/Archives/edgar/data/1126328/000110465926136587/tm2631756d2_8k.htm ; TNW https://thenextweb.com/news/principal-cyberattack-401k-blackout-amex-mccormick",
+    "code": "ANCHOR_UNRESOLVED"
+   },
+   {
+    "name": "HBAN",
+    "metric_pct": -6.647,
+    "prior_close": 13.54,
+    "event_close": 12.64,
+    "conviction_pct": 45,
+    "reason": "Hacker claim and a confirmed cyber incident reported overnight into 12-11 (News 5 Cleveland, Bloomberg); first-public time not established, with KBW banks in a bear market.",
+    "below_spec_floor": false,
+    "legacy_rule_pass": true,
+    "market_cap_usd": 27268189506,
+    "qualifying_event_date": null,
+    "reaction_session": "2026-12-11",
+    "contract_id": 270018,
+    "source": "Bloomberg http://www.bloomberg.com/news/articles/2026-12-11/huntington-banchares-fell-5-on-cyber-incident-triggers-probe ; GuruFocus https://www.gurufocus.com/news/9252461/why-is-huntington-hban-stock-down-in-premarket-trading-today-cyber-incident-probe",
+    "code": "ANCHOR_UNRESOLVED"
+   },
+   {
+    "name": "AGLT",
+    "metric_pct": 14.0197,
+    "prior_close": 9.13,
+    "event_close": 10.41,
+    "conviction_pct": 30,
+    "reason": "Citi price-target raise to $12 (time not found); a volatile name with 8 other >=5% sessions in the window.",
+    "below_spec_floor": false,
+    "legacy_rule_pass": true,
+    "market_cap_usd": 2454924445,
+    "qualifying_event_date": null,
+    "reaction_session": "2026-12-11",
+    "contract_id": 941904811,
+    "source": "TUNCAX/Benzinga https://tuncax.com/en/news/agility-robotics-aglt-stock-up-9-42-today-on-citigroup-price-target-hike",
+    "code": "ANCHOR_UNRESOLVED"
+   },
+   {
+    "name": "WING",
+    "metric_pct": 6.425,
+    "prior_close": 149.26,
+    "event_close": 158.85,
+    "conviction_pct": 30,
+    "reason": "RBC price-target raise (time not found) and an unconfirmed early-December takeover rumour; no deal.",
+    "below_spec_floor": false,
+    "legacy_rule_pass": true,
+    "market_cap_usd": 4036597975,
+    "qualifying_event_date": null,
+    "reaction_session": "2026-12-11",
+    "contract_id": 196892722,
+    "source": "MarketScreener https://marketscreener.com/news/rbc-raises-price-target-on-wingstop-to-200-from-175-keeps-outperform-rating-ce7850d8de80f42c ; stockanalysis https://stockanalysis.com/stocks/wing/",
+    "code": "ANCHOR_UNRESOLVED"
+   },
+   {
+    "name": "LSCC",
+    "metric_pct": 8.9799,
+    "prior_close": 136.75,
+    "event_close": 149.03,
+    "conviction_pct": 30,
+    "reason": "William Blair top-pick call (about 12:25 ET per an aggregator, unconfirmed) inside the semis rebound; 8 other >=5% sessions in the window.",
+    "below_spec_floor": false,
+    "legacy_rule_pass": true,
+    "market_cap_usd": 19457896786,
+    "qualifying_event_date": null,
+    "reaction_session": "2026-12-11",
+    "contract_id": 271320,
+    "source": "Finviz https://finviz.com/stock?t=LSCC ; BestStocks https://beststocks.com/stocks/lscc/what-changed",
+    "code": "ANCHOR_UNRESOLVED"
+   },
+   {
+    "name": "META",
+    "metric_pct": 5.8521,
+    "prior_close": 649.34,
+    "event_close": 687.34,
+    "conviction_pct": 30,
+    "reason": "JPMorgan top-three internet pick plus the mega-cap AI rebound; mostly theme, no own release.",
+    "below_spec_floor": false,
+    "legacy_rule_pass": true,
+    "market_cap_usd": 1659946382461,
+    "qualifying_event_date": null,
+    "reaction_session": "2026-12-11",
+    "contract_id": 107113386,
+    "source": "Zentrix https://zentrix.ai/stocks-moving-today/ ; First Feed https://firstfeednews.com/2026/12/11/market-closing-bell-dec-11-2026/",
+    "code": "THEME_NO_OWN_EVENT"
+   },
+   {
+    "name": "TDW",
+    "metric_pct": -9.1321,
+    "prior_close": 77.31,
+    "event_close": 70.25,
+    "conviction_pct": 30,
+    "reason": "CEO change (8-K 2026-12-10 16:16 ET) judged not the driver; the -9.13% tracks the oil and offshore-services sell-off (Brent -6%).",
+    "below_spec_floor": false,
+    "legacy_rule_pass": true,
+    "market_cap_usd": 3841050574,
+    "qualifying_event_date": "2026-12-10",
+    "reaction_session": "2026-12-11",
+    "contract_id": 284447308,
+    "source": "Investing.com/finwire https://finwire.io/news/stock-markets-news/why-is-tidewater-stock-sliding-today ; Gurufocus LPG https://www.gurufocus.com/stock/LPG/summary",
+    "code": "THEME_NO_OWN_EVENT"
+   },
+   {
+    "name": "LIFE",
+    "metric_pct": 2.7621,
+    "prior_close": 37.29,
+    "event_close": 38.32,
+    "conviction_pct": 30,
+    "reason": "Milestone press release (2026-12-11 10:30 ET). IBKR overrides Nasdaq discovery: +2.76% (37.29 -> 38.32) vs +7.91%, below the 5% floor.",
+    "below_spec_floor": true,
+    "legacy_rule_pass": false,
+    "market_cap_usd": 2308689716,
+    "qualifying_event_date": "2026-12-11",
+    "reaction_session": "2026-12-11",
+    "contract_id": 850319435,
+    "source": "Finviz/GlobeNewswire https://finviz.com/news/432786/ethos-reaches-one-million-families-protected",
+    "code": "BELOW_FLOOR_ON_IBKR"
+   }
+  ],
+  "rejected_compact": {
+   "THEME_NO_OWN_EVENT": [
+    [
+     "IREN",
+     -12.0815,
+     13.74,
+     12.08,
+     null
+    ],
+    [
+     "CIFR",
+     -10.2981,
+     7.38,
+     6.62,
+     null
+    ],
+    [
+     "WULF",
+     -9.4157,
+     10.2,
+     9.2396,
+     null
+    ],
+    [
+     "GLXY",
+     -8.2247,
+     9.97,
+     9.15,
+     null
+    ],
+    [
+     "PENG",
+     -8.0749,
+     39.01,
+     35.86,
+     null
+    ],
+    [
+     "RIOT",
+     -7.5239,
+     17.81,
+     16.47,
+     null
+    ],
+    [
+     "APLD",
+     -7.3883,
+     11.64,
+     10.78,
+     null
+    ],
+    [
+     "CRWV",
+     -7.0112,
+     43.93,
+     40.85,
+     null
+    ],
+    [
+     "PEGA",
+     -6.7623,
+     29.28,
+     27.3,
+     null
+    ],
+    [
+     "CF",
+     -6.4982,
+     115.57,
+     108.06,
+     null
+    ],
+    [
+     "QBTS",
+     -6.4935,
+     9.24,
+     8.64,
+     null
+    ],
+    [
+     "NBIS",
+     -6.4613,
+     90.23,
+     84.4,
+     null
+    ],
+    [
+     "MSTR",
+     -6.1091,
+     64.33,
+     60.4,
+     null
+    ],
+    [
+     "IMNM",
+     -5.906,
+     17.44,
+     16.41,
+     null
+    ],
+    [
+     "KVYO",
+     -5.8294,
+     21.1,
+     19.87,
+     null
+    ],
+    [
+     "LPG",
+     -5.7874,
+     50.95,
+     48.0013,
+     null
+    ],
+    [
+     "NOW",
+     -5.4659,
+     79.95,
+     75.58,
+     null
+    ],
+    [
+     "RNG",
+     -5.1837,
+     71.57,
+     67.86,
+     null
+    ],
+    [
+     "SNOW",
+     -5.1505,
+     279.39,
+     265.0,
+     null
+    ],
+    [
+     "NET",
+     -5.0987,
+     330.87,
+     314.0,
+     null
+    ],
+    [
+     "NTAP",
+     -4.9899,
+     172.75,
+     164.13,
+     null
+    ],
+    [
+     "AEG",
+     -4.8544,
+     8.24,
+     7.84,
+     null
+    ],
+    [
+     "LNC",
+     -4.8387,
+     35.96,
+     34.22,
+     null
+    ],
+    [
+     "TEAM",
+     -4.8327,
+     128.5,
+     122.29,
+     null
+    ],
+    [
+     "AXS",
+     -4.8311,
+     101.22,
+     96.33,
+     null
+    ],
+    [
+     "BGR",
+     -4.8005,
+     16.5127,
+     15.72,
+     null
+    ],
+    [
+     "KLIC",
+     4.7999,
+     55.21,
+     57.86,
+     null
+    ],
+    [
+     "SMTC",
+     4.8501,
+     99.38,
+     104.2,
+     null
+    ],
+    [
+     "METAM",
+     4.9749,
+     51.86,
+     54.44,
+     null
+    ],
+    [
+     "MTSI",
+     5.0966,
+     217.4,
+     228.48,
+     null
+    ],
+    [
+     "ENTG",
+     5.1556,
+     134.61,
+     141.55,
+     null
+    ],
+    [
+     "MPWR",
+     5.2192,
+     1289.46,
+     1356.76,
+     null
+    ],
+    [
+     "ASML",
+     5.2919,
+     1247.01,
+     1313.0,
+     null
+    ],
+    [
+     "FORM",
+     5.3159,
+     72.8,
+     76.67,
+     null
+    ],
+    [
+     "VIPS",
+     5.3467,
+     11.97,
+     12.61,
+     null
+    ],
+    [
+     "VECO",
+     5.4535,
+     36.49,
+     38.48,
+     null
+    ],
+    [
+     "ALKS",
+     5.6225,
+     50.6,
+     53.445,
+     null
+    ],
+    [
+     "LYCA",
+     5.8309,
+     40.81,
+     43.1896,
+     null
+    ],
+    [
+     "TSEM",
+     6.1018,
+     121.44,
+     128.85,
+     null
+    ],
+    [
+     "RMBS",
+     6.2018,
+     77.88,
+     82.71,
+     null
+    ],
+    [
+     "GMED",
+     6.2118,
+     73.57,
+     78.14,
+     null
+    ],
+    [
+     "PVLA",
+     6.2577,
+     153.73,
+     163.35,
+     null
+    ],
+    [
+     "MU",
+     6.5103,
+     709.77,
+     755.9785,
+     null
+    ],
+    [
+     "WRBY",
+     6.5566,
+     21.81,
+     23.24,
+     null
+    ],
+    [
+     "UFPT",
+     6.5583,
+     300.08,
+     319.76,
+     null
+    ],
+    [
+     "BIDU",
+     6.5779,
+     61.57,
+     65.62,
+     null
+    ],
+    [
+     "NIO",
+     6.6532,
+     2.48,
+     2.645,
+     null
+    ],
+    [
+     "TER",
+     6.7868,
+     211.44,
+     225.79,
+     null
+    ],
+    [
+     "COHR",
+     6.9568,
+     239.19,
+     255.83,
+     null
+    ],
+    [
+     "BZ",
+     7.1864,
+     14.75,
+     15.81,
+     null
+    ],
+    [
+     "MBLY",
+     7.3427,
+     4.29,
+     4.605,
+     null
+    ],
+    [
+     "FIGR",
+     7.5917,
+     23.71,
+     25.51,
+     null
+    ],
+    [
+     "LI",
+     7.8873,
+     10.65,
+     11.49,
+     null
+    ],
+    [
+     "AVGO",
+     8.3338,
+     322.66,
+     349.55,
+     null
+    ],
+    [
+     "SITM",
+     8.6822,
+     135.91,
+     147.71,
+     null
+    ],
+    [
+     "RIVN",
+     8.7193,
+     11.01,
+     11.97,
+     null
+    ],
+    [
+     "VSEC",
+     8.7604,
+     167.8,
+     182.5,
+     null
+    ],
+    [
+     "SEZL",
+     9.9021,
+     137.85,
+     151.5,
+     null
+    ],
+    [
+     "SHOP",
+     10.5267,
+     146.2,
+     161.59,
+     null
+    ],
+    [
+     "MMYT",
+     13.1792,
+     53.19,
+     60.2,
+     null
+    ],
+    [
+     "IEP",
+     16.6667,
+     2.76,
+     3.22,
+     null
+    ]
+   ],
+   "THEME_OIL": [
+    [
+     "SSL",
+     -10.1781,
+     11.79,
+     10.59,
+     null
+    ],
+    [
+     "PTEN",
+     -9.9806,
+     10.32,
+     9.29,
+     null
+    ],
+    [
+     "MTDR",
+     -9.6863,
+     47.18,
+     42.61,
+     null
+    ],
+    [
+     "MUR",
+     -9.5285,
+     30.33,
+     27.44,
+     null
+    ],
+    [
+     "CRGY",
+     -9.5,
+     10.32,
+     9.3396,
+     null
+    ],
+    [
+     "HP",
+     -9.375,
+     34.88,
+     31.61,
+     null
+    ],
+    [
+     "NOG",
+     -9.3228,
+     21.56,
+     19.55,
+     null
+    ],
+    [
+     "TALO",
+     -8.9298,
+     14.67,
+     13.36,
+     null
+    ],
+    [
+     "PR",
+     -8.3107,
+     21.08,
+     19.3281,
+     null
+    ],
+    [
+     "APA",
+     -8.2607,
+     43.58,
+     39.98,
+     null
+    ],
+    [
+     "CRC",
+     -8.0757,
+     43.34,
+     39.84,
+     null
+    ],
+    [
+     "HAL",
+     -7.9722,
+     30.23,
+     27.82,
+     null
+    ],
+    [
+     "CHRD",
+     -7.8162,
+     123.93,
+     114.2434,
+     null
+    ],
+    [
+     "INSW",
+     -7.7716,
+     104.74,
+     96.6,
+     null
+    ],
+    [
+     "OVV",
+     -7.5578,
+     60.07,
+     55.53,
+     null
+    ],
+    [
+     "BWLP",
+     -7.2895,
+     23.87,
+     22.13,
+     null
+    ],
+    [
+     "CRK",
+     -7.2473,
+     11.32,
+     10.4996,
+     null
+    ],
+    [
+     "ECO",
+     -7.152,
+     85.57,
+     79.45,
+     null
+    ],
+    [
+     "HAFN",
+     -7.1429,
+     9.8,
+     9.1,
+     null
+    ],
+    [
+     "WHD",
+     -7.095,
+     61.17,
+     56.83,
+     null
+    ],
+    [
+     "GPOR",
+     -7.0894,
+     156.43,
+     145.34,
+     null
+    ],
+    [
+     "EQNR",
+     -6.9018,
+     39.41,
+     36.69,
+     null
+    ],
+    [
+     "RIG",
+     -6.875,
+     4.8,
+     4.47,
+     null
+    ],
+    [
+     "CVE",
+     -6.7395,
+     27.45,
+     25.6,
+     null
+    ],
+    [
+     "VG",
+     -6.5789,
+     11.4,
+     10.65,
+     null
+    ],
+    [
+     "VNOM",
+     -6.5559,
+     41.66,
+     38.9288,
+     null
+    ],
+    [
+     "WTTR",
+     -6.5409,
+     15.9,
+     14.86,
+     null
+    ],
+    [
+     "FRO",
+     -6.459,
+     47.84,
+     44.75,
+     null
+    ],
+    [
+     "LB",
+     -6.2079,
+     77.16,
+     72.37,
+     null
+    ],
+    [
+     "BTE",
+     -6.02,
+     4.0,
+     3.7592,
+     null
+    ],
+    [
+     "TRMD",
+     -6.0101,
+     37.77,
+     35.5,
+     null
+    ],
+    [
+     "MGY",
+     -5.9688,
+     22.45,
+     21.11,
+     null
+    ],
+    [
+     "NOV",
+     -5.9685,
+     17.76,
+     16.7,
+     null
+    ],
+    [
+     "LYB",
+     -5.9325,
+     50.4,
+     47.41,
+     null
+    ],
+    [
+     "AR",
+     -5.9207,
+     36.06,
+     33.925,
+     null
+    ],
+    [
+     "FANG",
+     -5.795,
+     180.5,
+     170.04,
+     null
+    ],
+    [
+     "IMO",
+     -5.5822,
+     120.74,
+     114.0,
+     null
+    ],
+    [
+     "BP",
+     -5.5392,
+     44.23,
+     41.78,
+     null
+    ],
+    [
+     "WFRD",
+     -5.5251,
+     78.86,
+     74.5029,
+     null
+    ],
+    [
+     "PBF",
+     -5.4735,
+     59.56,
+     56.3,
+     null
+    ],
+    [
+     "TRGP",
+     -5.4551,
+     307.6,
+     290.82,
+     null
+    ],
+    [
+     "SHEL",
+     -5.4358,
+     97.87,
+     92.55,
+     null
+    ],
+    [
+     "DK",
+     -5.4208,
+     56.08,
+     53.04,
+     null
+    ],
+    [
+     "SU",
+     -5.4094,
+     67.66,
+     64.0,
+     null
+    ],
+    [
+     "EOG",
+     -5.3606,
+     147.93,
+     140.0,
+     null
+    ],
+    [
+     "OKE",
+     -5.3391,
+     92.15,
+     87.23,
+     null
+    ],
+    [
+     "SLB",
+     -5.3027,
+     46.58,
+     44.11,
+     null
+    ],
+    [
+     "CLMT",
+     -5.2779,
+     28.61,
+     27.1,
+     null
+    ],
+    [
+     "XOM",
+     -5.2419,
+     161.01,
+     152.57,
+     null
+    ],
+    [
+     "DOW",
+     -5.1833,
+     27.01,
+     25.61,
+     null
+    ],
+    [
+     "CVI",
+     -5.179,
+     28.77,
+     27.28,
+     null
+    ],
+    [
+     "CVX",
+     -5.1457,
+     210.08,
+     199.27,
+     null
+    ],
+    [
+     "MEOH",
+     -5.1422,
+     60.48,
+     57.37,
+     null
+    ],
+    [
+     "CNQ",
+     -5.1029,
+     46.64,
+     44.26,
+     null
+    ],
+    [
+     "COP",
+     -5.0518,
+     135.2,
+     128.37,
+     null
+    ],
+    [
+     "DVN",
+     -5.0371,
+     43.08,
+     40.91,
+     null
+    ],
+    [
+     "DINO",
+     -4.8282,
+     86.16,
+     82.0,
+     null
+    ],
+    [
+     "TPL",
+     -4.7763,
+     267.78,
+     254.99,
+     null
+    ],
+    [
+     "WDS",
+     -4.7554,
+     21.87,
+     20.83,
+     null
+    ],
+    [
+     "DAL",
+     6.7615,
+     80.16,
+     85.58,
+     null
+    ],
+    [
+     "LUV",
+     6.8393,
+     40.94,
+     43.74,
+     null
+    ],
+    [
+     "AERO",
+     6.9343,
+     16.44,
+     17.58,
+     null
+    ],
+    [
+     "RYAAY",
+     6.9517,
+     55.67,
+     59.54,
+     null
+    ],
+    [
+     "CPA",
+     7.3936,
+     147.29,
+     158.18,
+     null
+    ],
+    [
+     "AAL",
+     9.3063,
+     11.82,
+     12.92,
+     null
+    ],
+    [
+     "LTM",
+     9.7971,
+     48.79,
+     53.57,
+     null
+    ],
+    [
+     "ALGT",
+     10.5776,
+     86.22,
+     95.34,
+     null
+    ],
+    [
+     "UAL",
+     10.8076,
+     102.15,
+     113.19,
+     null
+    ],
+    [
+     "ALK",
+     11.4946,
+     35.06,
+     39.09,
+     null
+    ]
+   ],
+   "HELD_POSITION": [
+    [
+     "SM",
+     -8.9136,
+     29.73,
+     27.08,
+     null
+    ],
+    [
+     "DDOG",
+     -5.1947,
+     174.41,
+     165.35,
+     null
+    ],
+    [
+     "CYTK",
+     -5.1223,
+     52.32,
+     49.64,
+     null
+    ],
+    [
+     "MTRN",
+     6.984,
+     190.15,
+     203.43,
+     null
+    ],
+    [
+     "ARQT",
+     8.9831,
+     29.5,
+     32.15,
+     null
+    ]
+   ],
+   "NOT_CHECKED": [
+    [
+     "JKHY",
+     -5.2307,
+     161.93,
+     153.46,
+     null
+    ],
+    [
+     "VSAT",
+     -5.147,
+     67.77,
+     64.2819,
+     null
+    ],
+    [
+     "XNCR",
+     -5.0826,
+     39.94,
+     37.91,
+     null
+    ],
+    [
+     "ATEX",
+     -5.0539,
+     108.67,
+     103.1779,
+     null
+    ],
+    [
+     "ABCL",
+     -4.9684,
+     11.07,
+     10.52,
+     null
+    ],
+    [
+     "SMDS",
+     -4.8876,
+     10.23,
+     9.73,
+     null
+    ],
+    [
+     "NXST",
+     -4.8033,
+     212.77,
+     202.55,
+     null
+    ],
+    [
+     "WEX",
+     -4.7952,
+     176.29,
+     167.8365,
+     null
+    ],
+    [
+     "FUL",
+     4.7619,
+     45.78,
+     47.96,
+     null
+    ],
+    [
+     "PBH",
+     4.8182,
+     45.66,
+     47.86,
+     null
+    ],
+    [
+     "GIL",
+     4.8446,
+     32.82,
+     34.41,
+     null
+    ],
+    [
+     "DOO",
+     4.9612,
+     56.64,
+     59.45,
+     null
+    ],
+    [
+     "CVNA",
+     4.9818,
+     74.27,
+     77.97,
+     null
+    ],
+    [
+     "RBC",
+     5.0683,
+     484.38,
+     508.93,
+     null
+    ],
+    [
+     "ATRO",
+     5.129,
+     66.68,
+     70.1,
+     null
+    ],
+    [
+     "TMDX",
+     5.2478,
+     85.75,
+     90.25,
+     null
+    ],
+    [
+     "SAIL",
+     5.2609,
+     23.38,
+     24.61,
+     null
+    ],
+    [
+     "GRND",
+     5.2889,
+     16.27,
+     17.1305,
+     null
+    ],
+    [
+     "VVVV",
+     5.3008,
+     16.79,
+     17.68,
+     null
+    ],
+    [
+     "ROAD",
+     5.4279,
+     72.22,
+     76.14,
+     null
+    ],
+    [
+     "HWM",
+     5.4907,
+     222.01,
+     234.2,
+     null
+    ],
+    [
+     "SE",
+     5.498,
+     69.48,
+     73.3,
+     null
+    ],
+    [
+     "DUOL",
+     5.5778,
+     157.59,
+     166.38,
+     null
+    ],
+    [
+     "BKD",
+     5.6144,
+     9.44,
+     9.97,
+     null
+    ],
+    [
+     "DPC",
+     5.6755,
+     32.42,
+     34.26,
+     null
+    ],
+    [
+     "FG",
+     5.688,
+     18.46,
+     19.51,
+     null
+    ],
+    [
+     "WIX",
+     6.699,
+     61.8,
+     65.94,
+     null
+    ],
+    [
+     "GENVR",
+     7.2464,
+     3.45,
+     3.7,
+     null
+    ]
+   ],
+   "OWN_EVENT_BELOW_RAIL": [
+    [
+     "MBX",
+     -4.8704,
+     82.95,
+     78.91,
+     null
+    ]
+   ]
+  },
+  "rejected_legend": {
+   "THEME_OIL": "Moved with the 2026-12-11 oil drop (Brent -6.0% to 84.77): producers, oilfield services, tankers, refiners and chemicals down; airlines and travel up. No own event identified.",
+   "THEME_NO_OWN_EVENT": "Searched or mover-list classified as a theme or beta move (semis rebound, neocloud and crypto selling, software on rates, China ADR rally, bank and insurer sympathy) with no own event.",
+   "NOT_CHECKED": "Between 4.75% and 6% with no EDGAR filing since 2026-12-10 and no mover-list mention; not searched (budget).",
+   "OWN_EVENT_BELOW_RAIL": "Own event found but the move is below 5% on its recorded basis.",
+   "HELD_POSITION": "Held name; assessed in the position sweep, not as a new B candidate.",
+   "BASIS": "Tuple closes are Nasdaq chart-endpoint discovery closes (previousClose and the 4:00 PM ET point for 2026-12-11) unless the name was IBKR-measured this run (held names), not IBKR-confirmed. qualifying_event_date is null for every tuple."
+  },
+  "degraded_legs": [
+   "BigQuery de-authed: the CROSS-ROW CLOSE-CHAIN durable query and the B four-part identity dedupe against events.queue_events and events.decision_log could not run; the chain check was done by hand against the 2026-12-10 Daily.md (hits: CORT, VKTX, PFG)",
+   "BRK/A and BRK/B: no Nasdaq print and not measured on IBKR this run (ibkr_only_measured_after_no_nasdaq_print not attempted)",
+   "10 symbols with no dated 2026-12-11 print (listed in selection_rule)",
+   "EDGAR batch: 52 of 182 symbols rate-limited on the first pass and re-fetched paced; all 182 read"
+  ],
+  "run_mode": "DEGRADED (BigQuery de-authed 2026-12-13)"
+ },
+ "tags": [
+  "D1",
+  "research-screen",
+  "degraded-bigquery-down"
+ ],
+ "superseded_by": null,
+ "source_session": "D1 2026-12-13"
+}
