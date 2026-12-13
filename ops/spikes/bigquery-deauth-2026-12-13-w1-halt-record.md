@@ -38,6 +38,15 @@ Re-authorize the Google-Cloud-BigQuery connector in claude.ai connector settings
 - **Replay order:** W1 first (its own catch-up via `catchup_safe`), then its declared dependent **W4** (`ops/cadence.yaml` `depends_on: [W1, W2, W3]`). W4 runs its own catch-up loop and recovers once the upstream's catch-up lands; it also waits on W2 and W3, which halt on the same outage.
 - **Expected signature after re-auth:** there is no W1 `run_log` row for 2026-12-13 until the catch-up replays it, and `Weekly_Catalyst_Calendar.md` stays at `2026-W49` until then. Cadence and period-watch dead-man switches may record the gap, and W4's dependency gate may hold. That is expected, not a fresh fault.
 
+## W2 slot, 2026-12-13: HALTED
+
+- **Clock at pre-flight:** UTC `2026-12-13 08:02`, Denver `01:02 MST` (Sunday), ISO week **2026-W50**. W2 (Post-Event Enrichment, Strategy B), fired on schedule (cron `0 8 * * 0`).
+- **Signature:** the same one. Reconnecting the Google-Cloud-BigQuery connector with its existing sign-in was refused, so the SAME-DAY DOUBLE-RUN GUARD read of `ops.run_log` could not be issued. As a diagnostic only, `bq ls` with the session's ambient CLI credentials returned `Invalid Credentials`. Auth class, non-waitable, so no retry ladder.
+- **Disposition: HALTED**, per the disposition table's `catchup_safe` HALT row. Every W2 input is BigQuery: D1 `research-screen` and candidate rows since W2's last completion (the watermark itself is in `ops.run_log`), `events.queue_events` dedup, `state.current_regime` for the ROUTER GATE, and `state.current_positions`. Its owed writes are too: the `post-event-enrichment` decision row, `ops.web_calls` and run logging.
+- **Not done:** no sub-agents spawned, and no Parallel, FMP, IBKR or HF call was made, so **METERED SPEND: ZERO**, no `ops.web_calls` row is owed, and the SEARCH GUARD was never reached (no `[Routine paused]` email). `Weekly_Post_Event_Screen.md` was NOT rewritten. Its first line is still `2026-W49`, so W4's freshness gate sees W2 as not fresh for 2026-W50.
+- **Calendar:** one line, `UPDATE 01:03 MST W2 halted`, added to event `ipc6qa1m373t0q8shmhs2ktlno`. The description was well under the cap.
+- **Never read this as a quiet week:** B's intake, router state and trajectory series are UNKNOWN for 2026-W50. The catch-up path replays W2 after re-auth, and W2's own double-run guard keeps that replay to a single run.
+
 ## Unfiled findings
 
 - None new. `ops.alerts` is unreachable, so nothing was filed.
