@@ -56,6 +56,15 @@ Re-authorize the Google-Cloud-BigQuery connector in claude.ai connector settings
 - **Calendar:** one line, `UPDATE 02:05 MST W3 halted`, added to event `ipc6qa1m373t0q8shmhs2ktlno`.
 - **Never read this as a quiet week:** thesis status for every open A/B/C/E position (including W49's further-research name MCY) is UNKNOWN for 2026-W50. The catch-up path replays W3 after re-auth, and W3's own double-run guard keeps that replay to a single run.
 
+## M1R slot, 2026-12-13: HALTED
+
+- **Clock at pre-flight:** UTC `2026-12-13 13:06`, Denver `06:06 MST` (Sunday). M1R (Out-of-cycle Regime Re-score), fired on schedule (cron `0 13 * * 0,1,2,3,4`).
+- **Signature:** the same one. Reconnecting the Google-Cloud-BigQuery connector with its existing sign-in was refused, so the pre-flight `state.trading_day_today` read could not be issued. As a diagnostic only, `bq query` with the session's ambient CLI returned `Cannot start a job without a project id`, then `Invalid Credentials` with an explicit project (`gcloud auth list`: no credentialed accounts). Auth class, non-waitable, so no retry ladder.
+- **Disposition: HALTED**, per the disposition table's M1R row (queue-driven AND `catchup_safe`). The fast path was not entered: STEP 1's gate (`state.open_queue_detail`, queue `PENDING_REGIME_REFRESH`) could not be read, so whether a regime-refresh item is open is **UNKNOWN**. This is NOT the quiet-day "No open regime-refresh item" outcome.
+- **Not done:** no `ops.run_log` row (not even `started`), no `CALL ops.sp_auto_resolve_alerts()`, no `events.regime_events` or `events.queue_events` write, no STEP 4 alert resolve. No sub-agents spawned, and no Parallel, FMP, IBKR or HF call was made, so **METERED SPEND: ZERO**, no `ops.web_calls` row is owed, and the SEARCH GUARD was never reached (no `[Routine paused]` email).
+- **Calendar:** one line, `UPDATE 06:07 MST M1R halted`, added to event `ipc6qa1m373t0q8shmhs2ktlno` (description well under the cap).
+- **Recovery:** the catch-up path replays M1R after re-auth; its gate predicate is `due_date <= today`, so any item due today is still found, and a drained item makes a second fire a no-op. `ops/cadence.yaml` declares no `depends_on` consumer of M1R, so no dependent replay is owed. No `ops.run_log` backfill.
+
 ## Unfiled findings
 
 - None new. `ops.alerts` is unreachable, so nothing was filed.
