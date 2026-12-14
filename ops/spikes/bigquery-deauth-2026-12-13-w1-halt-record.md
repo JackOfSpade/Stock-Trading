@@ -145,6 +145,18 @@ Re-authorize the Google-Cloud-BigQuery connector in claude.ai connector settings
 - **Not to be backfilled `completed`** (RUNBOOK §48). The next genuine attacker fire, Mon 2026-12-14 18:00 MST, or a catch-up replay, does the scan.
 - **Calendar:** one line added to event `ipc6qa1m373t0q8shmhs2ktlno` (the description had ample headroom). The sanctioned material addition: this is the first review-lane routine blocked; every earlier report was on the research or capital path.
 
+## Adversarial Review Orchestrator slot, 2026-12-13: HALTED
+
+- **Clock at pre-flight:** UTC `2026-12-14 00:35`, **Denver `2026-12-13 17:35 MST` (Sunday)**. The operating-plane date is **2026-12-13**. The orchestrator fired on its regular schedule, 35 minutes after the attacker.
+- **Signature:** the same one. The trigger's QUEUE GATE (`CALL ops.sp_queue_gate('AR_orc', ...)`) could not be issued: the Google-Cloud-BigQuery connector refused a reconnect with its existing sign-in. Diagnostic only: `bq query 'SELECT 1'` returned `Invalid Credentials`. This is the auth class, which is non-waitable, so no retry ladder ran. A gate that errors writes nothing and hands off to the full section.
+- **Disposition: HALTED**, per the FLEET CONNECTOR-DOWN DISPOSITION TABLE's AR_orc row (HALT, through the UPSTREAM-HALT LIMB, with AR_att's limb cascading to it). Every input (`state.open_queue_detail` `attacker-complete` rows, `state.adversarial_reviews_current`, the AR_att transcripts) and every output (`ops.sp_write_adversarial_review`, the queue drain, `ops.sp_score_theater`, `sp_raise_alert_once`, `ops.run_log`) is BigQuery.
+- **Not done:** no `ops.run_log` row (not even `started`), no `sp_auto_resolve_alerts`, no due scan, no grading, no echo check and no artifact-drift resolve. No sub-agents were spawned. No Parallel, FMP, IBKR or HF call was made, so **METERED SPEND: ZERO**. The SEARCH GUARD was never reached, so no `[Routine paused]` email was sent. **The quiet-day line was NOT emitted:** the `attacker-complete` backlog is **UNKNOWN, not empty**.
+- **Upstream note:** the paired attacker slot also halted (section above), so nothing new could have reached `attacker-complete` today. Any backlog from before today is unreadable.
+- **HISTORY-DEPTH PRECHECK (git half):** `git rev-parse --is-shallow-repository` = `false`. `origin/main` head is `678a8834` (2026-12-14 00:10Z).
+- **Recoverable vs not:** everything is recoverable exactly. The orchestrator's due predicate is `<= today`, so any entry due on 2026-12-13 is still due at the next fire. Only the timing slips. Queue-driven and not `catchup_safe`: no replay is owed. The next regular fire (Mon 2026-12-14 18:35 MST) picks it up, **after** the attacker's 18:00 MST fire.
+- **Not to be backfilled `completed`** (RUNBOOK §48).
+- **Calendar:** one line added to event `ipc6qa1m373t0q8shmhs2ktlno`. It is not a material escalation: the AR_att line already forecast this slot.
+
 ## Unfiled findings
 
 - None new. `ops.alerts` is unreachable, so nothing was filed.
