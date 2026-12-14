@@ -130,6 +130,21 @@ Re-authorize the Google-Cloud-BigQuery connector in claude.ai connector settings
 - **Calendar:** one line, `UPDATE 16:20 MST D2 halted ...`, added to event `ipc6qa1m373t0q8shmhs2ktlno`.
 - **Metered spend:** IBKR reads only (two). No Parallel, FMP or HF call was made, so no `ops.web_calls` row is owed and the SEARCH GUARD was never reached.
 
+## Adversarial Review Attacker slot, 2026-12-13: HALTED
+
+- **Clock at pre-flight:** UTC `2026-12-14 00:05`, **Denver `2026-12-13 17:05 MST` (Sunday)**. The operating-plane date is **2026-12-13**, not the UTC 12-14. The adversarial-review attacker fired on schedule (cron `0 0 * * 1,2,3,4,5`, the Denver-evening slot).
+- **Signature:** the same one. The trigger's QUEUE GATE (`CALL ops.sp_queue_gate('AR_att', ...)`) could not be issued: reconnecting the Google-Cloud-BigQuery connector with its existing sign-in was refused. Diagnostic only: `bq ls --project_id=stock-trading-498512` returned `Invalid Credentials`, and `gcloud auth list` showed no credentialed accounts. Auth class, non-waitable, so no retry ladder. A gate that errors writes nothing and hands off to the full section, and that section's CONNECTOR-DOWN DISPOSITION then requires a HALT.
+- **Disposition: HALTED**, per the attacker section's own CONNECTOR-DOWN DISPOSITION. This routine's only input (`state.open_queue_detail`, queue `PENDING_REVIEW`) and every output it has (`ops.sp_write_adversarial_review`, the `attacker-complete` transition, `sp_raise_alert_once`, `ops.run_log`) are BigQuery.
+- **Not done:** no `ops.run_log` row (not even `started`), no `sp_auto_resolve_alerts`, no STEP 0 reconciliation, no due scan, no RESIDUAL SWEEP and no heal check. No transcript or queue write, no alert, and no sub-agents spawned. No Parallel, FMP, IBKR or HF call was made, so **METERED SPEND: ZERO** and the SEARCH GUARD was never reached (no `[Routine paused]` email). **The quiet-day line was NOT emitted:** the review lane's state is **UNKNOWN, not empty**.
+- **Measured account:** the lane's last enqueue date and the current gap are **UNKNOWN**, because both come from `events.queue_events`, and there is no repo mirror of that queue (the retired `Pending_Adversarial_Reviews.md` is not one). Prior only, not a finding: the lane's only recurring producer is the month-start `divergence-review` batch from M1b, so a 2026-12 batch is plausibly open or already drained. Nothing in this fire can tell which.
+- **HISTORY-DEPTH PRECHECK (git half):** `git rev-parse --is-shallow-repository` = `false`, so the clone is complete. `origin/main` head is `2a958f67` (2026-12-13 23:20Z).
+- **Recoverable vs not:**
+  - *Recoverable exactly:* STEP 0, the due scan and the RESIDUAL SWEEP all replay against the same committed artifacts. An entry due today is still due on the replay.
+  - *Not recoverable:* the due-date timing for anything whose `attacker_due_date` is 2026-12-13 or earlier. Its paired `orchestrator_due_date` slips with it.
+- **Cascade to the orchestrator slot:** the orchestrator's due predicate needs `status = 'attacker-complete'`, which only the attacker writes. Even if re-auth lands first, an orchestrator fire before the attacker's replay will correctly find nothing, and **must not read that as a quiet lane**. Replay the pair in order: attacker first, then orchestrator.
+- **Not to be backfilled `completed`** (RUNBOOK §48). The next genuine attacker fire, Mon 2026-12-14 18:00 MST, or a catch-up replay, does the scan.
+- **Calendar:** one line added to event `ipc6qa1m373t0q8shmhs2ktlno` (the description had ample headroom). The sanctioned material addition: this is the first review-lane routine blocked; every earlier report was on the research or capital path.
+
 ## Unfiled findings
 
 - None new. `ops.alerts` is unreachable, so nothing was filed.
