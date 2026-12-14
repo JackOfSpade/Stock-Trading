@@ -236,3 +236,38 @@ Re-authorize the Google-Cloud-BigQuery connector in claude.ai connector settings
 - **Calendar:** one line, `UPDATE 15:45 MST Mon 12-14 D2a halted (2nd day). ...`, was added to event `ipc6qa1m373t0q8shmhs2ktlno` (description ~3.1 KB, well under the 8,192 cap). The material addition is that the park cover now misses a real session and the first trading-day snapshot is lost.
 - **Metered spend:** IBKR reads only. No Parallel, FMP or HF call was made, so no `ops.web_calls` row is owed and the SEARCH GUARD was never reached.
 - **Unfiled findings:** none new. The park cover carry-over is in scope for D2a's own next run (Step 0 §13.E), so no queue row is needed.
+
+## D2 slot, 2026-12-14: HALTED (second day of the incident)
+
+- **Clock at pre-flight:** UTC `2026-12-14 23:15`, Denver `16:15 MST` (Monday, a trading day, after the close). D2 fired on its own cron. D2a's chain-call did not fire because D2a halted.
+- **Signature:** unchanged. Reconnecting the Google-Cloud-BigQuery MCP connector with its existing sign-in was refused. Diagnostic only: `bq query` with `--project_id` returned `Invalid Credentials`. Auth class, non-waitable, so the retry ladder was not entered. The SAME-DAY IDEMPOTENCY GUARD and the CATCH-UP CHECK's `state.routine_catchup_window` read could not be issued.
+- **Disposition: HALTED**, per D2's CONNECTOR-DOWN DISPOSITION. Two separate reasons apply:
+  - (a) the connector cannot be read;
+  - (b) the FATAL DEPENDENCY GATE would also RAISE against a live connector: D2a halted with no `ops.run_log` row, and D1 degraded with its terminal row deferred.
+- **Not done:** no `ops.run_log` row (not even `started`), no `sp_auto_resolve_alerts`, no ROUTER EVERY-RUN DUTIES, no STEP 1 drain, no `events.*` write, no alert, and no order or instruction created or deleted. **`Watchlist.md` was NOT edited.** The four-part B identity dedupe for the five handoffs is a BigQuery read. The CLOSED-WINDOW COHORT annotation is left for the replay, as it was on 12-13.
+- **Connector-free checks run (per the limb):**
+  - *Prose vs `d1_actions` cross-check, today's `Daily.md` (commit `2a39d221`): MATCH, 7 vs 7.*
+    - Exits: 2 vs 2 (B:IRTC convergence target $111, 12-14 close 112.43; B:NRIX invalidation_1).
+    - New B thesis handoffs: 5 vs 5. BMY (event 2026-12-14), ORKA (2026-12-14), GME (2026-12-10), FIZZ (2026-12-10), CORT (2026-12-11).
+    - Add, watchlist, router and park: 0 vs 0. The block parses as YAML.
+    - Every handoff's `source_research_screen_id` reads "DEFERRED (BigQuery down)". The replay must take those ids from D1's deferred-writes landings (12-13, then 12-14), not from this record.
+  - *HISTORY-DEPTH PRECHECK (git half):* the clone is not shallow. `origin/main` has 2186 commits, so the window is fully visible.
+    - Git's last D2 landing is still `7f1a6b3b` (D2 2026-12-10).
+    - `Daily.md` commits since then: `b1d78e83` (12-13) and `2a39d221` (12-14).
+    - 12-14's block already carries every unconsumed 12-13 bullet. Union both snapshots on replay and dedupe by the fields; do not double-convert.
+- **Measured cost of the halt:**
+  - *Broker state at 23:16Z:* `get_account_orders(show_completed=true)` = `[]` and `get_order_instructions` = `[]`. No re-craft was due, and nothing live was stranded. `state.open_orders` could not be read.
+  - *Two B exits (IRTC, NRIX) NOT staged for Tue 2026-12-15.* This is the second missed session for both: they were owed for Mon 12-14. The cost is continued market exposure on two positions whose exit criteria are mechanical. No analysis is lost.
+  - *Five B thesis handoffs:* the entry windows (10 trading days) close no earlier than about 12-24 (GME/FIZZ/CORT) and 12-29 (BMY/ORKA), so the slip is not yet perishable. As of D2 2026-12-10 the B router read DO-NOT-ACTIVATE (unverified tonight). If that still holds, the replay router-declines them or keeps them index-only.
+  - *Item 2b ENTRY-FUNDING PAIRED SELL:* nothing is owed, because no entry BUY is working.
+  - *Park conversion (item 6):* retired 2026-10-15, so no cost. The −$401.88 cover belongs to D2a §13.E (see D2a's 12-14 section).
+- **Recoverable vs not:**
+  - *Recoverable, the replay re-derives it:* all seven `d1_actions` bullets, from `2a39d221:Daily.md` (and `b1d78e83`) via `git show`. Re-verify exit criteria and re-measure the handoff moves (QUALIFYING-MOVE RE-MEASUREMENT) on live data. No share counts or reference prices are frozen here, on purpose.
+  - *UNKNOWN, never empty:* `state.open_queue` (STEP 1 drain set), the measured-trigger set, unanswered `FUNDAMENTAL_AXIS` dates and the daily divergence outcomes. The VIX/breadth triggers D2 serviced on 12-10 may have mirrored since then. That is unknown until D2a backfills the 12-11 and 12-14 TECHNICAL_SIGNAL rows.
+  - *Not recoverable:* the Tue 12-15 session timing of the two exits.
+- **Owed by the replay (D2, after D2a's catch-up lands):** the ARQT/MTRN convergence-target verification carried from D1 12-13 §6; the five-handoff four-part dedupe; then the normal run.
+- **Declared dependents (`ops/cadence.yaml`):** D3 and the evening routines downstream of D2 run their own catch-up loops and recover once D2's replay lands.
+- **Not to be backfilled `completed`** (RUNBOOK §48).
+- **Calendar:** one line, `UPDATE 16:18 MST Mon 12-14 D2 halted (2nd day) ...`, added to event `ipc6qa1m373t0q8shmhs2ktlno`.
+- **Metered spend:** IBKR reads only (two). No Parallel, FMP or HF call was made, so no `ops.web_calls` row is owed and the SEARCH GUARD was never reached.
+- **Unfiled findings:** none new.
