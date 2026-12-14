@@ -173,9 +173,21 @@ Re-authorize the Google-Cloud-BigQuery connector in claude.ai connector settings
 - **Not to be backfilled `completed`** (RUNBOOK §48).
 - **Calendar:** one line, `UPDATE 17:48 MST D3 halted ...`, added to event `ipc6qa1m373t0q8shmhs2ktlno`. The description was well under the cap. It is not a material escalation.
 
+## OPS0 slot, 2026-12-13: HALTED
+
+- **Clock at pre-flight:** UTC `2026-12-14 04:31`, **Denver `2026-12-13 21:31 MST` (Sunday)**. The operating-plane date is **2026-12-13**. OPS0 (Cadence Watchdog) fired on schedule. The Google-Cloud-BigQuery connector was retried once and refused (it needs a fresh sign-in). There are no `gcloud`/`bq` credentials in the container either.
+- **Disposition:** HALT, per the FLEET CONNECTOR-DOWN DISPOSITION TABLE (OPS0 row). No `ops.run_log` row, no `ops.alerts` row, no `events.decision_log` row, no `ops.catchup_refire_log` row.
+- **Steps not performed, state UNKNOWN (not "nothing pending"):** STEP 1/2 (`state.catchup_refire_readiness`), STEP 2b (never-refire manual-rerun notices for D2a/D2, which are both owed per their sections above), STEP 2c (`state.staged_order_reconciliation_overdue`), STEP 5 (web-call coverage, FMP budget), and the unfiled-findings intake (it runs on OPS0's first run after re-auth).
+- **STEP 3 (Sunday trigger-config sweep) did not run for 2026-W50.** It needs `ops.sp_record_trigger_observation` / `ops.trigger_change_intents` writes and a `trigger-audit` decision-log row, all BigQuery. Separately, no `RemoteTrigger` tool is in this session, so even with BigQuery up this sweep would have gone to its FALLBACK-2 `trigger_audit_needs_chrome` alert. The next Sunday sweep is 2026-12-20. `instruction`/`enabled` drift keep their nightly headless coverage (`state.instruction_drift`) once BigQuery is back.
+- **STEP 4 (git landing sweep), git half only — no connector needed:** `git rev-parse --is-shallow-repository` = `false` (DEEPENED-OK; the clone is complete). After `git fetch --prune`, `origin/main` = `0d944017`, and **every `origin/claude/*` ref is an ancestor of `origin/main`. Zero stranded candidates.** (c)/(e) would have raised and resolved nothing on that evidence. (f) needs `ops.run_log` and was not run.
+- **Recoverable vs not:** everything is recoverable. Each OPS0 read is a current-state view, and STEP 2b's notices are re-derived nightly from `state.cadence_watch`, so the first post-re-auth OPS0 run sees what tonight would have seen. OPS0 is not `catchup_safe`, so no replay is owed. The next regular fire is Mon 2026-12-14 21:30 MST. `ops/cadence.yaml` declares no `depends_on` consumer of OPS0, so no dependent replay is owed.
+- **Not to be backfilled `completed`** (RUNBOOK §48).
+- **Calendar:** one line, `UPDATE 21:31 MST OPS0 halted ...`, added to event `ipc6qa1m373t0q8shmhs2ktlno`. It is not a material escalation.
+
 ## Unfiled findings
 
-- None new. `ops.alerts` is unreachable, so nothing was filed.
+- None new.
+- **OPS0 slot (owner: OPS0 / Q4 step E):** the weekly trigger-config sweep for 2026-W50 was not performed (see OPS0's section). File it as an `ops.alerts` info row on intake so the coverage gap stays on record until the 2026-12-20 sweep. `ops.alerts` is unreachable, so nothing was filed.
 - **D2a slot (for the next D2a run, which owns it):** the broker shows settled cash of -$401.94 on 2026-12-13 with no live orders. If the bridge-adjusted figure confirms it at or below -$5, the §13.E park cover is owed at the first session with BigQuery back. It is in scope for that run's ordinary Step 0, so no separate queue row is needed.
 - **D3 slot:** none new.
 - **D2 slot:** none new. The ARQT/MTRN convergence check and the two unstaged B exits are owned by D2's own replay (see D2's section), so no queue row is needed.
