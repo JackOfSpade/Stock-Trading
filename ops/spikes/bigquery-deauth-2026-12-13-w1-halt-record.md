@@ -184,6 +184,18 @@ Re-authorize the Google-Cloud-BigQuery connector in claude.ai connector settings
 - **Not to be backfilled `completed`** (RUNBOOK §48).
 - **Calendar:** one line, `UPDATE 21:31 MST OPS0 halted ...`, added to event `ipc6qa1m373t0q8shmhs2ktlno`. It is not a material escalation.
 
+## W5 slot, 2026-12-13: HALTED
+
+- **Clock at pre-flight:** UTC `2026-12-14 05:06`, **Denver `2026-12-13 22:06 MST` (Sunday)**. The operating-plane date is **2026-12-13**. W5 (Factbase & Analytics Consolidation) fired on schedule.
+- **Signature:** the same one. Reconnecting the Google-Cloud-BigQuery connector with its existing sign-in was refused, so the SAME-DAY DOUBLE-RUN GUARD read of `ops.run_log` and the `state.trading_day_today` anchor could not be issued. Diagnostic only: `bq query` returned `Cannot start a job without a project id`, then `Invalid Credentials` with an explicit project, and `gcloud auth list` showed no credentialed accounts. Auth class, non-waitable, so no retry ladder.
+- **Disposition: HALTED**, per the FLEET CONNECTOR-DOWN DISPOSITION TABLE's W5 row (HALT, `catchup_safe`). Halting is over-determined: the FATAL dependency gate (`sp_assert_deps('W5', ['W4'])`) would also RAISE against a live connector, because W4 has no completion this week (W1/W2/W3 halted above, and this record has no W4 section).
+- **Not done:** no `ops.run_log` row (not even `started`), no `sp_auto_resolve_alerts`. No factbase mirroring: `Watchlist.md`, `Operating_Protocols.md`, `B_Sub_Pattern_Taxonomy.md` and `strategy/roster.yaml` were NOT edited, because every mirror is driven by an `events.decision_log` read since the last W5 watermark. No analytics review (calibration, wash-sale, process scorecard, capital-utilisation heals, period-missed heal, external-spend digest), no SPEC-DEFECT NOTICE INTAKE, no review-lane enqueue-gap check, none of the five active_auto loops (no heartbeat INSERTs, no auto-revert checks), no arsenal digest, theater/referee scoring, research-quality or capital-allocation/research-screen scorecards, no market-calendar auto-extend, no NO-GO shadow open/close, no vocabulary-drift watch, and no W5 outcome entry. No sub-agents were spawned and no Parallel, FMP, IBKR or HF call was made. **METERED SPEND: ZERO. No Parallel, web_search, web_fetch, FMP or HF call by the orchestrator or ANY sub-agent — an honest zero, not an omission.** No `ops.web_calls` row is owed, and the SEARCH GUARD was never reached (no `[Routine paused]` email). **Never read this as a quiet week:** the SPEC-DEFECT intake backlog, every heal condition and every loop readiness are **UNKNOWN, not clean**.
+- **Recoverable vs not:** everything is recoverable exactly. W5's mirroring is watermarked on the last `completed` W5 run, so the replay re-scans every `events.decision_log` entry this slot would have read (the same self-heal the plan describes for a stranded W5). The analytics reads are current-state views. NO-GO shadow close-outs are keyed on `horizon_days` elapsed, so a late close-out marks a slightly later price but loses no row. The SPEC-DEFECT two-cycle escalation clock counts *completed* W5 runs, so this halt does not advance it.
+- **Recovery:** W5 is `catchup_safe`, so the catch-up path replays it after re-auth. It must land **after** W4's replay, which itself waits on W1, W2 and W3. The next regular fire is Sun 2026-12-20.
+- **HISTORY-DEPTH (git half):** `git rev-parse --is-shallow-repository` = `false`. `origin/main` head is `b76eeb2a`.
+- **Not to be backfilled `completed`** (RUNBOOK §48).
+- **Calendar:** one line, `UPDATE 22:08 MST W5 halted ...`, added to event `ipc6qa1m373t0q8shmhs2ktlno`. The description was well under the cap. It is not a material escalation.
+
 ## Unfiled findings
 
 - None new.
@@ -191,3 +203,4 @@ Re-authorize the Google-Cloud-BigQuery connector in claude.ai connector settings
 - **D2a slot (for the next D2a run, which owns it):** the broker shows settled cash of -$401.94 on 2026-12-13 with no live orders. If the bridge-adjusted figure confirms it at or below -$5, the §13.E park cover is owed at the first session with BigQuery back. It is in scope for that run's ordinary Step 0, so no separate queue row is needed.
 - **D3 slot:** none new.
 - **D2 slot:** none new. The ARQT/MTRN convergence check and the two unstaged B exits are owned by D2's own replay (see D2's section), so no queue row is needed.
+- **W5 slot (owner: OPS0 intake):** the calendar event logs `SL2 halted` (18:07 MST) and this file has no SL2 section, and no W4 line appears on either surface. Either those slots did not land their repo records or W4 did not fire. Check `ops.run_log` and the trigger history for SL2 and W4 on 2026-12-13 at intake. Nothing was filed, because `ops.alerts` is unreachable.
