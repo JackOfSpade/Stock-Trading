@@ -204,3 +204,15 @@ Re-authorize the Google-Cloud-BigQuery connector in claude.ai connector settings
 - **D3 slot:** none new.
 - **D2 slot:** none new. The ARQT/MTRN convergence check and the two unstaged B exits are owned by D2's own replay (see D2's section), so no queue row is needed.
 - **W5 slot (owner: OPS0 intake):** the calendar event logs `SL2 halted` (18:07 MST) and this file has no SL2 section, and no W4 line appears on either surface. Either those slots did not land their repo records or W4 did not fire. Check `ops.run_log` and the trigger history for SL2 and W4 on 2026-12-13 at intake. Nothing was filed, because `ops.alerts` is unreachable.
+
+## D1 slot, 2026-12-14: DEGRADED (not halted), second day of the incident
+
+- **Clock at pre-flight:** UTC `2026-12-14 22:01`, Denver `15:01 MST` (Monday). D1 fired on schedule.
+- **Signature:** unchanged. The Google-Cloud-BigQuery MCP reconnect with its existing sign-in was refused. `bq query` (diagnostic only) returned `Invalid Credentials` with an explicit project id. Auth class, non-waitable, so the ladder was not entered.
+- **Disposition: DEGRADED MODE**, the same as 12-13. The research ran in full on IBKR, Parallel, FMP, HF and the key-less Nasdaq and EDGAR endpoints. Every BigQuery side-write is in `ops/spikes/bigquery-deauth-2026-12-14-d1-deferred-writes.md`. Land 12-13's record first, then 12-14's.
+- **Calendar:** one line was added to event `ipc6qa1m373t0q8shmhs2ktlno`. Its clock label reads 15:08 MST, but the line was written at about 15:02.
+- **Owed by downstream slots:** D2a, D2 and D3 HALT again while BigQuery is down.
+  - 12-14's `d1_actions` carries everything still unconsumed: IRTC and NRIX exits, the GME, FIZZ and CORT handoffs carried from 12-13, and two new B handoffs, BMY and ORKA (anchor 2026-12-14).
+  - D2's replay must run the four-part identity dedupe on all five handoffs before enqueueing.
+  - Broker settled cash is −$401.88 with no live orders, so the park cover is still owed.
+- **Unfiled findings:** see D1's 12-14 record, §6.
