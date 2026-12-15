@@ -271,3 +271,17 @@ Re-authorize the Google-Cloud-BigQuery connector in claude.ai connector settings
 - **Calendar:** one line, `UPDATE 16:18 MST Mon 12-14 D2 halted (2nd day) ...`, added to event `ipc6qa1m373t0q8shmhs2ktlno`.
 - **Metered spend:** IBKR reads only (two). No Parallel, FMP or HF call was made, so no `ops.web_calls` row is owed and the SEARCH GUARD was never reached.
 - **Unfiled findings:** none new.
+
+## Adversarial Review Attacker slot, 2026-12-14: HALTED (second day of the incident)
+
+- **Clock at pre-flight:** UTC `2026-12-15 00:06`, **Denver `2026-12-14 17:06 MST` (Monday)**. The operating-plane date is **2026-12-14**.
+- **Signature:** unchanged from the 12-13 attacker slot above. Reconnecting the Google-Cloud-BigQuery connector with its existing sign-in was refused. The trigger's QUEUE GATE (`CALL ops.sp_queue_gate('AR_att', ...)`) was tried once via `bq` and failed with `Cannot start a job without a project id`; `gcloud auth list` shows no credentialed accounts. Auth class, non-waitable. A gate that errors writes nothing and hands off to the full section, whose CONNECTOR-DOWN DISPOSITION requires a HALT.
+- **Disposition: HALTED.** Same reasons as the 12-13 attacker slot, not restated.
+- **Not done:** no `ops.run_log` row (not even `started`), no `sp_auto_resolve_alerts`, no STEP 0, no due scan, no RESIDUAL SWEEP, no heal check, no transcript, queue or alert write, no sub-agents. **METERED SPEND: ZERO** (no Parallel, FMP, IBKR or HF call), so the SEARCH GUARD was never reached. **The quiet-day line was NOT emitted:** the `PENDING_REVIEW` lane is **UNKNOWN, not empty**.
+- **Measured account:** the last enqueue date and the current gap remain **UNKNOWN** (both come from `events.queue_events`). The prior from the 12-13 attacker section stands, unchanged.
+- **HISTORY-DEPTH PRECHECK (git half):** `git rev-parse --is-shallow-repository` = `false` (complete clone, 2,188 commits reachable from `origin/main`). `origin/main` head is `dc88bd86` (2026-12-14 23:19Z).
+- **Recoverable vs not:** STEP 0, the due scan and the RESIDUAL SWEEP replay exactly. *Not recoverable:* the due-date timing of anything with `attacker_due_date` <= 2026-12-14, and its paired `orchestrator_due_date`. That window is now two days wide.
+- **Cascade:** the paired orchestrator slot (~17:35 MST) will find nothing to adjudicate and must not read that as a quiet lane. Replay in order after re-auth: attacker first, then orchestrator.
+- **Not to be backfilled `completed`** (RUNBOOK §48).
+- **Calendar:** one line, `UPDATE 17:07 MST Mon 12-14 AR_att halted (2nd day) ...`, added to event `ipc6qa1m373t0q8shmhs2ktlno`. The description had ample headroom (about 4 KB).
+- **Unfiled findings:** none new.
