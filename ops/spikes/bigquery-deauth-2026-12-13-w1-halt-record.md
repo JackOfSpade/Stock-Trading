@@ -315,3 +315,16 @@ Re-authorize the Google-Cloud-BigQuery connector in claude.ai connector settings
 - **Not to be backfilled `completed`** (RUNBOOK §48).
 - **Calendar:** one line, `UPDATE 17:48 MST Mon 12-14 D3 halted (2nd day; ...)`, added to event `ipc6qa1m373t0q8shmhs2ktlno` (about 4.8 KB, well under the cap). It is not a material escalation.
 - **Unfiled findings:** none new.
+
+## SL2 slot, 2026-12-14: HALTED (second day of the incident), hosted SL5 and SL3 not run
+
+- **Clock at pre-flight:** UTC `2026-12-15 01:05`, **Denver `2026-12-14 18:05 MST` (Monday)**. The operating-plane date is **2026-12-14**. SL2 fired on schedule.
+- **Signature:** unchanged. Reconnecting the Google-Cloud-BigQuery connector with its existing sign-in was refused. Diagnostic only: `bq query` returned `Cannot start a job without a project id` (and `Invalid Credentials` with `--project_id`), and `gcloud auth list` showed no credentialed accounts. Auth class, non-waitable, so no retry ladder ran.
+- **Disposition: HALTED**, per SL2's own CONNECTOR-DOWN DISPOSITION. The FATAL `ops.sp_assert_arsenal_enabled('SL2')` gate cannot be evaluated, so the owner's `ops.arsenal_control` kill-switch is treated as possibly SET. **Hosted SL5 and SL3 were not run either.** Hosting needs BigQuery to be reachable, and both read and write only BigQuery.
+- **Not done:** no `ops.run_log` row (not even `started`), no `sp_auto_resolve_alerts`, no `PENDING_DRAFT` scan, and no CLOSE YOUR OWN PRIOR NOTICES read. That step is deferred, not waived, and it carries to the next healthy fire. No sub-agents were spawned, and no Parallel, FMP, IBKR or HF call was made, so **METERED SPEND: ZERO** and the SEARCH GUARD was never reached. **The no-op line "No strategy-draft/revise/post-mortem tasks due." was NOT emitted:** the `PENDING_DRAFT` lane is **UNKNOWN, not empty**.
+- **Recoverable vs not:** everything is recoverable. SL2 reads no connector except BigQuery, so a replay loses nothing. Only the timing slips.
+- **Recovery:** the next SL2 fire (Tue 2026-12-15 18:05 MST) drains any due `PENDING_DRAFT` items (it uses `due_date <= today`, so a missed day is absorbed) and hosts SL5, which is not `catchup_safe`. SL3 is `catchup_safe`, and OPS2 catches it up inline.
+- **Not to be backfilled `completed`** (RUNBOOK §48).
+- **Calendar:** one line, `UPDATE 18:06 MST Mon 12-14 SL2 halted (2nd day) ...`, added to event `ipc6qa1m373t0q8shmhs2ktlno` (about 5 KB, well under the cap). It is not a material escalation.
+- **Answer to the W5 unfiled finding above (no SL2 section for 12-13):** the gap is expected. SL2's CONNECTOR-DOWN DISPOSITION says a halted SL2 slot "owes **no halt-record repo file**" (WHAT A HALTED SL2 SLOT OWES), because SL2 observes nothing perishable outside BigQuery. The 12-13 SL2 slot's calendar line is its complete record. This section is added only to answer that finding. The W4 half of the finding still stands for OPS0 intake.
+- **Unfiled findings:** none new.
