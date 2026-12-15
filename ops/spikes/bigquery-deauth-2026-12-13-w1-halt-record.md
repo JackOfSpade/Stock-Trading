@@ -298,3 +298,20 @@ Re-authorize the Google-Cloud-BigQuery connector in claude.ai connector settings
 - **Not to be backfilled `completed`** (RUNBOOK §48).
 - **Calendar:** one line, `UPDATE 17:37 MST Mon 12-14 AR_orc halted (2nd day; ...)`, added to event `ipc6qa1m373t0q8shmhs2ktlno`. Not a material escalation.
 - **Unfiled findings:** none new.
+
+## D3 slot, 2026-12-14: HALTED (second day of the incident)
+
+- **Clock at pre-flight:** UTC `2026-12-15 00:46`, **Denver `2026-12-14 17:46 MST` (Monday)**. The operating-plane date is **2026-12-14**, not the UTC 12-15. D3 (Calendar Hygiene) fired on schedule (cron `45 0 * * 1,2,3,4,5`).
+- **Signature:** unchanged. Reconnecting the Google-Cloud-BigQuery connector with its existing sign-in was refused, so neither the SAME-DAY DOUBLE-RUN GUARD read of `ops.run_log` nor the `state.trading_day_today` anchor could be issued. Diagnostic only: `bq query` returned `Cannot start a job without a project id`, and `gcloud auth list` showed no credentialed accounts. This is the auth class, which is non-waitable, so no retry ladder ran.
+- **Disposition: HALTED**, per the FLEET CONNECTOR-DOWN DISPOSITION TABLE's D3 row (HALT, `catchup_safe`). The FATAL dependency gate (`sp_assert_deps('D3', ['D2'])`) would also RAISE against a live connector, because D2 halted at 16:18 MST (section above) with no `ops.run_log` row.
+- **Not done:** the same list as the 12-13 D3 section, not restated. In short: no `ops.run_log` row (not even `started`), no BigQuery read or write of any kind, no order or instruction created or deleted, and no sub-agents. **METERED SPEND:** IBKR reads only (two). No Parallel, FMP or HF call was made, so no `ops.web_calls` row is owed and the SEARCH GUARD was never reached (no `[Routine paused]` email). **The quiet-day line was NOT emitted:** `state.open_queue`, `state.open_orders` and every monitor view are **UNKNOWN, not clean**.
+- **Connector-free reads (read-only):**
+  - *IBKR at ~00:47Z:* `get_account_orders(show_completed=true)` = `[]` and `get_order_instructions` = `[]`. Nothing is live to garbage-collect, re-craft or pre-fill re-check. Monday's session ran with no Claude order staged (D2a/D2 halted), so no order could have filled or expired today. A pending `state.open_orders` row with no live instruction is still possible, because the registry is unreadable.
+  - *Calendar walk (next 90 days, `[Claude]` full text):* the only `[Claude]` event is this incident's own `ATTENTION — RE-AUTH BigQuery connector` event (`ipc6qa1m373t0q8shmhs2ktlno`), which correctly stays until a pre-flight passes. No legacy analysis event and no `Confirm order` event exist. The operator's quarterly re-auth reminder (2027-01-01) has no `[Claude]` prefix and is not D3's to touch.
+  - *Display timezone:* the primary calendar's `timeZone` still reads `America/Toronto`. Nothing was written. The replay's DISPLAY-TIMEZONE DETECTION handles it.
+  - *HISTORY-DEPTH PRECHECK (git half):* `git rev-parse --is-shallow-repository` = `false` (2,192 commits reachable from `origin/main`). `origin/main` head is `8921a660`. The golden-scenario change-set needs D3's last `completed` timestamp from `ops.run_log`, so it was not computed. That window now spans two missed D3 fires, so the replay should expect a larger flagged set.
+- **Recoverable vs not:** everything is recoverable, as on 12-13. `state.go_without_order` is anchored to D3's own last completion (`bigquery/105`), so GOs logged across both missed nights stay in window. Only the timing slips.
+- **Recovery:** D3 is `catchup_safe`, so the catch-up path replays it after re-auth. It must land **after** D2's replay, because the dependency gate requires D2 `completed` for the day. `ops/cadence.yaml` declares no `depends_on` consumer of D3, so no dependent replay is owed. The next regular fire is Tue 2026-12-15 17:45 MST.
+- **Not to be backfilled `completed`** (RUNBOOK §48).
+- **Calendar:** one line, `UPDATE 17:48 MST Mon 12-14 D3 halted (2nd day; ...)`, added to event `ipc6qa1m373t0q8shmhs2ktlno` (about 4.8 KB, well under the cap). It is not a material escalation.
+- **Unfiled findings:** none new.
