@@ -4480,3 +4480,14 @@ The digest is the proof. A wrong repair is refused and writes nothing, so a gues
 **Turn it off.** Remove the `instruction_note` from the routine in `ops/cadence.yaml`, regenerate `ops/triggers.json` (`python scripts/print_routines.py --write`), update `ops/routine_backup.json` and the live trigger text (declare intent first). Or, with no repo change, `CREATE OR REPLACE` the procedure so it always returns `RUN`; the triggers then behave exactly as before, at the cost of one extra CALL.
 
 **Check it is working.** `SELECT routine, run_date, SUBSTR(note, 1, 90) FROM ops.run_log WHERE STARTS_WITH(note, 'QUEUE-GATE SKIP') ORDER BY log_ts DESC`.
+
+## 60. Gmail tagging of project mail — the `Stock-Trading` label *(owner request 2026-12-15)*
+
+**What it is.** One Gmail label, `Stock-Trading`, applied by ONE Gmail filter to every message this project sends or triggers, so "all emails regarding this project" is `label:Stock-Trading` (add `in:anywhere` to include Trash). The filter lives only in Gmail (Settings → Filters), not in the repo, and was created by hand in Chrome on 2026-12-15 — it is not recreated by any deploy. If it goes missing, recreate it from the query below.
+
+**Filter query (Has the words):** `(from:me subject:Stock-Trading) OR stalertprobe OR (from:calendar-notification@google.com subject:"Claude ATTENTION")`
+**Actions:** Apply label `Stock-Trading`; Never send to Spam. It deliberately does NOT skip the inbox or mark read — `verifyInboxDelivery_` in `ops/monitoring/alert_emailer.gs` probes `in:inbox`, so archiving at arrival would read as a delivery failure.
+
+**What it catches.** Alert digests and the weekly `[TEST]` canary (subject `Stock-Trading`, body token `stalertprobe`), the weekly report (also keeps its own `Trading/Weekly` label, applied by `weekly_report.gs`), the delivery-failure mail, and the `[Claude] ATTENTION` calendar notices. Calendar notices from other `[Claude]` events (e.g. subscription reminders) are intentionally NOT matched.
+
+**Limits.** A Gmail filter never applies to mail already in Trash or Spam, and the Gmail connector refuses to label trashed threads, so mail trashed before 2026-12-15 is not labelled; find it with `in:trash subject:Stock-Trading`. No `.gs` change was made, so `ALERT_SCRIPT_VERSION` and `bigquery/43` are untouched. If a new project sender is added, give its subject the `Stock-Trading` token (or extend the filter) — do not rely on the label alone.
