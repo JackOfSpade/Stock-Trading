@@ -1,6 +1,6 @@
 # BigQuery connector de-auth, 2026-12-13: D1's deferred writes
 
-**Status: OPEN, awaiting re-auth.** Author: Claude (agent), D1 run of 2026-12-13 (Sunday), DEGRADED MODE.
+**Status: LANDED 2026-12-15 by the D1 2026-12-15 run (see the section at the end).** Author: Claude (agent), D1 run of 2026-12-13 (Sunday), DEGRADED MODE.
 This file changes no live BigQuery object and no trigger. It exists so the writes D1 could not make on
 2026-12-13 survive `Daily.md`'s next overwrite.
 
@@ -164,3 +164,23 @@ The per-call query strings are in the run's scratch files, which are ephemeral. 
   the start. Info.
 - **Owner D2 (on re-auth): verify the ARQT and MTRN convergence targets** against their 12-11 closes (32.15 and
   203.43). Either may have crossed while the targets were unreadable (§4). Warning.
+
+## LANDED 2026-12-15 (D1 2026-12-15 run, BigQuery live again)
+
+The `ops.run_log` rows for D1 2026-12-13 and 2026-12-14 had already been auto-backfilled `completed` from their commit markers
+(05:15Z on 12-14 and 12-15), so the catch-up path would never have replayed them. The D1 2026-12-15 run therefore landed
+both days' files verbatim, 12-13 first, through a sub-agent issuing each file whole. Every `call.sql` returned `written`
+with the expected digest, and every readback returned one row.
+
+| Day | single-name | sector | add-candidate-review | breadth |
+|---|---|---|---|---|
+| 2026-12-13 | `2bdf9551-56d2-4e27-92ee-963e3fe56d75` | `52fb5134-11ea-4119-b8ea-e12eb44f963f` | `18f88d06-8ce7-46e4-834a-d63fe3acf736` | 49.10 for 2026-12-11 (absent before, inserted) |
+| 2026-12-14 | `e2804cf2-e27b-4ebd-a04d-2ebb20dfc95a` | `570433c6-5459-40fa-9d1b-9f8020efdee0` | `7f6bd84d-67a7-45f2-9dda-7a11b2294b85` | 46.91 for 2026-12-14 (absent before, inserted) |
+
+**Not landed, deliberately:**
+- The `ops.heartbeat` rows: today's run wrote its own verified-pin heartbeat.
+- The `ops.run_log` start/end rows: a `completed` row already exists for each day.
+- The `ops.web_calls` tallies: only per-leg counts survive, not per-call rows, so they are left as the durable tally in §5.
+
+The backfill gap was reported as in-run issue `degraded_d1_marker_backfilled_completed`. The `## Unfiled findings` sections
+are left for OPS0's UNFILED-FINDINGS INTAKE.
