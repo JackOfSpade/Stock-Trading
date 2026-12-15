@@ -285,3 +285,16 @@ Re-authorize the Google-Cloud-BigQuery connector in claude.ai connector settings
 - **Not to be backfilled `completed`** (RUNBOOK §48).
 - **Calendar:** one line, `UPDATE 17:07 MST Mon 12-14 AR_att halted (2nd day) ...`, added to event `ipc6qa1m373t0q8shmhs2ktlno`. The description had ample headroom (about 4 KB).
 - **Unfiled findings:** none new.
+
+## Adversarial Review Orchestrator slot, 2026-12-14: HALTED (second day of the incident)
+
+- **Clock at pre-flight:** UTC `2026-12-15 00:35`, **Denver `2026-12-14 17:35 MST` (Monday)**. The operating-plane date is **2026-12-14**.
+- **Signature:** unchanged. The trigger's QUEUE GATE (`CALL ops.sp_queue_gate('AR_orc', ...)`) could not be issued: reconnecting the Google-Cloud-BigQuery connector with its existing sign-in was refused. Diagnostic only: `bq ls` returned `Invalid Credentials`. Auth class, non-waitable, so no retry ladder ran. A gate that errors writes nothing and hands off to the full section.
+- **Disposition: HALTED**, per the FLEET CONNECTOR-DOWN DISPOSITION TABLE's AR_orc row. Same reasons as the 12-13 orchestrator slot, not restated. The UPSTREAM-HALT LIMB does not apply as such (it covers a fire whose own pre-flight passes); this fire's own pre-flight failed.
+- **Not done:** no `ops.run_log` row (not even `started`), no `sp_auto_resolve_alerts`, no dependency gate, no STEP 0 / 0.5, no due scan, no RESIDUAL SWEEP, no NOTICE-CLOSE PASS, no grading, echo check or artifact-drift resolve. No sub-agents were spawned. **METERED SPEND: ZERO** (no Parallel, FMP, IBKR or HF call), so the SEARCH GUARD was never reached. **The quiet-day line was NOT emitted:** the `attacker-complete` backlog is **UNKNOWN, not empty**.
+- **Upstream note:** the paired attacker slot halted at 17:06 MST (section above), so nothing new could have reached `attacker-complete` today.
+- **HISTORY-DEPTH PRECHECK (git half):** `git rev-parse --is-shallow-repository` = `false` (2,190 commits reachable from `origin/main`). `origin/main` head is `28cf1d40`.
+- **Recoverable vs not:** everything is recoverable exactly; the due predicate is `<= today`. Only the timing slips (now two days). Queue-driven and not `catchup_safe`: no replay owed. The next regular fire picks it up, **after** the attacker's fire.
+- **Not to be backfilled `completed`** (RUNBOOK §48).
+- **Calendar:** one line, `UPDATE 17:37 MST Mon 12-14 AR_orc halted (2nd day; ...)`, added to event `ipc6qa1m373t0q8shmhs2ktlno`. Not a material escalation.
+- **Unfiled findings:** none new.
