@@ -161,7 +161,7 @@ END;
 
 The per-call query strings are in the run's scratch files, which are ephemeral. This table is the durable tally.
 
-## 6. Unfiled findings (`ops.alerts` unreachable; RUNBOOK §26 step 4, OPS0 intake)
+## 6. Unfiled findings (`ops.alerts` unreachable; RUNBOOK §26 step 4, OPS0 intake) — FILED 2026-12-15
 
 - **Owner D2 (on re-auth), warning: five B thesis handoffs now span two `Daily.md` files.** GME, FIZZ and CORT
   appear in both 12-13's and 12-14's `d1_actions`. The four-part identity dedupe on fields must hold so each is
