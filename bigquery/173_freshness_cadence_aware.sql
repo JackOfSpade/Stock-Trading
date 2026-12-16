@@ -259,6 +259,8 @@ LEFT JOIN mark ON mark.ticker = p.ticker;
 --    and it still RAISEs so the DTS transfer config's email-on-failure fires on a GENUINE fault.
 --    PAIRED with the bigquery/63 registry bump to 'v4' -- apply this procedure first, or both together.
 -- ============================================================================
+-- SUPERSEDED LIVE by bigquery/283_freshness_check_embed_heal_first.sql (2026-12-16): the current
+-- ops.sp_sq_daily_freshness_check. Kept here for DR-rebuild apply-in-order only.
 CREATE OR REPLACE PROCEDURE `stock-trading-498512.ops.sp_sq_daily_freshness_check`()
 BEGIN
   CALL `stock-trading-498512.ops.sp_beat_heartbeat`('sq:daily_freshness_check', 'v4', 'daily_freshness_check.sql ran');
