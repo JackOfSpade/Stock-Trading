@@ -139,5 +139,8 @@ marker_author_is_routine() {
 # Suppression is announced via ::notice:: in auto-merge-claude.yml, so an over-suppressed run is loud;
 # what it loses is the RUNBOOK §38 sp_backfill_run_log_from_markers repair for that run.
 marker_subject_declares_no_completion() {
-  printf '%s' "${1:-}" | grep -qiE '\b(halt|halts|halted|halting|abort|aborts|aborted|aborting)\b'
+  # Second alternation (2026-12-16): D1's BigQuery-down DEGRADED MODE runs commit real output but owe
+  # a catch-up replay, so a marker would backfill 'completed' and strand their deferred writes (the
+  # 2026-12-13/14 case). Matches "degraded" and "BigQuery" in either order.
+  printf '%s' "${1:-}" | grep -qiE '\b(halt|halts|halted|halting|abort|aborts|aborted|aborting)\b|degraded.*bigquery|bigquery.*degraded'
 }

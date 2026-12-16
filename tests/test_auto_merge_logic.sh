@@ -116,6 +116,14 @@ assert_true "no-completion: lowercase halted is rejected" \
 assert_true "no-completion: abort vocabulary is rejected" \
   marker_subject_declares_no_completion 'AR_orc 2026-08-16: aborted, dependency gate unsatisfied'
 
+# (B2) D1 degraded-mode runs: output landed, but the slot must still read as missed so it replays
+assert_true "no-completion: the live 2026-12-13 degraded D1 commit is rejected" \
+  marker_subject_declares_no_completion 'D1 2026-12-13: degraded scan (BigQuery de-authed), IRTC convergence exit, 3 B handoffs, writes deferred'
+assert_true "no-completion: the live 2026-12-14 degraded D1 commit is rejected" \
+  marker_subject_declares_no_completion 'D1 2026-12-14: Market Development Scan (degraded, BigQuery de-authed day 2)'
+assert_false "completion: an ordinary degraded data source still earns a marker" \
+  marker_subject_declares_no_completion 'D1 2026-12-15: scan completed, EDGAR leg degraded'
+
 # MEASURED OVER-SUPPRESSION, pinned as assert_TRUE because over-suppressing is the DESIGNED-SAFE
 # direction (2026-09-04 quality pass). Walking this repo's whole history through
 # marker_author_is_routine + marker_routine_from_subject yields 447 candidate commits and 8
