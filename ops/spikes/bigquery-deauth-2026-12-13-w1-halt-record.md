@@ -196,7 +196,7 @@ Re-authorize the Google-Cloud-BigQuery connector in claude.ai connector settings
 - **Not to be backfilled `completed`** (RUNBOOK §48).
 - **Calendar:** one line, `UPDATE 22:08 MST W5 halted ...`, added to event `ipc6qa1m373t0q8shmhs2ktlno`. The description was well under the cap. It is not a material escalation.
 
-## Unfiled findings
+## Unfiled findings — FILED 2026-12-15
 
 - None new.
 - **OPS0 slot (owner: OPS0 / Q4 step E):** the weekly trigger-config sweep for 2026-W50 was not performed (see OPS0's section). File it as an `ops.alerts` info row on intake so the coverage gap stays on record until the 2026-12-20 sweep. `ops.alerts` is unreachable, so nothing was filed.
@@ -341,7 +341,7 @@ Re-authorize the Google-Cloud-BigQuery connector in claude.ai connector settings
 - **HISTORY-DEPTH (git half):** `git rev-parse --is-shallow-repository` = `false`. `origin/main` head is `edd130ee`.
 - **Not to be backfilled `completed`** (RUNBOOK §48).
 - **Calendar:** one line, `UPDATE 21:16 MST Mon 12-14 OPS2 halted ...`, added to event `ipc6qa1m373t0q8shmhs2ktlno`. It is not a material escalation.
-- **Unfiled findings (owner: OPS0 intake):** neither this file nor the calendar event has an OPS2 line for operating date 2026-12-13 (the Mon 2026-12-14 04:15 UTC fire). Either that fire did not happen or it halted without landing its record. Check the trigger history for OPS2 at intake. `ops.alerts` is unreachable, so nothing was filed.
+- **Unfiled findings (owner: OPS0 intake) — FILED 2026-12-15:** neither this file nor the calendar event has an OPS2 line for operating date 2026-12-13 (the Mon 2026-12-14 04:15 UTC fire). Either that fire did not happen or it halted without landing its record. Check the trigger history for OPS2 at intake. `ops.alerts` is unreachable, so nothing was filed.
 
 ## OPS0 slot, 2026-12-14: HALTED (second day of the incident)
 

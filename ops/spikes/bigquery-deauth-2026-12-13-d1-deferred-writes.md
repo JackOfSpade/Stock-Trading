@@ -153,7 +153,7 @@ END;
 
 The per-call query strings are in the run's scratch files, which are ephemeral. This table is the durable tally.
 
-## 6. Unfiled findings (`ops.alerts` unreachable; RUNBOOK §26 step 4, OPS0 intake)
+## 6. Unfiled findings (`ops.alerts` unreachable; RUNBOOK §26 step 4, OPS0 intake) — FILED 2026-12-15
 
 - **Owner D1 (spec): DEGRADED MODE leaves the paper-book FUTILITY STOP undefined when its query is unreadable, as
   opposed to failed.** The plan says "if the query fails, record that and run the steps". With BigQuery down, the
