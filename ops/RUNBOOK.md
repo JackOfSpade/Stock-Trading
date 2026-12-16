@@ -4496,3 +4496,9 @@ The digest is the proof. A wrong repair is refused and writes nothing, so a gues
 Chrome. Its query gained one clause, so IBKR's order-instruction notices are tagged too:
 `OR (from:donotreply@interactivebrokers.com subject:"AI Instructions")`. If the label stops filling, check
 first that the filter still exists.
+
+**Second filter: never-spam only (2026-12-16, owner request).** No label; its one action is Never send to Spam.
+From field: `me OR interactivebrokers.com OR github.com OR alerting-noreply@google.com OR CloudPlatform-noreply@google.com OR calendar-notification@google.com OR apps-scripts-notifications@google.com`
+It covers project mail the first filter's query misses (the `[Routine paused]` notice, Cloud and GitHub alerts, all
+IBKR mail). A new sending service must be added here. Gmail filters cannot save a message dropped before it reaches
+Gmail, and IBKR writes to the forwarding address, not to Gmail directly.
