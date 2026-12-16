@@ -4491,3 +4491,8 @@ The digest is the proof. A wrong repair is refused and writes nothing, so a gues
 **What it catches.** Alert digests and the weekly `[TEST]` canary (subject `Stock-Trading`, body token `stalertprobe`), the weekly report (also keeps its own `Trading/Weekly` label, applied by `weekly_report.gs`), the delivery-failure mail, and the `[Claude] ATTENTION` calendar notices. Calendar notices from other `[Claude]` events (e.g. subscription reminders) are intentionally NOT matched.
 
 **Limits.** A Gmail filter never applies to mail already in Trash or Spam, and the Gmail connector refuses to label trashed threads, so mail trashed before 2026-12-15 is not labelled; find it with `in:trash subject:Stock-Trading`. No `.gs` change was made, so `ALERT_SCRIPT_VERSION` and `bigquery/43` are untouched. If a new project sender is added, give its subject the `Stock-Trading` token (or extend the filter) — do not rely on the label alone.
+
+**2026-12-16.** Gmail showed no filters at all (the label held no messages), so the filter was recreated in
+Chrome. Its query gained one clause, so IBKR's order-instruction notices are tagged too:
+`OR (from:donotreply@interactivebrokers.com subject:"AI Instructions")`. If the label stops filling, check
+first that the filter still exists.
