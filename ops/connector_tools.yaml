@@ -838,13 +838,11 @@ connectors:
         note: >
           Auto-added by OPS1 2026-10-14. Vendor-added tool, first observed in the live connector's tool inventory. `use: unused` is the conservative default — nothing in this fleet calls it (mirrors the IBKR `whats_new` precedent, July 2026). Promoting it to required/optional and adding routine prose that calls it is a separate, deliberate feature-adoption decision this step never makes on its own.
       - name: preview_screener
-        use: unused
+        use: required
         note: >
-          Auto-added by OPS1 2026-10-28. Vendor-added tool, first observed in the live
-          connector's tool inventory. `use: unused` is the conservative default — nothing
-          in this fleet calls it (mirrors the IBKR `whats_new` precedent, July 2026).
-          Promoting it to required/optional and adding routine prose that calls it is a
-          separate, deliberate feature-adoption decision this step never makes on its own.
+          Auto-added by OPS1 2026-10-28. Adopted 2026-12-18 by owner decision (interactive triage
+          of D1 alert `4abf931e`): D1 enumerates its single-name move population from this screener
+          when the key-less api.nasdaq.com screener and chart fetches fail.
       - name: provide_customer_feedback
         use: unused
       - name: run_saved_screener
