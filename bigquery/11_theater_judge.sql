@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS `stock-trading-498512.analytics.theater_judge` (
 -- SUPERSEDED (2026-11-14): the model column DEFAULT 'gemini-2.5-flash' above is replaced by DEFAULT 'gemini-4-hydrogen' — see bigquery/276_gemini_model_upgrade.sql.
 
 -- ===== ops.sp_score_theater() — judge every not-yet-scored paired review =====
--- SUPERSEDED LIVE by bigquery/143_adversarial_review_correction_path.sql — that file is the current
+-- SUPERSEDED LIVE by bigquery/284_theater_judge_degenerate_rescore.sql — that file is the current
 -- single source of truth for ops.sp_score_theater. Kept here, unmodified, for DR-rebuild
 -- apply-in-order reference only. DO NOT re-apply this CREATE statement live in isolation: the
 -- definition below pairs attacker+orchestrator ON review_id ALONE and guards on review_id alone,

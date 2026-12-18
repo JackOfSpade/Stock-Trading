@@ -186,6 +186,8 @@ WHERE T.cycle_number IS NULL;
 -- source rows for one target row; re-scores when a newer cycle appears instead of never.
 -- The Gemini prompt text is byte-identical to bigquery/11's.
 -- ============================================================================
+-- SUPERSEDED LIVE by bigquery/284_theater_judge_degenerate_rescore.sql -- current single source of truth for
+-- ops.sp_score_theater. Kept here, unmodified, for DR-rebuild apply-in-order reference only.
 CREATE OR REPLACE PROCEDURE `stock-trading-498512.ops.sp_score_theater`()
 BEGIN
   MERGE `stock-trading-498512.analytics.theater_judge` T
