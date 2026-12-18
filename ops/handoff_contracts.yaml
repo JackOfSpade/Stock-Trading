@@ -280,7 +280,7 @@ required_column_naming:
   # for this check -- named explicitly (never silently dropped) per the SCOPE METHODOLOGY note above.
   excluded_tables:
     - table: analytics.theater_judge
-      why: "review_id is computed entirely inside ops.sp_score_theater's own MERGE ... USING (SELECT g.review_id ... FROM events.adversarial_reviews ...) logic (bigquery/11_theater_judge.sql, superseded live by bigquery/143) -- SL5/AR_orc/W5 all invoke it as a bare zero-argument CALL ops.sp_score_theater(), never composing review_id as free text against the schema; same class as ops.monitor_health_history below."
+      why: "review_id is computed entirely inside ops.sp_score_theater's own MERGE ... USING (SELECT g.review_id ... FROM events.adversarial_reviews ...) logic (bigquery/11_theater_judge.sql, superseded live by bigquery/284) -- SL5/AR_orc/W5 all invoke it as a bare zero-argument CALL ops.sp_score_theater(), never composing review_id as free text against the schema; same class as ops.monitor_health_history below."
     - table: events.daily_marks
       why: "Connector/FMP price-mark ingestion mirror (D2a) -- relays external quotes, composes no business-rule literal."
     - table: events.hf_capability_captures
